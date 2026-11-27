@@ -5,11 +5,29 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "miixkey-linux"
 version = "0.24.2"
-description = "Inoffizielles Linux-Werkzeug für den MiixPro MiixKey v2 (Fedora/KDE)"
+description = "Unofficial Linux companion app for the MiixPro MiixKey v2 hardware password manager"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Patrick Eyring" }]
+keywords = ["miixkey", "password-manager", "keepass", "kdbx", "fido2", "security-key", "linux", "kde"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Hardware",
+]
 dependencies = ["pykeepass>=4.1"]
+
+[project.urls]
+Homepage = "https://github.com/norphois/miixkey-linux"
+Documentation = "https://github.com/norphois/miixkey-linux/blob/main/docs/MANUAL.md"
+Issues = "https://github.com/norphois/miixkey-linux/issues"
+Changelog = "https://github.com/norphois/miixkey-linux/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 gui = ["PySide6>=6.6"]

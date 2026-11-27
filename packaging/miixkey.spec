@@ -1,9 +1,9 @@
 Name:           miixkey
 Version:        0.24.2
 Release:        1%{?dist}
-Summary:        Inoffizielles Linux-Werkzeug für den MiixPro MiixKey v2
+Summary:        Unofficial Linux companion app for the MiixPro MiixKey v2
 License:        MIT
-URL:            https://github.com/
+URL:            https://github.com/norphois/miixkey-linux
 Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
 
@@ -54,9 +54,11 @@ Recommends:     python3-qrcode
 Recommends:     zbar
 
 %description
-KDE-Oberfläche mit Symbol im Systembereich. Ersetzt die Windows-/macOS-App des MiixKey v2 unter Linux: Geräteerkennung,
-automatische Zeitsynchronisierung beim Einstecken, Prüfung, Umwandlung und
-Übertragung von KeePass-Datenbanken im Firmware-Format.
+Unofficial Linux replacement for the Windows/macOS companion app of the MiixPro
+MiixKey v2 hardware password manager. Qt/KDE interface with a tray icon plus a
+command line tool: device detection, automatic time sync on plug-in, checking,
+converting and uploading KeePass databases in the firmware format, passkey and
+smart card overview, Ducky scripts, wallpapers, backups and firmware updates.
 
 %prep
 %autosetup -n %{name}-%{version}
@@ -101,7 +103,8 @@ fi
 systemctl daemon-reload >/dev/null 2>&1 || :
 
 %files -f %{pyproject_files}
-%doc README.md
+%license LICENSE
+%doc README.md CHANGELOG.md docs/MANUAL.md
 %{_bindir}/miixkey
 %{_udevrulesdir}/70-miixkey.rules
 %{_unitdir}/miixkey-timesync.service

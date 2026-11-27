@@ -1,0 +1,62 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Never paste passwords, PINs, databases or `MiixKeyConfig.txt` here.**
+        Security problems go to [a private report](https://github.com/norphois/miixkey-linux/security/advisories/new), not an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open page …
+        2. Click …
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: miixkey-linux version
+      description: Output of `miixkey --version` (or shown at the bottom of the side bar)
+      placeholder: "0.24.2"
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and desktop
+      placeholder: Fedora 44, KDE Plasma 6
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: MiixKey firmware version
+      description: On the device under Settings → About
+      placeholder: "1.5.2"
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Device mode at the time
+      options:
+        - Normal mode
+        - USB mode
+        - Chameleon mode
+        - Not connected
+        - Not sure
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic report / log
+      description: |
+        Copy the report from the *Self-test* page (it contains no secrets) or the terminal output of `miixkey gui`.
+      render: text

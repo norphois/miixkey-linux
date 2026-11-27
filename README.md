@@ -1,157 +1,125 @@
 # miixkey-linux
 
-Inoffizielles Linux-Werkzeug für den **MiixPro MiixKey v2**, entwickelt auf Fedora KDE.
-Es ersetzt die Windows- und macOS-App, für die es keine Linux-Version gibt.
+[![Tests](https://github.com/norphois/miixkey-linux/actions/workflows/tests.yml/badge.svg)](https://github.com/norphois/miixkey-linux/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Platform: Linux](https://img.shields.io/badge/platform-Fedora%20%7C%20KDE-informational)
 
-> Eigene Implementierung. Der veröffentlichte macOS-Quellcode (0.9.4) diente nur
-> als Referenz für Dateiformate und Firmware-Grenzwerte. Es wurde kein Code übernommen.
+**Unofficial Linux companion app for the MiixPro MiixKey v2 hardware password manager.**
 
-## Wie der MiixKey mit dem Rechner spricht
+The manufacturer ships companion apps for Windows and macOS only. miixkey-linux fills that gap:
+a Qt/KDE desktop app with a tray icon plus a `miixkey` command line tool. It manages the password
+database on the device, keeps it in sync with KeePassXC, sets the clock, and shows passkeys and
+smart card keys. It also handles keyboard scripts, wallpapers, backups and firmware updates.
 
-| Funktion | Kanal | Linux |
-|---|---|---|
-| Datenbank, Konfiguration, Wallpaper, Skripte | USB-Speicher (FAT): `*.kdbx`, `MiixKeyConfig.txt`, `wallpaper.bin`, `Ducky/` | automatisch eingehängt (udisks) |
-| Uhrzeit | UDP `timestamp=<unix>` an `172.16.8.1:22` über USB-NCM | `cdc_ncm` + NetworkManager |
-| FIDO2 / Passkeys | CTAP-HID | libfido2, python-fido2 |
-| PIV / OpenPGP | PC/SC-Smartcard | pcsc-lite, OpenSC, GnuPG |
+![Overview page of miixkey-linux](docs/screenshots/overview.png)
 
-USB-ID: `303a:837e` / `303a:0031`, Hersteller `MiixPro`, Produkt `MiixKey`.
+> [!IMPORTANT]
+> This project is **not affiliated with or endorsed by MiixPro**. It is an independent clean-room
+> implementation. The published macOS source (0.9.4) was used only as a reference for file formats
+> and firmware limits; no code was copied. Use it at your own risk. Keep backups, and see
+> [Safety first](#safety-first).
 
-## Firmware-Vorgaben für die Datenbank
+## Features
 
-- **KDBX 4.0**, ChaCha20, **ohne Kompression**, innerer Stream ChaCha20, AES-KDF
-  (Profil v2; das ältere Profil v1 mit AES-256/GZip/Salsa20 wird erkannt)
-- AES-KDF 10'000 bis 100'000 Runden (Standard 100'000)
-- höchstens 3000 Einträge, 1024 Einträge und 128 Unterordner pro Ordner, 32 Werte pro Eintrag
-- Datei höchstens 4 MiB, keine Anhänge, nur **eine** Datenbank auf dem Laufwerk
-- Titel und Benutzername höchstens 95, URL und Passwort höchstens 127 **UTF-8-Bytes**
-- Masterpasswort 1 bis 127 Bytes, ohne Leerzeichen am Anfang oder Ende, keine Schlüsseldatei
+| Area | What you can do |
+|---|---|
+| **Device** | Status at a glance with traffic-light health checks; guided setup checklist; self-test with a secret-free diagnostic report; automatic mount and time sync on plug-in |
+| **Passwords** | Edit entries on the device or in KeePassXC with live firmware limits; password generator; import from Bitwarden, Chrome, Firefox and CSV; TOTP from QR codes |
+| **Database** | Check any `.kdbx` for device compatibility, convert it to the firmware profile, repair entries, upload it; KDBX 4.1 files are uploaded as an in-memory 4.0 copy |
+| **KeePassXC sync** | Two-way comparison and merge with a preview of both directions |
+| **Security checks** | Weak, duplicate, old and too-long passwords; optional breach check (HIBP, k-anonymity); 2FA recommendations from 2fa.directory |
+| **Passkeys (FIDO2)** | Info, PIN retry counter, list and delete single passkeys, change PIN – **deliberately no reset** |
+| **OpenPGP & PIV** | Keys, certificates and PIN counters of the smart card; change PINs and export keys via GnuPG / yubico-piv-tool |
+| **SSH** | Create or adopt FIDO2 (`ed25519-sk`) keys and install them on servers; OpenPGP keys via gpg-agent |
+| **Linux integration** | Lock the screen on unplug, sign Git commits, `sudo` and login by touch (pam_u2f) – your password keeps working |
+| **Emergency & duress** | Explain, upload and remove `emg.kdbx` / `drs.kdbx`; generate a believable decoy database |
+| **Content** | Ducky script editor with syntax check and templates; wallpaper editor with RGB565 preview and found-it template |
+| **Maintenance** | Versioned database backups; encrypted full backup and migration; printable emergency sheet (PDF); firmware download with SHA-256 check |
+| **Extras** | Card inventory of the five cards; Jade wallet and Chameleon (NFC/RFID) helpers; keyboard layout test |
 
-Damit das Gerät eine neue Datenbank importieren kann, steht das Masterpasswort
-vorübergehend in der ersten Zeile von `MiixKeyConfig.txt`. Die Firmware löscht es nach dem Einlesen.
+The interface is available in English, German, French and Italian and follows the system language.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/setup.png" alt="Setup checklist"></td>
+    <td><img src="docs/screenshots/passkeys.png" alt="Passkeys page"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/entries.png" alt="Password entries editor"></td>
+    <td><img src="docs/screenshots/wallpaper.png" alt="Wallpaper editor"></td>
+  </tr>
+</table>
 
 ## Installation
 
-```sh
-./install.sh            # baut das RPM im Container und installiert es mit dnf
-./install.sh --remove   # deinstallieren
-```
-
-`dnf` zieht alle Abhängigkeiten nach: PySide6, pykeepass, python-fido2, pyscard, pcsc-lite,
-CCID, OpenSC, libfido2, GnuPG und udisks2. Das Paket:
-
-- startet die automatische Zeitsync, sobald der MiixKey eingesteckt wird (`journalctl -u miixkey-timesync`)
-- trägt den MiixKey in die Leserliste des CCID-Treibers ein, auch wieder nach Treiber-Updates
-  (Smartcard, PIV, OpenPGP)
-- legt **MiixKey** im Startmenü an. Beim ersten Start wird der Autostart in den Systembereich eingerichtet.
-
-## Oberfläche
-
-`miixkey gui` startet die Oberfläche, `miixkey gui --tray` nur das Symbol im Systembereich.
-
-| Seite | Funktion |
-|---|---|
-| Einrichtung | Assistent/Checkliste nach Neu- oder Zurücksetzen, springt zur jeweiligen Seite |
-| Selbsttest | prüft alle Funktionen, Diagnosebericht ohne Geheimnisse |
-| Karten-Inventar | was liegt auf welcher der 5 Karten; Passkeys, die nur auf einem Gerät existieren |
-| Sicherung & Umzug | verschlüsselte Komplett-Sicherung mit Erinnerung, Wiederherstellung, Checkliste, Notfallblatt (PDF) |
-| Übersicht | Zustandsampel mit „Beheben“-Sprung; Status, Modus, Uhrzeit senden, Laufwerk ein-/aushängen, Zeitzonen-Hinweis (+0100/+0200) |
-| Einträge | Datenbank (Gerät oder KeePassXC) bearbeiten, Live-Gerätegrenzen, Generator, Import, TOTP per QR-Code |
-| Passwort-Check | schwache, doppelte, alte, zu lange Passwörter; optional Datenlecks (HIBP, k-Anonymität) |
-| 2FA-Empfehlungen | wo Passkey, Sicherheitsschlüssel oder TOTP möglich, aber noch nicht genutzt ist (2fa.directory) |
-| Datenbank prüfen | prüfen, Titel kürzen, Datei aufs Gerät, neue Datenbank direkt auf dem Gerät |
-| KeePassXC-Abgleich | mit dem Gerät abgleichen; Zusammenführen mit Vorschau beider Richtungen |
-| Passkeys | FIDO-Info, PIN-Zähler, Passkeys anzeigen/einzeln löschen, PIN ändern – kein Reset |
-| OpenPGP & PIV | Schlüssel, PIN-Zähler, Zertifikate anzeigen; PINs ändern, Karte bearbeiten, Schlüssel exportieren (über GnuPG/yubico-piv-tool) |
-| Notfall- & Zwangsmodus | emg.kdbx / drs.kdbx erklären, aufspielen, entfernen |
-| Wallet (Jade) | Anleitung, Blockstream Green / Electrum per Flatpak |
-| TOTP | aktuelle Codes aus Geräte- oder KeePassXC-Datenbank, Doppelklick kopiert |
-| SSH | FIDO2-Schlüssel erzeugen/übernehmen/installieren; OpenPGP-Schlüssel per gpg-agent für gewählte Server |
-| Chameleon | 8 Slots (HF/LF, Name, aktiv) lesen, ChameleonUltraGUI installieren/starten, NRF-Firmware |
-| Linux-Integration | Bildschirm sperren beim Abziehen; Git-Commits signieren; sudo (optional mit PIN) und Anmeldung per MiixKey – Passwort bleibt gültig |
-| Tastatur-Test | prüft, ob das Gerät alle Zeichen richtig tippt; Problemzeichen werden künftig vermieden |
-| Skripte | Ducky-Skripte im Ordner `Ducky/`: Editor mit Hervorhebung, Prüfung, Import/Export, Vorlagen für Windows/macOS/Linux |
-| Wallpaper | Bild zuschneiden/drehen, Vorschau in RGB565, `wallpaper.bin` (480×640) aufs Gerät; Finderlohn-Vorlage mit QR-Code |
-| Backups | versionierte Sicherungen der Gerätedatenbank (nur bei Änderung), zurückspielen |
-| Firmware | neue Hauptfirmware von GitHub (Miixpro), Download mit SHA-256-Prüfung, aufs Gerät kopieren |
-| Einstellungen | automatisches Einhängen, Backup, Zeitsync, Firmware-Prüfung, Autostart, Passwort merken |
-
-Masterpasswörter merkt sich die Oberfläche je nach Einstellung nie, nur für die Sitzung (Standard,
-im Arbeitsspeicher, nach 15 min Inaktivität vergessen) oder dauerhaft im KDE-Wallet.
-FIDO-PINs werden nie gespeichert.
-
-## Kommandozeile
+miixkey-linux is developed and tested on **Fedora 44 with KDE Plasma**. It is packaged as an RPM,
+so `dnf` pulls in every dependency (PySide6, pykeepass, python-fido2, pyscard, pcsc-lite, CCID,
+OpenSC, libfido2, GnuPG, udisks2 …).
 
 ```sh
-miixkey status                         # Gerät, Netzwerk, Laufwerk, Datenbank
-miixkey timesync                       # Uhrzeit sofort setzen (UTC; Zeitzone am Gerät einstellen)
-miixkey check [DATEI]                  # Kompatibilität prüfen (Standard: DB auf dem Gerät)
-miixkey repair-titles [DATEI] [-y]     # zu lange Titel kürzen (mit Backup)
-miixkey repair-db [DATEI]              # Einträge gerätesicher machen (nach Absturz am Gerät)
-miixkey import-temp [DATEI]            # am Gerät angelegte Einträge (temp.csv) übernehmen
-miixkey convert DATEI [-o NEU]         # beliebige KDBX ins Firmware-Profil umwandeln
-miixkey create --on-device             # neue DB direkt auf dem Gerät anlegen
-miixkey deploy DATEI [--replace] [--mode emergency|duress]       # prüfen, Backup, aufs Gerät kopieren, Passwort hinterlegen
-miixkey set-password [--reset-config]  # nur Import-Passwort in MiixKeyConfig.txt schreiben
-miixkey backup [--list]                # Gerätedatenbank sichern / Backups anzeigen
-miixkey firmware [check|download|copy] [--installed 1.5.2] [--nrf]
-miixkey fido [info|list|change-pin]   # FIDO2 – kein Reset, PIN nie automatisch
-miixkey script [list|show|check|export] [NAME]
-miixkey totp [DATEI]                  # aktuelle TOTP-Codes
-miixkey chameleon [--port /dev/ttyACM0] # Chameleon-Slots, nur lesend
-miixkey card [--release-gpg]          # Smartcard-Übersicht (OpenPGP/PIV), nur lesend
+git clone https://github.com/norphois/miixkey-linux.git
+cd miixkey-linux
+./install.sh            # builds the RPM in a Fedora container (podman) and installs it with dnf
+./install.sh --remove   # uninstall
 ```
 
-Backups liegen in `~/.local/share/miixkey/backups/<Seriennummer>/`.
+The package also:
 
-## Erkenntnisse aus Hardware-Tests
+- starts the time sync automatically whenever the MiixKey is plugged in (`journalctl -u miixkey-timesync`);
+- registers the MiixKey with the CCID smart card driver (OpenPGP/PIV), again after every driver update;
+- adds **MiixKey** to the application menu and enables the tray icon at login on first start.
 
-- Das Gerät hat einen Normalmodus (Tastatur, FIDO-HID, CCID, USB-NCM) und einen USB-Modus
-  (Tastatur und Speicher). An die Dateien kommt man nur im USB-Modus.
-- `MiixKeyConfig.txt` muss mit `Kdbx文件密码(Kdbx file password):` beginnen, sonst meldet das Gerät „wrong password“.
-- Die Firmware liest das XML zeilenweise. Eine XML-Zeile ohne Umbrüche führt zu „xml extract error“.
-- Unveränderte KeePassXC-Dateien (mit Header-Feld 12) werden geladen.
-- Einträge müssen den vollständigen Aufbau wie bei KeePassXC haben (IconID, Farben, OverrideURL, Tags, Times,
-  alle fünf Standardfelder sortiert, AutoType, History). Sonst stürzt das Gerät in der Passwortliste ab.
-  Das Tool normalisiert deshalb vor jedem Speichern; `miixkey repair-db` repariert betroffene Dateien.
-- Der MiixKey hat 5 umschaltbare Karten, jede mit eigenem FIDO, OpenPGP und PIV.
-- GnuPGs scdaemon belegt den Kartenleser exklusiv; `miixkey card --release-gpg` gibt ihn frei.
-- Chameleon: Erst *NRF Mode → Chameleon* und *Switch USB to NRF* zusammen schalten den USB-Anschluss auf
-  den NRF52840. Er meldet sich dann als ChameleonUltra `6868:8686` mit seriellem Port. Die Firmware-Kennung
-  enthält die MiixKey-NRF-Version (z.B. `…-MiixKey_v1.4.2`).
-- Wallpaper: LVGL-v9-BIN, hochkant 480×640, RGB565 little-endian mit 12-Byte-Kopf.
-- Am Gerät neu angelegte Einträge landen in `temp.csv` (Klartext) und müssen am PC importiert werden
-  (`miixkey import-temp` bzw. „Einträge → Vom Gerät übernehmen“).
-- `emg.kdbx` (Notfallmodus) und `drs.kdbx` (Zwangsmodus) sind eigene Datenbanken und werden nie angefasst.
-- Die Uhr empfängt UTC. Die Anzeige hängt von der Zeitzone am Gerät ab (ab Werk +0800).
+Other distributions are not tested. The code is plain Python 3.11+, so it should run wherever the
+dependencies are available. Pull requests are welcome.
 
-## Entwicklung
+## Quick start
+
+1. Start **MiixKey** from the application menu (or `miixkey gui`).
+2. Plug in the MiixKey and unlock it. Confirm once that this is your own device.
+3. Open **Setup** and work through the checklist. Each step jumps to the page where it is done.
+
+The full walk-through is in the **[user manual](docs/MANUAL.md)**.
+
+## Command line
 
 ```sh
-python3 -m venv --system-site-packages .venv
-.venv/bin/pip install -e '.[dev,fido]'
-.venv/bin/pytest
+miixkey status                     # device, network, drive, database
+miixkey timesync                   # set the device clock now
+miixkey check [FILE]               # device compatibility of a database (default: the one on the device)
+miixkey header FILE                # format of a KDBX file without the password
+miixkey deploy FILE [--replace]    # check, back up, upload, store the import password
+miixkey fido [info|list|change-pin]
+miixkey card                       # OpenPGP / PIV overview (read-only)
+miixkey gui [--tray]
 ```
 
-## Stand und Plan
+All commands are listed in the [manual](docs/MANUAL.md#command-line-reference) and via `miixkey --help`.
 
-- [x] Geräteerkennung, Laufwerkserkennung, automatisches Einhängen
-- [x] Zeitsync manuell und automatisch, Erinnerung bei Sommer-/Winterzeit
-- [x] KDBX: Prüfung, Titel-Reparatur, Konvertierung, Neuanlage, Übertragen
-- [x] KDE-Oberfläche mit Systembereich
-- [x] Versionierte Backups
-- [x] KeePassXC-Abgleich
-- [x] Firmware-Updates (halbautomatisch, mit SHA-256)
-- [x] Smartcard-Leser (CCID-Registrierung)
-- [x] FIDO2: Passkeys auflisten/einzeln löschen, PIN ändern (bewusst ohne Reset)
-- [x] Smartcard-Übersicht: OpenPGP-Schlüssel, PIN-Zähler, PIV-Zertifikate (nur lesend)
-- [x] TOTP-Anzeige (RFC 6238; Zwischenablage wird nach 30 s geleert, Auto-Sperre)
-- [x] Ducky-Skripte: Editor mit Prüfung, Import/Export
-- [x] Masterpasswort merken (Sitzung oder KDE-Wallet)
-- [x] Wallpaper: zuschneiden, Vorschau in Gerätefarben, aufs Gerät übertragen
-- [x] Chameleon: Slots anzeigen, ChameleonUltraGUI einbinden, NRF-Firmware
-- [x] SSH: FIDO2 (ed25519-sk) und OpenPGP über gpg-agent
-- [x] Eintragseditor, Import (Bitwarden/Chrome/Firefox/CSV), Passwort-Check inkl. HIBP
-- [x] Abgleich in beide Richtungen mit Zusammenführen
-- [x] Linux-Integration: Sperre beim Abziehen, Git-Signatur, sudo/Anmeldung per MiixKey
-- [x] Selbsttest, Karten-Inventar, verschlüsselte Komplett-Sicherung und Umzug, mehrere Geräte
+## Safety first
+
+The MiixKey holds secrets that cannot be recreated – above all its **passkeys**. The app is built
+around that:
+
+- There is **no FIDO reset**, no factory reset and no wipe anywhere in the code.
+- FIDO PINs are never stored, never sent automatically and never retried. With 3 or fewer remaining
+  attempts the app refuses to send a PIN at all.
+- Every database upload is checked against the firmware limits and backed up first.
+- The master password is written only to a mounted device you confirmed as yours. The firmware
+  clears it after the import.
+- Master passwords are remembered only if you want (never / session / KDE Wallet).
+
+Found a security problem? Please read [SECURITY.md](SECURITY.md) and report it privately.
+
+## Documentation
+
+- [User manual](docs/MANUAL.md) – installation, every page, command line, troubleshooting
+- [Firmware notes](docs/MANUAL.md#firmware-facts) – what the device accepts and how it talks to the computer
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+
+## License
+
+[MIT](LICENSE) © 2026 Patrick Eyring
+
+MiixKey and MiixPro are names of their respective owners and are used here only to describe
+compatibility.
