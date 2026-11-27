@@ -1,0 +1,57 @@
+#!/usr/bin/python3 -I
+"""Register the MiixKey smart-card interface with the CCID driver.
+
+libccid only drives readers listed in its own Info.plist. The MiixKey
+(303a:0031 normal mode, 303a:837e) is not listed upstream, so it is added
+here. Idempotent; re-run by an RPM trigger whenever pcsc-lite-ccid updates.
+Usage: miixkey-ccid-register [--remove] [PLIST]
+"""
+import glob
+import os
+import re
+import sys
+
+MARK = "<!-- miixkey -->"
+READERS = [("0x303A", "0x0031", "MiixPro MiixKey"), ("0x303A", "0x837E", "MiixPro MiixKey")]
+
+
+def edit(text: str, remove: bool) -> str:
+    text = re.sub(r"\n\t*<string>[^<]*</string>" + re.escape(MARK), "", text)
+    if remove:
+        return text
+    for key, idx in (("ifdVendorID", 0), ("ifdProductID", 1), ("ifdFriendlyName", 2)):
+        pattern = re.compile(r"(<key>" + key + r"</key>\s*<array>)")
+        if len(pattern.findall(text)) != 1:
+            raise SystemExit(f"unexpected Info.plist layout ({key})")
+        entries = "".join(f"\n\t\t<string>{r[idx]}</string>{MARK}" for r in READERS)
+        text = pattern.sub(lambda m: m.group(1) + entries, text)
+    return text
+
+
+def main() -> int:
+    args = [a for a in sys.argv[1:] if a != "--remove"]
+    remove = "--remove" in sys.argv[1:]
+    paths = args or glob.glob("/usr/lib*/pcsc/drivers/ifd-ccid.bundle/Contents/Info.plist")
+    if not paths:
+        print("CCID driver not installed", file=sys.stderr)
+        return 0
+    for path in paths:
+        with open(path, encoding="utf-8") as fh:
+            old = fh.read()
+        new = edit(old, remove)
+        if new != old:
+            # atomic: a crash mid-write must never leave pcscd without a valid driver list
+            st = os.stat(path)
+            tmp = path + ".miixkey.tmp"
+            with open(tmp, "w", encoding="utf-8") as fh:
+                fh.write(new)
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.chmod(tmp, st.st_mode & 0o777)
+            os.chown(tmp, st.st_uid, st.st_gid)
+            os.replace(tmp, path)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

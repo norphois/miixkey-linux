@@ -1,0 +1,32 @@
+# Python / Build
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.rpm
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notizen für Claude / Claude-Code-Einstellungen (lokal, nicht veröffentlichen)
+CLAUDE.md
+CLAUDE.local.md
+claude/
+.claude/
+
+# Editor
+.lh/
+.vscode/
+.idea/
+*.swp
+*~
+
+# Sensible Daten – niemals committen
+*.kdbx
+!tests/fixtures/*.kdbx
+MiixKeyConfig.txt
+temp.csv

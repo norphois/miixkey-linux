@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miixkey-linux"
+version = "0.24.2"
+description = "Inoffizielles Linux-Werkzeug für den MiixPro MiixKey v2 (Fedora/KDE)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["pykeepass>=4.1"]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+fido = ["fido2>=1.1"]
+smartcard = ["pyscard>=2.0"]
+dev = ["pytest"]
+
+[project.scripts]
+miixkey = "miixkey.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+miixkey = ["gui/*.svg", "data/wallpapers/*.png", "data/wallpapers/*.jpg", "data/wallpapers/*.jpeg", "data/wallpapers/*.webp", "locale/*.po"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+markers = ["real_guard: run with the real device guard for the master password"]

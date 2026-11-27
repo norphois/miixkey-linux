@@ -1,0 +1,4358 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "No Chameleon port found. On the device enable NRF Mode → Chameleon and “Switch USB to NRF”."
+msgstr "Kein Chameleon-Port gefunden. Am Gerät NRF Mode → Chameleon und „Switch USB to NRF“ aktivieren."
+
+msgid "No answer from the Chameleon (timeout)"
+msgstr "Keine Antwort vom Chameleon (Zeitüberschreitung)"
+
+msgid "Only read-only commands are allowed"
+msgstr "Nur lesende Befehle sind erlaubt"
+
+msgid "Cannot open {path}: {exc}"
+msgstr "{path} lässt sich nicht öffnen: {exc}"
+
+msgid "No permission for {path} (MiixKey package installed? plug in again)"
+msgstr "Keine Berechtigung für {path} (MiixKey-Paket installiert? neu einstecken)"
+
+msgid "Checksum error in the answer"
+msgstr "Prüfsummenfehler in der Antwort"
+
+msgid "{name} is reserved for the {limits_mode_databases_na} – please rename the file for the normal database"
+msgstr "{name} ist für den {limits_mode_databases_na} reserviert – bitte die Datei für die normale Datenbank umbenennen"
+
+msgid "{storage_config_path_name} has an invalid format (--reset-config)"
+msgstr "{storage_config_path_name} hat ein ungültiges Format (--reset-config)"
+
+msgid "{storage_config_path_name} is missing on the drive (--reset-config creates it)"
+msgstr "{storage_config_path_name} fehlt auf dem Laufwerk (--reset-config legt sie an)"
+
+msgid " (replace with --replace; a backup is made first)"
+msgstr " (mit --replace ersetzen; vorher wird ein Backup angelegt)"
+
+msgid "There is already a database on the device: "
+msgstr "Auf dem Gerät liegt bereits eine Datenbank: "
+
+msgid "Database is not compatible with the device:\n  - "
+msgstr "Datenbank ist nicht gerätekompatibel:\n  - "
+
+msgid "The PIN must not be longer than 63 bytes"
+msgstr "Die PIN darf höchstens 63 Bytes lang sein"
+
+msgid "A PIN is already set – please use “Change PIN”"
+msgstr "Es ist bereits eine PIN gesetzt – bitte „PIN ändern“ verwenden"
+
+msgid "The device does not support passkey management"
+msgstr "Das Gerät unterstützt keine Passkey-Verwaltung"
+
+msgid "Only {retries} PIN attempts left. For safety this tool sends no more PINs – please unlock directly on the device with the correct PIN."
+msgstr "Nur noch {retries} PIN-Versuche übrig. Aus Sicherheitsgründen sendet dieses Werkzeug keine PIN mehr – bitte direkt am Gerät mit der richtigen PIN entsperren."
+
+msgid "Device reports error {code_name_if_hasattr_cod}"
+msgstr "Gerät meldet Fehler {code_name_if_hasattr_cod}"
+
+msgid "The new PIN does not meet the device's requirements."
+msgstr "Die neue PIN erfüllt die Vorgaben des Geräts nicht."
+
+msgid "No FIDO PIN is set on the device."
+msgstr "Auf dem Gerät ist keine FIDO-PIN gesetzt."
+
+msgid "PIN blocked. Unblocking is only possible with a reset that deletes all passkeys – this tool deliberately does not do that."
+msgstr "PIN gesperrt. Entsperren ist nur über ein Zurücksetzen möglich, das alle Passkeys löscht – dieses Werkzeug macht das bewusst nicht."
+
+msgid "Too many failed attempts in a row – unplug and replug the MiixKey before entering the PIN again."
+msgstr "Zu viele Fehlversuche hintereinander – MiixKey ab- und wieder anstecken, bevor die PIN erneut eingegeben wird."
+
+msgid "No MiixKey with FIDO interface found (normal mode active?)"
+msgstr "Kein MiixKey mit FIDO-Schnittstelle gefunden (Normalmodus aktiv?)"
+
+msgid "python3-fido2 is not installed"
+msgstr "python3-fido2 ist nicht installiert"
+
+msgid "# What is new since {installed}\n"
+msgstr "# Was ist neu seit {installed}\n"
+
+msgid "The copy on the device is faulty and was removed"
+msgstr "Kopie auf dem Gerät ist fehlerhaft und wurde entfernt"
+
+msgid "Local firmware file is not valid (any more)"
+msgstr "Lokale Firmware-Datei ist nicht (mehr) gültig"
+
+msgid "Firmware file is unexpectedly large"
+msgstr "Firmware-Datei ist unerwartet gross"
+
+msgid "Invalid file name: {name!r}"
+msgstr "Ungültiger Dateiname: {name!r}"
+
+msgid "Checksum mismatch – download discarded"
+msgstr "Prüfsumme stimmt nicht – Download verworfen"
+
+msgid "Download larger than expected, aborted"
+msgstr "Download grösser als erwartet, abgebrochen"
+
+msgid "No SHA-256 checksum is published for this release"
+msgstr "Für dieses Release ist keine SHA-256-Prüfsumme veröffentlicht"
+
+msgid "no version number in {text!r}"
+msgstr "keine Versionsnummer in {text!r}"
+
+msgid "Moving to a new / replacement MiixKey\n\n1. New device: update the firmware, set the time zone (Settings → System → Timezone).\n2. USB mode → in the app “Backup & migration → Restore”: restore database, scripts and wallpaper.\n   Then eject the drive so that the device imports the database.\n3. On the device enable “Custom Background” if a wallpaper was restored.\n4. Passkeys can NOT be transferred. For every account in the list below register an additional\n   passkey with the new device (and remove the one of the lost device there).\n5. SSH: create a new FIDO key (SSH page) and add it on the servers; remove the old one.\n6. OpenPGP/PIV: keys generated on the card cannot be copied. Generate new keys or\n   – if available – load them onto the card from your offline backup.\n7. Old device lost? Revoke its passkeys and SSH keys at all services.\n"
+msgstr "Umzug auf einen neuen / Ersatz-MiixKey\n\n1. Neues Gerät: Firmware aktualisieren, Zeitzone einstellen (Settings → System → Timezone).\n2. USB-Modus → in der App „Sicherung & Umzug → Wiederherstellen“: Datenbank, Skripte, Wallpaper zurückspielen.\n   Danach Laufwerk auswerfen, damit das Gerät die Datenbank importiert.\n3. Am Gerät „Custom Background“ einschalten, falls ein Wallpaper zurückgespielt wurde.\n4. Passkeys lassen sich NICHT übertragen. Bei jedem Konto in der Liste unten mit dem neuen Gerät einen\n   zusätzlichen Passkey registrieren (und den des verlorenen Geräts dort entfernen).\n5. SSH: neuen FIDO-Schlüssel erzeugen (Seite SSH) und auf den Servern eintragen; alten entfernen.\n6. OpenPGP/PIV: Auf der Karte erzeugte Schlüssel sind nicht kopierbar. Neue Schlüssel erzeugen bzw.\n   – falls vorhanden – aus Ihrer Offline-Sicherung auf die Karte laden.\n7. Altes Gerät verloren? Passkeys und SSH-Schlüssel des alten Geräts bei allen Diensten widerrufen.\n"
+
+msgid "Backup without manifest"
+msgstr "Sicherung ohne Manifest"
+
+msgid "Wrong passphrase or damaged file"
+msgstr "Passphrase falsch oder Datei beschädigt"
+
+msgid "Unsupported backup version"
+msgstr "Nicht unterstützte Sicherungsversion"
+
+msgid "Not a MiixKey backup"
+msgstr "Keine MiixKey-Sicherung"
+
+msgid "Install {self_name} ({self_app_id}) from Flathub for your user?"
+msgstr "{self_name} ({self_app_id}) von Flathub für Ihren Benutzer installieren?"
+
+msgid "not connected"
+msgstr "nicht verbunden"
+
+msgid "Remove all ticks you set yourself? (Data and settings stay unchanged.)"
+msgstr "Alle selbst gesetzten Häkchen entfernen? (Daten und Einstellungen bleiben unverändert.)"
+
+msgid "{done} of {len_required} required steps done"
+msgstr "{done} von {len_required} Pflichtschritten erledigt"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Check again"
+msgstr "Neu prüfen"
+
+msgid "Detected steps are ticked automatically, tick the others yourself. “Open” jumps to the matching page."
+msgstr "Erkannte Schritte werden automatisch abgehakt, die übrigen haken Sie selbst ab. „Öffnen“ springt zur passenden Seite."
+
+msgid "Wrong password"
+msgstr "Passwort falsch"
+
+msgid "temp.csv has an unexpected format"
+msgstr "temp.csv hat ein unerwartetes Format"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Encrypted Bitwarden export – please export unencrypted (JSON)"
+msgstr "Verschlüsselter Bitwarden-Export – bitte unverschlüsselt (JSON) exportieren"
+
+msgid "No password column found"
+msgstr "Keine Passwort-Spalte gefunden"
+
+msgid "These characters arrive wrongly: <code>{escape_res_bad_chars_or_}</code> – the password generator will avoid them and the password check marks them."
+msgstr "Diese Zeichen kommen falsch an: <code>{escape_res_bad_chars_or_}</code> – sie werden im Passwortgenerator künftig vermieden und im Passwort-Check markiert."
+
+msgid "The device types like a <b>US keyboard</b>. If another layout is already set on the MiixKey: restart the device (the setting may only apply afterwards) and repeat the test. A script test may use US key codes even if passwords are already typed correctly – then use the test via the password entry."
+msgstr "Das Gerät tippt wie eine <b>US-Tastatur</b>. Falls am MiixKey bereits ein anderes Layout eingestellt ist: Gerät neu starten (Einstellung greift evtl. erst danach) und den Test wiederholen. Ein Skript-Test kann US-Tastencodes verwenden, auch wenn Passwörter schon richtig getippt werden – dann den Test über den Passwort-Eintrag machen."
+
+msgid "This computer uses the Swiss layout. The device (firmware 1.5.x) offers no Swiss layout – with “German” letters and digits match, some special characters differ."
+msgstr "Der Rechner nutzt das Schweizer Layout. Das Gerät bietet (Firmware 1.5.x) kein Schweizer Layout – mit „German“ stimmen Buchstaben und Ziffern, einige Sonderzeichen weichen ab."
+
+msgid "a/q swapped: computer or device uses AZERTY (French)."
+msgstr "a/q vertauscht: Rechner oder Gerät auf AZERTY (Französisch)."
+
+msgid "y and z are swapped: the device types like a US/English keyboard, the computer uses QWERTZ (German/Swiss). On the device set Settings → Keyboard Layout to “German”."
+msgstr "y und z sind vertauscht: Das Gerät tippt wie eine US-/englische Tastatur, der Rechner nutzt QWERTZ (Deutsch/Schweiz). Am Gerät Settings → Keyboard Layout auf „German“ stellen."
+
+msgid "The device types with an <b>English (US) layout</b>, this computer uses the <b>Swiss layout</b>. On the MiixKey choose <i>Settings → Keyboard Layout → German</i> – then letters (y/z) and digits match. The device offers no Swiss layout, so some special characters still arrive wrongly afterwards: please repeat the test, the app remembers the remaining problem characters."
+msgstr "Das Gerät tippt mit <b>englischem (US) Layout</b>, dieser Rechner nutzt das <b>Schweizer Layout</b>. Am MiixKey <i>Settings → Keyboard Layout → German</i> wählen – dann stimmen Buchstaben (y/z) und Ziffern. Ein Schweizer Layout bietet das Gerät nicht, daher kommen einige Sonderzeichen auch danach falsch an: Test danach bitte wiederholen, die App merkt sich die verbleibenden Problemzeichen."
+
+msgid "All characters arrive correctly – device and computer use matching keyboard layouts."
+msgstr "Alle Zeichen kommen korrekt an – Gerät und Rechner verwenden passende Tastaturlayouts."
+
+msgid "REM MiixKey keyboard test (miixkey-linux): types all ASCII characters into the test field of the app\nDELAY 1500\nSTRING {test_text}\nENTER\n"
+msgstr "REM MiixKey-Tastaturtest (miixkey-linux): tippt alle ASCII-Zeichen in das Testfeld der App\nDELAY 1500\nSTRING {test_text}\nENTER\n"
+
+msgid "{mark} {split_layout_source_0}>{join_split_layout_host_s} (rewritten by the MiixKey app; original follows)"
+msgstr "{mark} {split_layout_source_0}>{join_split_layout_host_s} (von der MiixKey-App umgeschrieben; Original folgt)"
+
+msgid "Keyboard layout unknown"
+msgstr "Tastaturlayout unbekannt"
+
+msgid "Keyboard layout “{layout} {variant}” unknown"
+msgstr "Tastaturlayout „{layout} {variant}“ unbekannt"
+
+msgid "xkbcommon: no context"
+msgstr "xkbcommon: kein Kontext"
+
+msgid "libxkbcommon not found"
+msgstr "libxkbcommon nicht gefunden"
+
+msgid "Folder"
+msgstr "Ordner"
+
+msgid "{len_self_attachments_ski} attachments skipped"
+msgstr "{len_self_attachments_ski} Anhänge übersprungen"
+
+msgid "{len_self_groups_added} new folders"
+msgstr "{len_self_groups_added} Ordner neu"
+
+msgid "{len_self_deleted} deleted"
+msgstr "{len_self_deleted} gelöscht"
+
+msgid "same password as: {names}"
+msgstr "gleiches Passwort wie: {names}"
+
+msgid "unchanged for {now_mt_days_365} years"
+msgstr "seit {now_mt_days_365} Jahren unverändert"
+
+msgid "longer than 127 bytes – the device cannot type it"
+msgstr "länger als 127 Bytes – Gerät kann es nicht tippen"
+
+msgid "contains characters the device types wrongly here: {join_wrong}"
+msgstr "enthält Zeichen, die das Gerät hier falsch tippt: {join_wrong}"
+
+msgid "Keyboard"
+msgstr "Tastatur"
+
+msgid "no password"
+msgstr "kein Passwort"
+
+msgid "The QR code contains no TOTP secret (otpauth://totp/…)"
+msgstr "Der QR-Code enthält keinen TOTP-Schlüssel (otpauth://totp/…)"
+
+msgid "HOTP (counter based) is not supported – only TOTP"
+msgstr "HOTP (zählerbasiert) wird nicht unterstützt – nur TOTP"
+
+msgid "This is a Google Authenticator export (several accounts). Please use the QR code shown by the website when setting up 2FA."
+msgstr "Das ist ein Google-Authenticator-Export (mehrere Konten). Bitte den QR-Code der Webseite beim Einrichten von 2FA verwenden."
+
+msgid "Image could not be processed"
+msgstr "Bild konnte nicht verarbeitet werden"
+
+msgid "No QR code found in the image"
+msgstr "Kein QR-Code im Bild gefunden"
+
+msgid "Reading QR codes needs “zbar”:  sudo dnf install zbar"
+msgstr "Zum Lesen von QR-Codes wird „zbar“ benötigt:  sudo dnf install zbar"
+
+msgid "Device database not readable (drive damaged?)"
+msgstr "Gerätedatenbank nicht lesbar (Laufwerk beschädigt?)"
+
+msgid "Both sides changed – merge"
+msgstr "Beide Seiten geändert – zusammenführen"
+
+msgid "Device database is newer"
+msgstr "Gerätedatenbank ist neuer"
+
+msgid "KeePassXC file is newer"
+msgstr "KeePassXC-Datei ist neuer"
+
+msgid "Several databases on the device"
+msgstr "Mehrere Datenbanken auf dem Gerät"
+
+msgid "There is no database on the device"
+msgstr "Auf dem Gerät liegt keine Datenbank"
+
+msgid "KeePassXC file not found"
+msgstr "KeePassXC-Datei nicht gefunden"
+
+msgid "No KeePassXC file configured"
+msgstr "Keine KeePassXC-Datei eingestellt"
+
+msgid "No MiixKey network interface found. Is the device plugged in?"
+msgstr "Keine MiixKey-Netzwerkschnittstelle gefunden. Ist das Gerät eingesteckt?"
+
+msgid "invalid timestamp"
+msgstr "ungültiger Zeitstempel"
+
+msgid "{iface} got no IPv4 address after {timeout:.0f}s (is NetworkManager running and the connection active?)"
+msgstr "{iface} hat nach {timeout:.0f}s keine IPv4-Adresse erhalten (läuft NetworkManager und ist die Verbindung aktiv?)"
+
+msgid "{iface} has the address {addr}, expected 172.16.8.x"
+msgstr "{iface} hat die Adresse {addr}, erwartet wird 172.16.8.x"
+
+msgid "unsupported algorithm {algo}"
+msgstr "nicht unterstützter Algorithmus {algo}"
+
+msgid "not an otpauth://totp URI"
+msgstr "kein otpauth://totp-URI"
+
+msgid "Register the MiixKey as a security key (second factor)"
+msgstr "MiixKey als Sicherheitsschlüssel (2. Faktor) registrieren"
+
+msgid "Set up passkey sign-in (without password) with the MiixKey"
+msgstr "Passkey-Anmeldung (ohne Passwort) mit dem MiixKey einrichten"
+
+msgid "{base_split_0_capitalize} (via {svc_name})"
+msgstr "{base_split_0_capitalize} (über {svc_name})"
+
+msgid "Own backgrounds for the MiixKey\n===============================\n\nImages in this folder appear in the MiixKey app under “Wallpaper” → Templates\nand as background of the found-it template.\n\nIdeal: {width} × {height} pixels, portrait (aspect ratio 3:4).\n- Larger images with the same ratio work well too (e.g. 960 × 1280) – they\n  are scaled down. Other formats are cropped or fitted.\n- The display shows 16-bit colours (RGB565): strong colours and clear shapes\n  work best; for soft gradients enable “Dithering” in the app.\n- Formats: PNG, JPG, WebP, BMP, GIF.\n"
+msgstr "Eigene Hintergründe für den MiixKey\n====================================\n\nBilder in diesem Ordner erscheinen in der MiixKey-App unter „Wallpaper“ → Vorlagen\nund bei der Finderlohn-Vorlage als Hintergrund.\n\nIdeal: {width} × {height} Pixel, hochkant (Seitenverhältnis 3:4).\n- Auch grössere Bilder im gleichen Verhältnis gehen gut (z.B. 960 × 1280) – sie\n  werden verkleinert. Andere Formate werden zugeschnitten oder eingepasst.\n- Das Display zeigt 16-Bit-Farben (RGB565): kräftige Farben und klare Formen\n  wirken am besten; bei weichen Verläufen in der App „Dithering“ einschalten.\n- Formate: PNG, JPG, WebP, BMP, GIF.\n"
+
+msgid "Verification after writing failed"
+msgstr "Kontrolle nach dem Schreiben fehlgeschlagen"
+
+msgid "{path_name} is not a readable image"
+msgstr "{path_name} ist kein lesbares Bild"
+
+msgid "wrong image size"
+msgstr "falsche Bildgrösse"
+
+msgid "Image could not be read"
+msgstr "Bild konnte nicht gelesen werden"
+
+msgid "Valid MiixKey wallpaper (480×640, RGB565)"
+msgstr "Gültiges MiixKey-Wallpaper (480×640, RGB565)"
+
+msgid "Wrong row length"
+msgstr "Falsche Zeilenlänge"
+
+msgid "No valid LVGL header"
+msgstr "Kein gültiger LVGL-Kopf"
+
+msgid "File too short"
+msgstr "Datei zu kurz"
+
+msgid "Old format without header (614 400 bytes) – please convert again"
+msgstr "Altes Format ohne Kopf (614 400 Bytes) – bitte neu konvertieren"
+
+msgid "English (US)"
+msgstr "Englisch (US)"
+
+msgid "German"
+msgstr "Deutsch"
+
+msgid "matches this computer"
+msgstr "passt zum Rechner"
+
+msgid "unknown"
+msgstr "unbekannt"
+
+msgid "not tested yet"
+msgstr "noch nicht getestet"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Warning"
+msgstr "Warnung"
+
+msgid "Note"
+msgstr "Hinweis"
+
+msgid "PIV application not available (disabled on the device?)"
+msgstr "PIV-Anwendung nicht verfügbar (am Gerät deaktiviert?)"
+
+msgid "OpenPGP application not available (disabled on the device?)"
+msgstr "OpenPGP-Anwendung nicht verfügbar (am Gerät deaktiviert?)"
+
+msgid "Card not ready ({exc})"
+msgstr "Karte nicht bereit ({exc})"
+
+msgid "The card is used by another program, usually by the GnuPG card daemon (scdaemon)."
+msgstr "Die Karte ist von einem anderen Programm belegt, meist vom GnuPG-Kartendienst (scdaemon)."
+
+msgid "No MiixKey card reader found (normal mode active? pcscd running?)"
+msgstr "Kein MiixKey-Kartenleser gefunden (Normalmodus aktiv? pcscd läuft?)"
+
+msgid "pcscd not reachable: {exc}"
+msgstr "pcscd nicht erreichbar: {exc}"
+
+msgid "python3-pyscard is not installed"
+msgstr "python3-pyscard ist nicht installiert"
+
+msgid "not readable ({exc})"
+msgstr "nicht lesbar ({exc})"
+
+msgid "Encrypt"
+msgstr "Verschlüsseln"
+
+msgid "TLV length outside the data"
+msgstr "TLV-Länge ausserhalb der Daten"
+
+msgid "TLV without length"
+msgstr "TLV ohne Länge"
+
+msgid "Key management"
+msgstr "Schlüsselverwaltung"
+
+msgid "MiixKeyConfig.txt was changed in the meantime, please try again"
+msgstr "MiixKeyConfig.txt wurde zwischenzeitlich verändert, bitte erneut versuchen"
+
+msgid "MiixKeyConfig.txt does not have the expected format (the first line must start with 'Kdbx文件密码(Kdbx file password):'). Rewrite it with --reset-config."
+msgstr "MiixKeyConfig.txt hat nicht das erwartete Format (erste Zeile muss mit 'Kdbx文件密码(Kdbx file password):' beginnen). Mit --reset-config neu schreiben."
+
+msgid "The MiixKey with serial number {s_serial_or} has not been confirmed as your device yet. Confirm it in the app (question when plugging in) or: miixkey trust"
+msgstr "Der MiixKey mit Seriennummer {s_serial_or} ist noch nicht als Ihr Gerät bestätigt. In der App bestätigen (Rückfrage beim Einstecken) oder: miixkey trust"
+
+msgid "{root} is not a connected MiixKey (USB device with FAT drive). The database password is only written to the real device."
+msgstr "{root} ist kein angeschlossener MiixKey (USB-Gerät mit FAT-Laufwerk). Das Datenbank-Passwort wird nur auf das echte Gerät geschrieben."
+
+msgid "The updated MiixKeyConfig.txt would be too large"
+msgstr "Die aktualisierte MiixKeyConfig.txt wäre zu gross"
+
+msgid "The first line of MiixKeyConfig.txt is not terminated"
+msgstr "Die erste Zeile von MiixKeyConfig.txt ist nicht abgeschlossen"
+
+msgid "MiixKeyConfig.txt does not contain the expected password line"
+msgstr "MiixKeyConfig.txt enthält die erwartete Passwortzeile nicht"
+
+msgid "MiixKeyConfig.txt is not UTF-8 encoded"
+msgstr "MiixKeyConfig.txt ist nicht UTF-8-kodiert"
+
+msgid "The password must not contain a line break or a NUL character"
+msgstr "Das Passwort darf keinen Zeilenumbruch und kein NUL-Zeichen enthalten"
+
+msgid "The KDBX master password must not be empty"
+msgstr "Das KDBX-Masterpasswort darf nicht leer sein"
+
+msgid "{path_name} is too large"
+msgstr "{path_name} ist zu gross"
+
+msgid "{path_name} is not a regular file"
+msgstr "{path_name} ist keine reguläre Datei"
+
+msgid "Unknown command or key: {join_unknown}"
+msgstr "Unbekannter Befehl oder Taste: {join_unknown}"
+
+msgid "Delay longer than 1 hour ({ms} ms)"
+msgstr "Verzögerung über 1 Stunde ({ms} ms)"
+
+msgid "{word} expects a number"
+msgstr "{word} erwartet eine Zahl"
+
+msgid "The characters ´ ` ^ ¨ may be typed wrongly depending on the keyboard layout"
+msgstr "Die Zeichen ´ ` ^ ¨ können je nach Tastaturlayout falsch ausgegeben werden"
+
+msgid "Non-ASCII characters (e.g. umlauts) are skipped by the device"
+msgstr "Nicht-ASCII-Zeichen (z.B. Umlaute) werden vom Gerät übersprungen"
+
+msgid "STRINGLN types “N ” and no Enter on the device – it is replaced by STRING + ENTER automatically when saving"
+msgstr "STRINGLN tippt auf dem Gerät „N “ und kein Enter – wird beim Speichern automatisch durch STRING + ENTER ersetzt"
+
+msgid "Only .txt and .dd scripts can be deleted"
+msgstr "Nur .txt- und .dd-Skripte können gelöscht werden"
+
+msgid "Verification after writing failed – please try again"
+msgstr "Kontrolle nach dem Schreiben fehlgeschlagen – bitte erneut versuchen"
+
+msgid "Script is larger than 256 KiB"
+msgstr "Skript ist grösser als 256 KiB"
+
+msgid "The name must not end with a space or a dot"
+msgstr "Der Name darf nicht mit Leerzeichen oder Punkt enden"
+
+msgid "The name contains invalid characters"
+msgstr "Der Name enthält unzulässige Zeichen"
+
+msgid "The name must not be empty"
+msgstr "Der Name darf nicht leer sein"
+
+msgid "\n<h2>If lost or stolen</h2><ol>\n<li>Stay calm: without the device PIN the MiixKey is locked, and the database is encrypted as well.</li>\n<li>For every account above <b>remove</b> the passkey of the lost device (account settings → security),\n    sign in with a second key or a recovery code.</li>\n<li><b>Delete</b> the device's SSH keys on all servers/GitLab (fingerprints see above).</li>\n<li>Change the <b>master password</b> of the database (the file on the device is encrypted, but better safe than sorry).</li>\n<li>sudo/login: in the app “Linux integration → Undo everything”, then register a new device.</li>\n<li>Set up a replacement device: see below.</li></ol>\n<h2>If defective / replacement device</h2><ol>\n<li>New device: update the firmware, set the time zone.</li>\n<li>App → “Backup &amp; migration” → open the full backup → restore it to the device.</li>\n<li>Passkeys and keys generated on the card cannot be transferred: register again at every account,\n    create and add new SSH keys, enable Git signing again, register sudo again.</li></ol>\n<h2>Important notes</h2><ul>\n<li>Never run the FIDO reset while passkeys are needed – it deletes all passkeys.</li>\n<li>Registrations (passkeys, SSH, sudo) are per card; always use the same card every day.</li>\n<li>The duress PIN (if set up) deletes all other databases when entered.</li></ul>"
+msgstr "\n<h2>Bei Verlust oder Diebstahl</h2><ol>\n<li>Ruhe bewahren: Ohne Geräte-PIN ist der MiixKey gesperrt, die Datenbank ist zusätzlich verschlüsselt.</li>\n<li>Bei jedem Konto oben den Passkey des verlorenen Geräts <b>entfernen</b> (Kontoeinstellungen → Sicherheit),\n    Anmeldung per Zweitschlüssel oder Wiederherstellungscode.</li>\n<li>SSH-Schlüssel des Geräts auf allen Servern/GitLab <b>löschen</b> (Fingerprints siehe oben).</li>\n<li>Das <b>Masterpasswort</b> der Datenbank ändern (die Datei auf dem Gerät ist verschlüsselt, aber sicher ist sicher).</li>\n<li>sudo/Anmeldung: in der App „Linux-Integration → Alles zurücknehmen“, danach neues Gerät registrieren.</li>\n<li>Ersatzgerät einrichten: siehe unten.</li></ol>\n<h2>Bei Defekt / Ersatzgerät</h2><ol>\n<li>Neues Gerät: Firmware aktualisieren, Zeitzone einstellen.</li>\n<li>App → „Sicherung &amp; Umzug“ → Komplett-Sicherung öffnen → aufs Gerät zurückspielen.</li>\n<li>Passkeys und auf der Karte erzeugte Schlüssel lassen sich nicht übertragen: bei jedem Konto neu registrieren,\n    SSH-Schlüssel neu erzeugen und eintragen, Git-Signatur neu aktivieren, sudo neu registrieren.</li></ol>\n<h2>Wichtige Hinweise</h2><ul>\n<li>Nie den FIDO-Reset ausführen, solange Passkeys benötigt werden – er löscht alle Passkeys.</li>\n<li>Registrierungen (Passkeys, SSH, sudo) gelten pro Karte; im Alltag immer dieselbe Karte verwenden.</li>\n<li>Zwangsmodus-PIN (falls eingerichtet) löscht beim Eingeben alle anderen Datenbanken.</li></ul>"
+
+msgid "<h2>Linux</h2><p>Git signing: {aktiv__e_g_format_if_g_c} · sudo via MiixKey: {e_p_sudo} · login via MiixKey: {e_p_system} · registered keys (pam_u2f): {integration_u2f_register}</p>"
+msgstr "<h2>Linux</h2><p>Git-Signatur: {aktiv__e_g_format_if_g_c} · sudo per MiixKey: {e_p_sudo} · Anmeldung per MiixKey: {e_p_system} · Registrierte Schlüssel (pam_u2f): {integration_u2f_register}</p>"
+
+msgid "</table><p>Added on (servers, GitLab, GitHub …): "
+msgstr "</table><p>Eingetragen auf (Server, GitLab, GitHub …): "
+
+msgid "<table><tr><th>File</th><th>Comment</th><th>Fingerprint</th></tr>"
+msgstr "<table><tr><th>Datei</th><th>Kommentar</th><th>Fingerprint</th></tr>"
+
+msgid "<h2>SSH keys on the MiixKey</h2>"
+msgstr "<h2>SSH-Schlüssel auf dem MiixKey</h2>"
+
+msgid "<p>No list available – use “Read passkeys” in the card inventory. Accounts with a classic security key (2FA/U2F) never appear in a list – please add them by hand:</p><p>"
+msgstr "<p>Keine Liste vorhanden – im Karten-Inventar „Passkeys mitlesen“ verwenden. Konten mit klassischem Sicherheitsschlüssel (2FA/U2F) erscheinen nie in einer Liste – bitte von Hand ergänzen:</p><p>"
+
+msgid "☐ (only on one device!)"
+msgstr "☐ (nur auf einem Gerät!)"
+
+msgid "<table><tr><th>Account</th><th>Second key registered?</th></tr>"
+msgstr "<table><tr><th>Konto</th><th>Zweiter Schlüssel registriert?</th></tr>"
+
+msgid "<h2>Accounts with a passkey on the MiixKey</h2>"
+msgstr "<h2>Konten mit Passkey auf dem MiixKey</h2>"
+
+msgid "<p>Not recorded yet (page “Card inventory”).</p>"
+msgstr "<p>Noch nicht erfasst (Seite „Karten-Inventar“).</p>"
+
+msgid "not recorded"
+msgstr "nicht erfasst"
+
+msgid "<table><tr><th>Device</th><th>Card</th><th>Passkeys</th><th>OpenPGP</th><th>PIV</th></tr>"
+msgstr "<table><tr><th>Gerät</th><th>Karte</th><th>Passkeys</th><th>OpenPGP</th><th>PIV</th></tr>"
+
+msgid "\n<h2>Where is what?</h2><table>\n<tr><td>KeePassXC database</td><td>{e_st_kdbx_source_or}</td></tr>\n<tr><td>Automatic database backups</td><td>{e_backup_root_dir}</td></tr>\n<tr><td>Last full backup</td><td>{e_last_full}{e_full_1_if_full_else}</td></tr>\n<tr><td>Second copy of the full backup</td><td>{blank}</td></tr>\n<tr><td>Master password deposited at</td><td>{blank}</td></tr>\n<tr><td>FIDO/card PINs deposited at</td><td>{blank}</td></tr>\n<tr><td>Recovery codes of the accounts</td><td>{blank}</td></tr>\n<tr><td>Passphrase of the full backup at</td><td>{blank}</td></tr>\n<tr><td>Trusted person / emergency contact</td><td>{blank}</td></tr>\n</table>"
+msgstr "\n<h2>Wo ist was?</h2><table>\n<tr><td>KeePassXC-Datenbank</td><td>{e_st_kdbx_source_or}</td></tr>\n<tr><td>Automatische Datenbank-Backups</td><td>{e_backup_root_dir}</td></tr>\n<tr><td>Letzte Komplett-Sicherung</td><td>{e_last_full}{e_full_1_if_full_else}</td></tr>\n<tr><td>Zweite Kopie der Komplett-Sicherung</td><td>{blank}</td></tr>\n<tr><td>Masterpasswort hinterlegt bei</td><td>{blank}</td></tr>\n<tr><td>FIDO-/Karten-PINs hinterlegt bei</td><td>{blank}</td></tr>\n<tr><td>Wiederherstellungscodes der Konten</td><td>{blank}</td></tr>\n<tr><td>Passphrase der Komplett-Sicherung bei</td><td>{blank}</td></tr>\n<tr><td>Vertrauensperson / Notfallkontakt</td><td>{blank}</td></tr>\n</table>"
+
+msgid "never"
+msgstr "noch nie"
+
+msgid "\n<h1>MiixKey – emergency sheet</h1>\n<p>Created on {now} for {e_getpass_getuser}@{e_socket_gethostname} with miixkey-linux {version}.\n<b>This sheet contains no passwords or PINs.</b> Keep it printed in a safe place\n(e.g. with the recovery codes) and create it again after changes.</p>\n<h2>Devices</h2><table>\n<tr><th>Device</th><th>Main firmware</th><th>NRF firmware</th></tr>"
+msgstr "\n<h1>MiixKey – Notfallblatt</h1>\n<p>Erstellt am {now} für {e_getpass_getuser}@{e_socket_gethostname} mit miixkey-linux {version}.\n<b>Dieses Blatt enthält keine Passwörter oder PINs.</b> Ausgedruckt an einem sicheren Ort aufbewahren\n(z.B. bei den Wiederherstellungscodes) und nach Änderungen neu erstellen.</p>\n<h2>Geräte</h2><table>\n<tr><th>Gerät</th><th>Hauptfirmware</th><th>NRF-Firmware</th></tr>"
+
+msgid "{p_name} – SHA-256 verified"
+msgstr "{p_name} – SHA-256 geprüft"
+
+msgid "🆕 Update available"
+msgstr "🆕 Update verfügbar"
+
+msgid "Install {ch_flatpak_id} from Flathub for your user?"
+msgstr "{ch_flatpak_id} von Flathub für Ihren Benutzer installieren?"
+
+msgid "Not installed. Installation via Flatpak (Flathub, only for your user, no root needed)."
+msgstr "Nicht installiert. Installation per Flatpak (Flathub, nur für Ihren Benutzer, kein Root nötig)."
+
+msgid "Installed. Connects via USB or Bluetooth."
+msgstr "Installiert. Verbindet sich per USB oder Bluetooth."
+
+msgid "Not connected."
+msgstr "Nicht verbunden."
+
+msgid "Not connected: {m}"
+msgstr "Nicht verbunden: {m}"
+
+msgid " (off)"
+msgstr " (aus)"
+
+msgid "Connected via {st_port} · firmware {st_version}"
+msgstr "Verbunden über {st_port} · Firmware {st_version}"
+
+msgid "Flashing: on the device <i>NRF Mode → Chameleon</i> and <i>Switch USB to NRF</i> → in the client <i>Settings → Flash Firmware Package via DFU</i> → choose the verified ZIP (do <b>not</b> rename or unpack it). Never flash the original ChameleonUltra firmware onto the MiixKey – it can damage the device."
+msgstr "Flashen: Am Gerät <i>NRF Mode → Chameleon</i> und <i>Switch USB to NRF</i> → im Client <i>Settings → Flash Firmware Package via DFU</i> → die geprüfte ZIP wählen (<b>nicht</b> umbenennen oder entpacken). Nie die originale ChameleonUltra-Firmware auf den MiixKey flashen – das kann das Gerät beschädigen."
+
+msgid "Download and verify"
+msgstr "Herunterladen und prüfen"
+
+msgid "detected when reading"
+msgstr "wird beim Lesen erkannt"
+
+msgid "<b>How to connect the Chameleon via USB</b> (on the MiixKey under <i>Settings → NRF Settings</i>):<ol style='margin-top:4px'><li>choose <b>NRF Mode → Chameleon</b> (not “NFC+BT”)</li><li>turn on <b>Switch USB to NRF</b> – <u>both</u> are needed</li><li>wait a moment (re-plug the cable if needed) – this page detects the Chameleon automatically</li></ol>While USB is connected to the NRF chip, drive, time sync, passkeys and smart card are not reachable. Afterwards turn <b>Switch USB to NRF</b> off again.<br><i>Without USB:</i> in “Chameleon” mode the ChameleonUltraGUI app also connects via Bluetooth."
+msgstr "<b>So verbinden Sie den Chameleon per USB</b> (am MiixKey unter <i>Settings → NRF Settings</i>):<ol style='margin-top:4px'><li><b>NRF Mode → Chameleon</b> wählen (nicht „NFC+BT“)</li><li><b>Switch USB to NRF</b> einschalten – <u>beides</u> ist nötig</li><li>Kurz warten (ggf. Kabel neu einstecken) – diese Seite erkennt den Chameleon automatisch</li></ol>Solange der USB-Anschluss am NRF-Chip hängt, sind Laufwerk, Zeitsync, Passkeys und Smartcard nicht erreichbar. Danach <b>Switch USB to NRF</b> wieder ausschalten.<br><i>Ohne USB:</i> Im Modus „Chameleon“ verbindet sich die ChameleonUltraGUI-App auch per Bluetooth."
+
+msgid "The Chameleon function is based on <b>ChameleonUltra</b> (NRF52840). This page only reads; editing and emulating cards and flashing the NRF firmware is done by the official client. Only use your own cards."
+msgstr "Die Chameleon-Funktion basiert auf <b>ChameleonUltra</b> (NRF52840). Hier wird nur gelesen; Karten bearbeiten, emulieren und die NRF-Firmware flashen erledigt der offizielle Client. Nur eigene Karten verwenden."
+
+msgid "Error {r_returncode}"
+msgstr "Fehler {r_returncode}"
+
+msgid "Cancelled (administrator password not confirmed)"
+msgstr "Abgebrochen (Administrator-Passwort nicht bestätigt)"
+
+msgid "Helper program missing – please install the MiixKey package (./install.sh)"
+msgstr "Hilfsprogramm fehlt – bitte das MiixKey-Paket installieren (./install.sh)"
+
+msgid "The device asks for a PIN – please run in a terminal: pamu2fcfg -u {user} -o {pam_origin} -i {pam_origin} >> {u2f_keys}"
+msgstr "Das Gerät verlangt eine PIN – bitte im Terminal ausführen: pamu2fcfg -u {user} -o {pam_origin} -i {pam_origin} >> {u2f_keys}"
+
+msgid "pamu2fcfg is not installed (sudo dnf install pamu2fcfg pam-u2f)"
+msgstr "pamu2fcfg ist nicht installiert (sudo dnf install pamu2fcfg pam-u2f)"
+
+msgid "No MiixKey registered yet – first “1. Register”"
+msgstr "Noch kein MiixKey registriert – zuerst „1. Registrieren“"
+
+msgid "Unexpected output from pamu2fcfg"
+msgstr "Unerwartete Ausgabe von pamu2fcfg"
+
+msgid "Commit signed, check: "
+msgstr "Commit signiert, Prüfung: "
+
+msgid "Signature valid ✅"
+msgstr "Signatur gültig ✅"
+
+msgid "The public key of the card is not in the GnuPG keyring. Get it with “fetch” in “gpg --card-edit” or import the .asc file."
+msgstr "Der öffentliche Schlüssel zur Karte ist nicht im GnuPG-Schlüsselbund. In „gpg --card-edit“ mit „fetch“ holen oder die .asc-Datei importieren."
+
+msgid "Invalid fingerprint"
+msgstr "Ungültiger Fingerprint"
+
+msgid "git user.email is not set (git config --global user.email …)"
+msgstr "git user.email ist nicht gesetzt (git config --global user.email …)"
+
+msgid "{cmd_0}: timeout (confirmed on the device?)"
+msgstr "{cmd_0}: Zeitüberschreitung (am Gerät bestätigt?)"
+
+msgid "{cmd_0} is not installed"
+msgstr "{cmd_0} ist nicht installiert"
+
+msgid "Invalid host pattern: {h}"
+msgstr "Ungültiges Host-Muster: {h}"
+
+msgid "Host patterns must not contain line breaks"
+msgstr "Host-Muster dürfen keine Zeilenumbrüche enthalten"
+
+msgid "{block_begin}\n# OpenPGP authentication key of the MiixKey via gpg-agent\nHost {join_hosts}\n    IdentityAgent ${{XDG_RUNTIME_DIR}}/gnupg/S.gpg-agent.ssh\n# back to the global scope so that following settings apply to all hosts again\nMatch all\n{block_end}\n"
+msgstr "{block_begin}\n# OpenPGP-Authentifizierungsschlüssel des MiixKey über gpg-agent\nHost {join_hosts}\n    IdentityAgent ${{XDG_RUNTIME_DIR}}/gnupg/S.gpg-agent.ssh\n# zurück in den globalen Bereich, damit folgende Einstellungen weiter für alle Hosts gelten\nMatch all\n{block_end}\n"
+
+msgid "unknown error"
+msgstr "unbekannter Fehler"
+
+msgid "No confirmation on the device (timeout)."
+msgstr "Keine Bestätigung am Gerät erhalten (Zeitüberschreitung)."
+
+msgid "No FIDO device found – MiixKey in normal mode and unlocked?"
+msgstr "Kein FIDO-Gerät gefunden – MiixKey im Normalmodus und entsperrt?"
+
+msgid "Wrong FIDO PIN. Please do not guess repeatedly – after several failed attempts FIDO gets blocked."
+msgstr "FIDO-PIN falsch. Bitte nicht wiederholt raten – nach mehreren Fehlversuchen wird FIDO gesperrt."
+
+msgid "No SSH keys found on the selected card – probably the wrong card is selected on the device (Smart Card → Select Card). (OpenSSH: "
+msgstr "Auf der gewählten Karte wurden keine SSH-Schlüssel gefunden – vermutlich ist am Gerät die falsche Karte gewählt (Smart Card → Select Card). (OpenSSH: "
+
+msgid "Only {info_pin_retries} FIDO PIN attempts left – please unlock on the device with the correct PIN first."
+msgstr "Nur noch {info_pin_retries} FIDO-PIN-Versuche – bitte zuerst am Gerät mit der richtigen PIN entsperren."
+
+msgid "No FIDO PIN is set on the selected card yet. Please set a PIN first (page “Passkeys” → PIN, or with the first passkey in the browser) – or select the card you use every day."
+msgstr "Auf der gewählten Karte ist noch keine FIDO-PIN gesetzt. Bitte zuerst eine PIN setzen (Seite „Passkeys“ → PIN, oder beim ersten Passkey im Browser) – oder die Karte wählen, die Sie im Alltag nutzen."
+
+msgid "MiixKey not reachable (normal mode active?): {exc}"
+msgstr "MiixKey nicht erreichbar (Normalmodus aktiv?): {exc}"
+
+msgid "No FIDO PIN is set on the card selected on the device – there can be no SSH key on it. On the MiixKey select the card on which the key was created (Smart Card → Select Card)."
+msgstr "Auf der am Gerät gewählten Karte ist keine FIDO-PIN gesetzt – dort kann kein SSH-Schlüssel liegen. Am MiixKey die Karte wählen, auf der der Schlüssel erzeugt wurde (Smart Card → Select Card)."
+
+msgid "Public key could not be read"
+msgstr "Öffentlicher Schlüssel konnte nicht gelesen werden"
+
+msgid "Application name must start with 'ssh:' and may only contain letters, digits, . _ -"
+msgstr "Anwendungsname muss mit 'ssh:' beginnen und darf nur Buchstaben, Ziffern, . _ - enthalten"
+
+msgid "{path} already exists – nothing is overwritten"
+msgstr "{path} existiert bereits – es wird nichts überschrieben"
+
+msgid "The firmware removes spaces at the beginning or end – please leave them out"
+msgstr "Leerzeichen am Anfang oder Ende entfernt die Firmware – bitte weglassen"
+
+msgid "The master password may be at most {limits_max_master_passwo} UTF-8 bytes long (input limit of the firmware)"
+msgstr "Das Masterpasswort darf höchstens {limits_max_master_passwo} UTF-8-Bytes lang sein (Eingabegrenze der Firmware)"
+
+msgid "The master password must not be empty"
+msgstr "Das Masterpasswort darf nicht leer sein"
+
+msgid "AES-KDF rounds must be between {limits_min_aes_kdf_round} and {limits_max_aes_kdf_round}"
+msgstr "AES-KDF-Runden müssen zwischen {limits_min_aes_kdf_round} und {limits_max_aes_kdf_round} liegen"
+
+msgid "KDBX 3 cannot be converted directly. Please open it in KeePassXC: Database → Database settings → Security → database format “KDBX 4”, save – then “miixkey convert” or “Database to device”."
+msgstr "KDBX 3 kann nicht direkt umgewandelt werden. Bitte in KeePassXC öffnen: Datenbank → Datenbank-Einstellungen → Sicherheit → Datenbankformat „KDBX 4“, speichern – danach „miixkey convert“ bzw. „Datenbank aufs Gerät“."
+
+msgid "New title '{new}' is longer than {limits_max_title_bytes} bytes"
+msgstr "Neuer Titel '{new}' ist länger als {limits_max_title_bytes} Bytes"
+
+msgid "A title must not be empty"
+msgstr "Ein Titel darf nicht leer sein"
+
+msgid "Entry '{label}': {human} is {n} bytes; the limit is {maximum}"
+msgstr "Eintrag '{label}': {human} ist {n} Bytes; Limit ist {maximum}"
+
+msgid "Entry '{label}' has {values} values; the limit is {limits_max_values_per_en}"
+msgstr "Eintrag '{label}' hat {values} Werte; Limit ist {limits_max_values_per_en}"
+
+msgid "Database contains {attachments} attachments; the firmware does not support attachments"
+msgstr "Datenbank enthält {attachments} Anhänge; die Firmware unterstützt keine Anhänge"
+
+msgid " – fix with 'miixkey repair-db' or by saving in this app"
+msgstr " – mit 'miixkey repair-db' bzw. Speichern in dieser App beheben"
+
+msgid "{len_bad_shape} entries with an incomplete structure (can crash the device): "
+msgstr "{len_bad_shape} Einträge mit unvollständigem Aufbau (kann das Gerät abstürzen lassen): "
+
+msgid "Folder '{name}' has {len_g_entries} entries; the limit is {limits_max_entries_per_g}"
+msgstr "Ordner '{name}' hat {len_g_entries} Einträge; Limit ist {limits_max_entries_per_g}"
+
+msgid "Folder '{name}' has {len_g_subgroups} subfolders; the limit is {limits_max_child_groups_}"
+msgstr "Ordner '{name}' hat {len_g_subgroups} Unterordner; Limit ist {limits_max_child_groups_}"
+
+msgid "File is {file_bytes} bytes; the firmware limit is 4 MiB"
+msgstr "Datei ist {file_bytes} Bytes; Firmware-Limit ist 4 MiB"
+
+msgid "{rep_entries} entries; the firmware limit is {limits_max_total_entries}"
+msgstr "{rep_entries} Einträge; Firmware-Limit ist {limits_max_total_entries}"
+
+msgid "AES-KDF rounds {rep_kdf_rounds} > recommended {limits_max_aes_kdf_round} (unlocking on the device becomes slow)"
+msgstr "AES-KDF-Runden {rep_kdf_rounds} > empfohlen {limits_max_aes_kdf_round} (Entsperren auf dem Gerät wird langsam)"
+
+msgid "convert it into the v2 profile with 'convert'."
+msgstr "mit 'convert' ins v2-Profil umwandeln."
+
+msgid "First switch to KDBX 4 in KeePassXC, then "
+msgstr "Zuerst in KeePassXC auf KDBX 4 umstellen, dann "
+
+msgid "Database matches no firmware profile (KDBX 4.0 + AES-KDF, v1 or v2). "
+msgstr "Datenbank entspricht keinem Firmware-Profil (KDBX 4.0 + AES-KDF, v1 oder v2). "
+
+msgid "No instructions are available for this service."
+msgstr "Für diesen Dienst ist keine Anleitung hinterlegt."
+
+msgid "{len_items} recommendations · {pk} services with passkey sign-in"
+msgstr "{len_items} Empfehlungen · {pk} Dienste mit Passkey-Anmeldung"
+
+msgid "First open a database under “Entries”."
+msgstr "Zuerst unter „Einträge“ eine Datenbank öffnen."
+
+msgid "Double-click opens the service's instructions. Passkeys apply per card of the MiixKey – and for important accounts always add a second key or recovery codes."
+msgstr "Doppelklick öffnet die Anleitung des Dienstes. Passkeys gelten pro Karte des MiixKey – und für wichtige Konten immer einen zweiten Schlüssel oder Wiederherstellungscodes anlegen."
+
+msgid "Entry"
+msgstr "Eintrag"
+
+msgid "Shows where you can protect your accounts better with the MiixKey: passkey sign-in, security key or TOTP. For this the public lists of 2fa.directory and passkeys.directory are loaded (cached for 7 days); matching them with your entries happens only locally."
+msgstr "Zeigt, wo Sie Ihre Konten mit dem MiixKey besser schützen können: Passkey-Anmeldung, Sicherheitsschlüssel oder TOTP. Dafür werden die öffentlichen Listen von 2fa.directory und passkeys.directory geladen (7 Tage zwischengespeichert); der Abgleich mit Ihren Einträgen geschieht nur lokal."
+
+msgid "“Eject safely” before leaving USB mode – otherwise the file may arrive empty."
+msgstr "Vor dem Verlassen des USB-Modus „Sicher auswerfen“ – sonst kann die Datei leer ankommen."
+
+msgid "{p_name} is on the device ({p_stat_st_size} bytes, verified).\n\nEject safely now? Then leave USB mode on the device."
+msgstr "{p_name} ist auf dem Gerät ({p_stat_st_size} Bytes, geprüft).\n\nJetzt sicher auswerfen? Danach am Gerät den USB-Modus verlassen."
+
+msgid "Test script saved"
+msgstr "Test-Skript gespeichert"
+
+msgid "Keyboard test"
+msgstr "Tastatur-Test"
+
+msgid ", verified and drive ejected – now leave USB mode on the device."
+msgstr ", geprüft und Laufwerk ausgeworfen – USB-Modus am Gerät jetzt beenden."
+
+msgid "Test entry removed"
+msgstr "Test-Eintrag entfernt"
+
+msgid "Test entry created"
+msgstr "Test-Eintrag angelegt"
+
+msgid "No test entry present"
+msgstr "Kein Test-Eintrag vorhanden"
+
+msgid "From the keyboard test of the MiixKey app. Can be deleted."
+msgstr "Vom Tastatur-Test der MiixKey-App. Kann gelöscht werden."
+
+msgid "Computer: <b>{escape_host}</b><br>The device types passwords like: <b>{escape_pw}</b> · problem characters: <code>{escape_bad_or_keine}</code><br>The device types scripts like: <b>{escape_sc}</b> · problem characters: <code>{escape_sbad_or_keine}</code><br><small>(derived from the tests – the device cannot be queried directly)</small>"
+msgstr "Rechner: <b>{escape_host}</b><br>Passwörter tippt das Gerät wie: <b>{escape_pw}</b> · Problemzeichen: <code>{escape_bad_or_keine}</code><br>Skripte tippt das Gerät wie: <b>{escape_sc}</b> · Problemzeichen: <code>{escape_sbad_or_keine}</code><br><small>(aus den Tests abgeleitet – das Gerät lässt sich nicht direkt abfragen)</small>"
+
+msgid "Reset result"
+msgstr "Ergebnis zurücksetzen"
+
+msgid "Test field – click here, then send the password or start the script on the MiixKey …"
+msgstr "Testfeld – hier klicken, dann am MiixKey das Passwort senden bzw. das Skript starten …"
+
+msgid "Test script to device"
+msgstr "Test-Skript aufs Gerät"
+
+msgid "USB mode → “Test script to device” → eject → click into the test field → on the MiixKey <i>Script → miixkey-keyboard-test</i>. Note: scripts may type differently than passwords."
+msgstr "USB-Modus → „Test-Skript aufs Gerät“ → auswerfen → ins Testfeld klicken → am MiixKey <i>Script → miixkey-keyboard-test</i>. Hinweis: Skripte können anders tippen als Passwörter."
+
+msgid "Test via a script (alternative)"
+msgstr "Test über ein Skript (Alternative)"
+
+msgid "Remove test entry"
+msgstr "Test-Eintrag entfernen"
+
+msgid "Create test entry"
+msgstr "Test-Eintrag anlegen"
+
+msgid "<ol><li>USB mode → “Create test entry” (the device database is opened, entry “{kbdtest_test_entry_title}” is added, verified and the drive is ejected automatically) → leave USB mode.</li><li>On the MiixKey: Passwords → <i>{kbdtest_test_entry_title}</i> → send password – click into the test field below first.</li><li>Click “Evaluate”. Afterwards remove the entry again.</li></ol>"
+msgstr "<ol><li>USB-Modus → „Test-Eintrag anlegen“ (Gerätedatenbank wird geöffnet, Eintrag „{kbdtest_test_entry_title}“ hinzugefügt, geprüft und das Laufwerk automatisch ausgeworfen) → USB-Modus verlassen.</li><li>Am MiixKey: Passwörter → <i>{kbdtest_test_entry_title}</i> → Passwort senden – vorher unten ins Testfeld klicken.</li><li>„Auswerten“ klicken. Danach den Eintrag wieder entfernen.</li></ol>"
+
+msgid "Test via a password entry (recommended – checks exactly how passwords are typed)"
+msgstr "Test über einen Passwort-Eintrag (empfohlen – prüft genau das Tippen von Passwörtern)"
+
+msgid "{len_out} script(s) exported to {target}"
+msgstr "{len_out} Skript(e) exportiert nach {target}"
+
+msgid "Export to"
+msgstr "Exportieren nach"
+
+msgid "{done} script(s) imported"
+msgstr "{done} Skript(e) importiert"
+
+msgid "Ducky scripts (*.txt *.dd)"
+msgstr "Ducky-Skripte (*.txt *.dd)"
+
+msgid "Import scripts"
+msgstr "Skripte importieren"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete {self_current_name} from the device?\nTip: “Export all” first."
+msgstr "{self_current_name} vom Gerät löschen?\nTipp: vorher „Alle exportieren“."
+
+msgid "Delete script"
+msgstr "Skript löschen"
+
+msgid "{self_current_name} saved – “Eject safely” before leaving USB mode"
+msgstr "{self_current_name} gespeichert – vor dem Verlassen des USB-Modus „Sicher auswerfen“"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "The script contains {len_errors} errors. The device may skip or stop there.\nSave anyway?"
+msgstr "Das Skript enthält {len_errors} Fehler. Das Gerät überspringt oder stoppt dort evtl.\nTrotzdem speichern?"
+
+msgid "How should the script be saved?<br><br>This computer uses the layout <b>{lay_name_or}</b>, {tested}. Without adaptation <b>{conv_changed}</b> characters/keys would arrive wrongly (e.g. y↔z, umlauts instead of special characters).<ul><li><b>Adapted</b>: rewritten so that it arrives correctly on this layout (special characters via AltGr if needed). The original stays in the script as a comment and appears in the editor again when opened.</li><li><b>Native</b>: unchanged – right for computers with a US layout.</li></ul>"
+msgstr "Wie soll das Skript gespeichert werden?<br><br>Dieser Rechner nutzt das Layout <b>{lay_name_or}</b>, {tested}. Ohne Anpassung kämen <b>{conv_changed}</b> Zeichen/Tasten falsch an (z.B. y↔z, Umlaute statt Sonderzeichen).<ul><li><b>Angepasst</b>: wird so umgeschrieben, dass es auf diesem Layout richtig ankommt (Sonderzeichen ggf. per AltGr). Das Original bleibt als Kommentar im Skript und erscheint beim Öffnen wieder im Editor.</li><li><b>Nativ</b>: unverändert – richtig für Rechner mit US-Layout.</li></ul>"
+
+msgid "Save script"
+msgstr "Skript speichern"
+
+msgid "<br><br>⚠ Not reachable on this layout (left unchanged and will arrive wrongly): <code>{escape_join_conv_unreach}</code>"
+msgstr "<br><br>⚠ Nicht erreichbar auf diesem Layout (bleiben unverändert und kommen falsch an): <code>{escape_join_conv_unreach}</code>"
+
+msgid "the script test has not been done yet – <b>US</b> is assumed (factory setting of the firmware)"
+msgstr "der Skript-Test wurde noch nicht gemacht – angenommen wird <b>US</b> (Werkseinstellung der Firmware)"
+
+msgid "according to the script test the device types scripts like <b>{kbdtest_layout_name_dev_}</b>"
+msgstr "laut Skript-Test tippt das Gerät Skripte wie <b>{kbdtest_layout_name_dev_}</b>"
+
+msgid "Layout adaptation not possible ({exc}) – script stays unchanged"
+msgstr "Layout-Anpassung nicht möglich ({exc}) – Skript bleibt unverändert"
+
+msgid "{name} created – “Eject safely” before leaving USB mode"
+msgstr "{name} angelegt – vor dem Verlassen des USB-Modus „Sicher auswerfen“"
+
+msgid "Template"
+msgstr "Vorlage"
+
+msgid "Choose a template – it is created as a new script and can be adapted afterwards."
+msgstr "Vorlage wählen – sie wird als neues Skript angelegt und kann danach angepasst werden."
+
+msgid "Script from template"
+msgstr "Skript aus Vorlage"
+
+msgid "New script"
+msgstr "Neues Skript"
+
+msgid "REM New script\n"
+msgstr "REM Neues Skript\n"
+
+msgid "File name (.txt or .dd):"
+msgstr "Dateiname (.txt oder .dd):"
+
+msgid "Note: the script seems to contain a password. Scripts are stored as plain text on the drive."
+msgstr "Hinweis: Das Skript scheint ein Passwort zu enthalten. Skripte liegen im Klartext auf dem Laufwerk."
+
+msgid "Line {no}: warning: {join_hit} arrives wrongly according to the keyboard test (the device types scripts like {lay}) – choose “Adapted” when saving"
+msgstr "Zeile {no}: Warnung: {join_hit} kommt laut Tastatur-Test falsch an (Skripte tippt das Gerät wie {lay}) – beim Speichern „Angepasst“ wählen"
+
+msgid "{path_name}: rewritten for the computer's layout – the original is shown"
+msgstr "{path_name}: für das Rechner-Layout umgeschrieben – angezeigt wird das Original"
+
+msgid "Script"
+msgstr "Skript"
+
+msgid "Discard changes?"
+msgstr "Änderungen verwerfen?"
+
+msgid "Unsaved changes"
+msgstr "Ungespeicherte Änderungen"
+
+msgid "{self_list_count} script(s) in {d}. Run on the device: menu “Script”. Tip: the keyboard layout of the target PC must match the device (Settings → Keyboard Layout)."
+msgstr "{self_list_count} Skript(e) in {d}. Ausführen am Gerät: Menü „Script“. Tipp: Am Ziel-PC muss das Tastaturlayout zum Gerät passen (Settings → Keyboard Layout)."
+
+msgid "Drive not mounted – enable USB mode on the device. Scripts are run on the device in the “Script” menu (the device types them as a keyboard)."
+msgstr "Laufwerk nicht eingehängt – am Gerät den USB-Modus aktivieren. Ausgeführt werden Skripte am Gerät im Menü „Script“ (das Gerät tippt sie als Tastatur)."
+
+msgid "Delete…"
+msgstr "Löschen…"
+
+msgid "From template…"
+msgstr "Aus Vorlage…"
+
+msgid "New…"
+msgstr "Neu…"
+
+msgid "Select the right card on the device before every action (Smart Card → Select Card)."
+msgstr "Vor jeder Aktion am Gerät die richtige Karte wählen (Smart Card → Select Card)."
+
+msgid "Factory defaults per manufacturer: PIN 123456, PUK 12345678 and a default management key. Change all three before productive use (PUK: -a change-puk, key: -a set-mgm-key).\nMax. 3 failed attempts!"
+msgstr "Werkseinstellungen laut Hersteller: PIN 123456, PUK 12345678 und ein Standard-Verwaltungsschlüssel. Vor produktiver Nutzung alle drei ändern (PUK: -a change-puk, Schlüssel: -a set-mgm-key).\nMax. 3 Fehlversuche!"
+
+msgid "This needs yubico-piv-tool:\n  sudo dnf install yubico-piv-tool"
+msgstr "Dafür wird yubico-piv-tool benötigt:\n  sudo dnf install yubico-piv-tool"
+
+msgid "Change PIV PIN"
+msgstr "PIV-PIN ändern"
+
+msgid "Save public key"
+msgstr "Öffentlichen Schlüssel speichern"
+
+msgid "The public key is not in the keyring. Get it with “fetch” in “Edit card”; after generating it is there automatically."
+msgstr "Der öffentliche Schlüssel ist nicht im Schlüsselbund. In „Karte bearbeiten“ mit „fetch“ holen bzw. nach dem Erzeugen ist er automatisch vorhanden."
+
+msgid "There is no OpenPGP signing key on the active card."
+msgstr "Auf der aktiven Karte ist kein OpenPGP-Signaturschlüssel."
+
+msgid "Export public key…"
+msgstr "Öffentlichen Schlüssel exportieren…"
+
+msgid "Enter: “admin”, then e.g. “name”, “url”, “key-attr” (ECC/Curve25519 recommended), “generate” (overwrites keys on the card!), “quit”."
+msgstr "Eingeben: „admin“, dann z.B. „name“, „url“, „key-attr“ (ECC/Curve25519 empfohlen), „generate“ (überschreibt Schlüssel auf der Karte!), „quit“."
+
+msgid "Edit card (name, URL, keys)"
+msgstr "Karte bearbeiten (Name, URL, Schlüssel)"
+
+msgid "Menu: 1 = change PIN, 3 = change admin PIN, 4 = set reset code.\nFactory default: PIN 123456, admin PIN 12345678. Max. 3 failed attempts!"
+msgstr "Menü: 1 = PIN ändern, 3 = Admin-PIN ändern, 4 = Reset-Code setzen.\nWerkseinstellung: PIN 123456, Admin-PIN 12345678. Max. 3 Fehlversuche!"
+
+msgid "Change OpenPGP PINs"
+msgstr "OpenPGP-PINs ändern"
+
+msgid "Manage (via GnuPG or yubico-piv-tool in the terminal – PINs never pass through this app)"
+msgstr "Verwalten (über GnuPG bzw. yubico-piv-tool im Terminal – PINs gehen nie durch diese App)"
+
+msgid "Status: no wallet connection detected (open “Jade” on the device)."
+msgstr "Status: keine Wallet-Verbindung erkannt (am Gerät „Jade“ öffnen)."
+
+msgid "proven Bitcoin wallet with many options"
+msgstr "bewährte Bitcoin-Wallet mit vielen Optionen"
+
+msgid "from the maker of the Jade firmware, simple, Bitcoin and Liquid"
+msgstr "vom Hersteller der Jade-Firmware, einfach, Bitcoin und Liquid"
+
+msgid "Programs (Flatpak, for your user)"
+msgstr "Programme (Flatpak, für Ihren Benutzer)"
+
+msgid "<b>How to connect</b><ol><li>Open <i>Jade</i> on the MiixKey – USB and Bluetooth switch to the wallet automatically (and back when leaving).</li><li>Start a program below and choose “Jade” as hardware wallet (USB).</li><li>Operation on the device: tap = confirm, long press = back to the MiixKey main menu.</li></ol>Write the <b>recovery words (seed)</b> only on paper/metal, never photograph them or type them on the PC. They are the only backup of the wallet – the full backup of this app does not contain them."
+msgstr "<b>So verbinden</b><ol><li>Am MiixKey <i>Jade</i> öffnen – USB und Bluetooth schalten automatisch auf die Wallet um (beim Verlassen zurück).</li><li>Unten ein Programm starten und „Jade“ als Hardware-Wallet wählen (USB).</li><li>Bedienung am Gerät: Tippen = bestätigen, lange drücken = zurück zum MiixKey-Hauptmenü.</li></ol><b>Wiederherstellungswörter (Seed)</b> nur auf Papier/Metall notieren, nie fotografieren oder am PC eingeben. Sie sind die einzige Sicherung der Wallet – die Komplett-Sicherung dieser App enthält sie nicht."
+
+msgid "The wallet function of the MiixKey is based on <b>Blockstream Jade</b> (Bitcoin/Liquid). It is used with Jade-compatible programs – this app deliberately rebuilds nothing. The private key never leaves the device; you confirm transactions on the display."
+msgstr "Die Wallet-Funktion des MiixKey basiert auf <b>Blockstream Jade</b> (Bitcoin/Liquid). Sie wird mit Jade-kompatiblen Programmen verwendet – nachgebaut wird hier bewusst nichts. Der private Schlüssel verlässt das Gerät nie; Transaktionen bestätigen Sie am Display."
+
+msgid "Remove {fname} ({title}) from the device? A backup is made first. If needed, also reset the mode on the device."
+msgstr "{fname} ({title}) vom Gerät entfernen? Vorher wird ein Backup angelegt. Den Modus am Gerät ggf. zusätzlich zurückstellen."
+
+msgid "Transferring…"
+msgstr "Übertrage…"
+
+msgid "{title}: database password"
+msgstr "{title}: Datenbank-Passwort"
+
+msgid "{target_name} – eject the drive, USB mode off, “Reload Database” on the device."
+msgstr "{target_name} – Laufwerk auswerfen, USB-Modus aus, am Gerät „Reload Database“."
+
+msgid "This is your main database. This mode should use its own, reduced database with its own password. Continue anyway?"
+msgstr "Das ist Ihre Haupt-Datenbank. Für diesen Modus sollte eine eigene, reduzierte Datenbank mit eigenem Passwort verwendet werden. Trotzdem?"
+
+msgid "Database for the {title}"
+msgstr "Datenbank für den {title}"
+
+msgid "The duress PIN deletes ALL other databases and the smart card data (passkeys!) on the device.\nType “ZWANGSMODUS” to confirm:"
+msgstr "Die Zwangs-PIN löscht am Gerät ALLE anderen Datenbanken und die Smartcard-Daten (Passkeys!).\nZur Bestätigung „ZWANGSMODUS“ eintippen:"
+
+msgid "not set up"
+msgstr "nicht eingerichtet"
+
+msgid "Drive not mounted (USB mode)."
+msgstr "Laufwerk nicht eingehängt (USB-Modus)."
+
+msgid "<b>Setting up on the device</b> (per manufacturer, firmware ≥ 1.3.0):<ol><li>In normal mode set <i>Settings → MiixKey Mode</i> to the desired mode.</li><li>Restart (on USB: “Shutdown” in the main menu) and set the <b>PIN for this mode</b>.</li><li>Turn on <i>Settings → USB Mode</i> – then “Upload…” here (the app writes the file and the password into MiixKeyConfig.txt).</li><li>Eject the drive, USB mode off, <i>Reload Database</i>.</li><li>Back to normal mode (restart and unlock with the normal PIN).</li></ol>Each mode has its <b>own PIN and its own database password</b> – remember both well."
+msgstr "<b>Einrichten am Gerät</b> (laut Hersteller, Firmware ≥ 1.3.0):<ol><li>Im Normalmodus <i>Settings → MiixKey Mode</i> auf den gewünschten Modus stellen.</li><li>Neu starten (am USB: im Hauptmenü „Shutdown“) und die <b>PIN für diesen Modus</b> festlegen.</li><li><i>Settings → USB Mode</i> einschalten – dann hier „Aufspielen…“ (die App schreibt Datei und Passwort in MiixKeyConfig.txt).</li><li>Laufwerk auswerfen, USB-Modus aus, <i>Reload Database</i>.</li><li>Zurück in den Normalmodus (neu starten und mit der normalen PIN entsperren).</li></ol>Jeder Modus hat eine <b>eigene PIN und ein eigenes Datenbank-Passwort</b> – beide gut merken."
+
+msgid "For situations under duress: if the <b>duress PIN</b> is entered on the device, <b>the device immediately deletes all other databases and the smart card data</b> and shows only this decoy database. <span style='color:#c0392b'><b>Irreversible</b> – even if entered by mistake.</span> Content: plausible but unimportant entries."
+msgstr "Für Situationen unter Zwang: Wird am Gerät die <b>Zwangs-PIN</b> eingegeben, <b>löscht das Gerät sofort alle anderen Datenbanken und die Smartcard-Daten</b> und zeigt nur diese Täusch-Datenbank. <span style='color:#c0392b'><b>Endgültig</b> – auch versehentlich eingegeben.</span> Inhalt: glaubwürdige, aber unwichtige Einträge."
+
+msgid "In case something happens to you: a trusted person enters the <b>emergency PIN</b> on the device. The device then waits (on USB power) for a configurable time, default <b>48 hours</b>, and only then opens <b>only</b> this database. You can cancel during the waiting time (switch the device off). Only put access data here that the person should get."
+msgstr "Für den Fall, dass Ihnen etwas zustösst: Eine Vertrauensperson gibt am Gerät die <b>Notfall-PIN</b> ein. Das Gerät wartet dann (am USB-Strom) eine einstellbare Zeit, Standard <b>48 Stunden</b>, und öffnet erst danach <b>nur</b> diese Datenbank. Sie können in der Wartezeit abbrechen (Gerät ausschalten). Legen Sie hier nur Zugänge hinein, die die Person bekommen soll."
+
+msgid "Undone"
+msgstr "Zurückgenommen"
+
+msgid "This makes the MiixKey a system-wide alternative to the password: login (SDDM), screen lock, sudo and administrator dialogs.\n\nCaution: system-wide a touch is enough (without PIN). Whoever has your MiixKey and your computer can log in. The password stays valid.\n\nIn addition the system-wide variant uses the key file in your home directory: whoever sits at your unlocked session for a moment could add their own key there. For sudo alone “2. Enable for sudo” is safer (the key file belongs to root).\n\nReally enable?"
+msgstr "Damit gilt der MiixKey systemweit als Alternative zum Passwort: Anmeldung (SDDM), Bildschirmsperre, sudo und Administrator-Dialoge.\n\nAchtung: Systemweit genügt eine Berührung (ohne PIN). Wer Ihren MiixKey und Ihren Rechner hat, kann sich anmelden. Das Passwort bleibt gültig.\n\nZudem nutzt die systemweite Variante die Schlüsseldatei in Ihrem Home-Verzeichnis: Wer kurz an Ihrer entsperrten Sitzung sitzt, könnte dort einen eigenen Schlüssel eintragen. Für sudo allein ist „2. sudo einrichten“ sicherer (Schlüsseldatei gehört root).\n\nWirklich aktivieren?"
+
+msgid "Login & screen lock"
+msgstr "Anmeldung & Bildschirmsperre"
+
+msgid "Set up – please check with “3. Test”"
+msgstr "Eingerichtet – bitte mit „3. Testen“ prüfen"
+
+msgid "{n} keys for your user"
+msgstr "{n} Schlüssel für Ihren Benutzer"
+
+msgid "Waiting for confirmation on the MiixKey…"
+msgstr "Warte auf Bestätigung am MiixKey…"
+
+msgid "Confirm on the MiixKey in a moment (touch). You can add more keys (e.g. a spare MiixKey) the same way afterwards."
+msgstr "Gleich am MiixKey bestätigen (Berührung). Weitere Schlüssel (z.B. Ersatz-MiixKey) können Sie danach genauso hinzufügen."
+
+msgid "Signing a test commit – confirm on the MiixKey…"
+msgstr "Signiere Test-Commit – am MiixKey bestätigen…"
+
+msgid "Check with “Test signature”"
+msgstr "Mit „Testsignatur“ prüfen"
+
+msgid "Git signing active"
+msgstr "Git-Signatur aktiv"
+
+msgid "A signature is already set up ({cur_format} {cur_key}). Replace it?"
+msgstr "Es ist bereits eine Signatur eingerichtet ({cur_format} {cur_key}). Ersetzen?"
+
+msgid "Registered MiixKeys: <b>{n}</b> · sudo: <b>{text_st_sudo}</b> · login/lock: <b>{system}</b>"
+msgstr "Registrierte MiixKeys: <b>{n}</b> · sudo: <b>{text_st_sudo}</b> · Anmeldung/Sperre: <b>{system}</b>"
+
+msgid "off"
+msgstr "aus"
+
+msgid "active"
+msgstr "aktiv"
+
+msgid "active (touch + PIN)"
+msgstr "aktiv (Berührung + PIN)"
+
+msgid "active (touch)"
+msgstr "aktiv (Berührung)"
+
+msgid "OpenPGP signing key of the card"
+msgstr "OpenPGP-Signaturschlüssel der Karte"
+
+msgid "Off. Choose a MiixKey key – every commit then needs a confirmation on the device."
+msgstr "Aus. Wählen Sie einen MiixKey-Schlüssel – jeder Commit verlangt dann eine Bestätigung am Gerät."
+
+msgid "✅ Active: format <b>{g_format_or_openpgp}</b>, key {g_key}"
+msgstr "✅ Aktiv: Format <b>{g_format_or_openpgp}</b>, Schlüssel {g_key}"
+
+msgid "git is not installed (sudo dnf install git)."
+msgstr "git ist nicht installiert (sudo dnf install git)."
+
+msgid "The password always keeps working (the MiixKey is “sufficient”, not “required”). Tip: keep a second terminal with “sudo -s” open while setting up. Without PIN a touch is enough – whoever has the device and the computer could then get in without a password."
+msgstr "Das Passwort funktioniert immer weiter (der MiixKey ist „ausreichend“, nicht „nötig“). Tipp: Beim Einrichten ein zweites Terminal mit „sudo -s“ offen halten. Ohne PIN genügt eine Berührung – wer Gerät und Rechner hat, käme dann ohne Passwort weiter."
+
+msgid "Undo everything"
+msgstr "Alles zurücknehmen"
+
+msgid "Also login && screen lock…"
+msgstr "Auch Anmeldung && Bildschirmsperre…"
+
+msgid "sudo -k; echo 'Touch the MiixKey…'; sudo -v && echo 'OK – sudo with MiixKey works'"
+msgstr "sudo -k; echo 'MiixKey berühren…'; sudo -v && echo 'OK – sudo mit MiixKey funktioniert'"
+
+msgid "2. Enable for sudo"
+msgstr "2. Für sudo aktivieren"
+
+msgid "Also require the FIDO PIN"
+msgstr "FIDO-PIN zusätzlich verlangen"
+
+msgid "sudo and login with the MiixKey (pam_u2f)"
+msgstr "sudo und Anmeldung mit dem MiixKey (pam_u2f)"
+
+msgid "A mode change (USB mode, Chameleon) does not lock. Remembered passwords are forgotten as well."
+msgstr "Ein Moduswechsel (USB-Modus, Chameleon) löst keine Sperre aus. Gemerkte Passwörter werden dabei ebenfalls vergessen."
+
+msgid "Delay:"
+msgstr "Verzögerung:"
+
+msgid "Lock the screen when the MiixKey is unplugged"
+msgstr "Bildschirm sperren, wenn der MiixKey abgezogen wird"
+
+msgid " – please also enable SSH support in gpg-agent."
+msgstr " – bitte noch die SSH-Unterstützung in gpg-agent aktivieren."
+
+msgid " (no change needed)"
+msgstr " (keine Änderung nötig)"
+
+msgid "Applied"
+msgstr "Übernommen"
+
+msgid "No terminal found – please run “gpg --card-edit” yourself."
+msgstr "Kein Terminal gefunden – bitte „gpg --card-edit“ selbst ausführen."
+
+msgid "A terminal with “gpg --card-edit” opens. Enter there:\n\n  admin\n  key-attr     → choose ECC / Curve 25519 (for all three keys)\n  generate     → answer the questions\n  quit\n\nYou will be asked for the OpenPGP admin PIN (factory default 12345678) and the PIN (123456). Please change the default PINs with “passwd” first. Note: “generate” overwrites existing keys on the card."
+msgstr "Es öffnet sich ein Terminal mit „gpg --card-edit“. Dort eingeben:\n\n  admin\n  key-attr     → ECC / Curve 25519 wählen (für alle drei Schlüssel)\n  generate     → Fragen beantworten\n  quit\n\nAbgefragt werden die OpenPGP-Admin-PIN (Werkseinstellung 12345678) und die PIN (123456). Bitte Standard-PINs vorher mit „passwd“ ändern. Hinweis: „generate“ überschreibt vorhandene Schlüssel auf der Karte."
+
+msgid "Generate key on the card"
+msgstr "Schlüssel auf der Karte erzeugen"
+
+msgid "Public key (OpenPGP) copied"
+msgstr "Öffentlicher Schlüssel (OpenPGP) kopiert"
+
+msgid "gpg-agent offers no card key. Check the status; if needed first generate a key on the card and enable SSH support."
+msgstr "gpg-agent bietet keinen Kartenschlüssel an. Status prüfen; ggf. zuerst einen Schlüssel auf der Karte erzeugen und SSH-Unterstützung aktivieren."
+
+msgid "Error: {m}"
+msgstr "Fehler: {m}"
+
+msgid "gpg-agent offers {len_keys} keys."
+msgstr "gpg-agent bietet {len_keys} Schlüssel an."
+
+msgid "✅ active"
+msgstr "✅ aktiv"
+
+msgid "gpg-agent SSH support: "
+msgstr "gpg-agent SSH-Unterstützung: "
+
+msgid "There is <b>no</b> OpenPGP authentication key on the selected card."
+msgstr "Auf der gewählten Karte ist <b>kein</b> OpenPGP-Authentifizierungsschlüssel."
+
+msgid "Auth key on the card: <b>{fpr}</b>"
+msgstr "Auth-Schlüssel auf der Karte: <b>{fpr}</b>"
+
+msgid "Import"
+msgstr "Übernehmen"
+
+msgid "Waiting for PIN on the MiixKey…"
+msgstr "Warte auf PIN am MiixKey…"
+
+msgid "Saved in {files_0_parent_if_files_}:\n{names}\n\nTo use them, e.g. move to ~/.ssh/id_ed25519_sk or add them via IdentityFile."
+msgstr "Gespeichert in {files_0_parent_if_files_}:\n{names}\n\nZum Verwenden z.B. nach ~/.ssh/id_ed25519_sk verschieben oder per IdentityFile eintragen."
+
+msgid "Imported"
+msgstr "Übernommen"
+
+msgid "none"
+msgstr "keine"
+
+msgid "Fetch the SSH keys stored on the selected card into a new folder under ~/.ssh? (the FIDO PIN is asked for)"
+msgstr "Die auf der gewählten Karte gespeicherten SSH-Schlüssel in einen neuen Ordner unter ~/.ssh holen? (FIDO-PIN wird abgefragt)"
+
+msgid "Import from device"
+msgstr "Vom Gerät übernehmen"
+
+msgid "Invalid target"
+msgstr "Ungültiges Ziel"
+
+msgid "Public key copied"
+msgstr "Öffentlicher Schlüssel kopiert"
+
+msgid "Create key"
+msgstr "Schlüssel erzeugen"
+
+msgid "Waiting for PIN and confirmation on the MiixKey…"
+msgstr "Warte auf PIN und Bestätigung am MiixKey…"
+
+msgid "{pk_path_name} – public key copied"
+msgstr "{pk_path_name} – öffentlicher Schlüssel kopiert"
+
+msgid "SSH key created"
+msgstr "SSH-Schlüssel erzeugt"
+
+msgid "KDE will ask for the <b>FIDO PIN</b> in a moment (the PIN goes directly to OpenSSH, not to this program). Then <b>confirm</b> on the MiixKey. The key is stored on the currently selected card."
+msgstr "Gleich fragt KDE nach der <b>FIDO-PIN</b> (die PIN geht direkt an OpenSSH, nicht an dieses Programm). Danach am MiixKey <b>bestätigen</b>. Gespeichert wird auf der aktuell gewählten Karte."
+
+msgid "Identifier on the device:"
+msgstr "Kennung auf dem Gerät:"
+
+msgid "File:"
+msgstr "Datei:"
+
+msgid "Also require the FIDO PIN for every login"
+msgstr "Bei jeder Anmeldung zusätzlich die FIDO-PIN verlangen"
+
+msgid "Create FIDO2 SSH key"
+msgstr "FIDO2-SSH-Schlüssel erzeugen"
+
+msgid "Please select a key first (or create one)."
+msgstr "Bitte zuerst einen Schlüssel auswählen (oder erzeugen)."
+
+msgid "Your normal ssh-agent and your existing keys stay unchanged. SSH uses gpg-agent only for the listed servers (block at the beginning of ~/.ssh/config, a backup is made first)."
+msgstr "Ihr normaler ssh-agent und Ihre bisherigen Schlüssel bleiben unverändert. Nur für die eingetragenen Server verwendet SSH den gpg-agent (Block am Anfang von ~/.ssh/config, vorher wird ein Backup angelegt)."
+
+msgid "Apply to ~/.ssh/config"
+msgstr "In ~/.ssh/config übernehmen"
+
+msgid "Generate key on card…"
+msgstr "Schlüssel auf Karte erzeugen…"
+
+msgid "Copy public key"
+msgstr "Öffentlichen Schlüssel kopieren"
+
+msgid "Enable SSH support in gpg-agent"
+msgstr "SSH-Unterstützung in gpg-agent aktivieren"
+
+msgid "Check status"
+msgstr "Status prüfen"
+
+msgid "OpenPGP authentication key via gpg-agent"
+msgstr "OpenPGP-Authentifizierungsschlüssel über gpg-agent"
+
+msgid "Import from device…"
+msgstr "Vom Gerät übernehmen…"
+
+msgid "Create new key…"
+msgstr "Neuen Schlüssel erzeugen…"
+
+msgid "File"
+msgstr "Datei"
+
+msgid "The private key stays on the selected MiixKey card. You confirm every login on the device. The key is stored on the device (“resident”), so it can be restored on a new computer with “Import from device”."
+msgstr "Der private Schlüssel bleibt auf der gewählten MiixKey-Karte. Bei jeder Anmeldung bestätigen Sie am Gerät. Der Schlüssel wird auf dem Gerät gespeichert („resident“), daher lässt er sich auf einem neuen Rechner mit „Vom Gerät übernehmen“ wiederherstellen."
+
+msgid "FIDO2 key (ed25519-sk) – recommended"
+msgstr "FIDO2-Schlüssel (ed25519-sk) – empfohlen"
+
+msgid " → {rels_0_version_str} available"
+msgstr " → {rels_0_version_str} verfügbar"
+
+msgid "Enter the version in the app (device: Settings → About)"
+msgstr "Version in der App eintragen (Gerät: Settings → About)"
+
+msgid "installed version unknown, latest {rels_0_version_str}"
+msgstr "installierte Version unbekannt, neueste {rels_0_version_str}"
+
+msgid "no release information"
+msgstr "keine Release-Informationen"
+
+msgid "“Backup & migration” → create backup"
+msgstr "„Sicherung & Umzug“ → Sicherung erstellen"
+
+msgid "none created yet"
+msgstr "noch keine erstellt"
+
+msgid "Full backup"
+msgstr "Komplett-Sicherung"
+
+msgid "{days:.0f} days ago"
+msgstr "vor {days:.0f} Tagen"
+
+msgid "Device unknown"
+msgstr "Gerät unbekannt"
+
+msgid "{age_days:.0f} days ago, {len_items} versions"
+msgstr "vor {age_days:.0f} Tagen, {len_items} Versionen"
+
+msgid "May contain deleted databases/passwords – empty them"
+msgstr "Können gelöschte Datenbanken/Passwörter enthalten – leeren"
+
+msgid "Recycle bin folders"
+msgstr "Papierkorb-Ordner"
+
+msgid "In the app “Take over entries from device” – then temp.csv is emptied"
+msgstr "In der App „Einträge vom Gerät übernehmen“ – danach wird temp.csv geleert"
+
+msgid "Entries newly created on the device"
+msgstr "Am Gerät neu angelegte Einträge"
+
+msgid "Size {db_name}"
+msgstr "Grösse {db_name}"
+
+msgid "The firmware supports exactly one database"
+msgstr "Die Firmware unterstützt genau eine Datenbank"
+
+msgid "valid, no password stored"
+msgstr "gültig, kein Passwort hinterlegt"
+
+msgid "Eject the drive and leave USB mode so that the device imports it"
+msgstr "Laufwerk auswerfen und USB-Modus verlassen, damit das Gerät importiert"
+
+msgid "The import password is still in plain text on the drive"
+msgstr "Import-Passwort liegt noch im Klartext auf dem Laufwerk"
+
+msgid "invalid format (→ “wrong password”)"
+msgstr "ungültiges Format (→ „wrong password“)"
+
+msgid "“Database to device” in the app creates it again"
+msgstr "In der App „Datenbank aufs Gerät“ legt sie neu an"
+
+msgid "{stg_root}, {usage_free_20} MiB free of {usage_total_20} MiB"
+msgstr "{stg_root}, frei {usage_free_20} MiB von {usage_total_20} MiB"
+
+msgid "Drive"
+msgstr "Laufwerk"
+
+msgid "not mounted (only in USB mode)"
+msgstr "nicht eingehängt (nur im USB-Modus)"
+
+msgid "Drive and database"
+msgstr "Laufwerk und Datenbank"
+
+msgid "{certs}/4 certificates, PIN attempts {ov_piv_pin_retries}"
+msgstr "{certs}/4 Zertifikate, PIN-Versuche {ov_piv_pin_retries}"
+
+msgid "OpenPGP PIN attempts"
+msgstr "OpenPGP-PIN-Versuche"
+
+msgid "Card {o_serial}, {keys}/3 keys"
+msgstr "Karte {o_serial}, {keys}/3 Schlüssel"
+
+msgid "Caution: at 0 FIDO is blocked, unblocking only by deleting"
+msgstr "Vorsicht: bei 0 ist FIDO gesperrt, Entsperren nur durch Löschen"
+
+msgid "{r} of 8"
+msgstr "{r} von 8"
+
+msgid "PIN attempts left"
+msgstr "PIN-Versuche übrig"
+
+msgid "no PIN set"
+msgstr "keine PIN gesetzt"
+
+msgid "Change it to {cur} on the device"
+msgstr "Am Gerät auf {cur} umstellen"
+
+msgid "Device {st_device_timezone}, computer {cur}"
+msgstr "Gerät {st_device_timezone}, Rechner {cur}"
+
+msgid "Time zone on the device"
+msgstr "Zeitzone am Gerät"
+
+msgid "On the device set Settings → System → Timezone to {cur} and enter it in the app"
+msgstr "Am Gerät Settings → System → Timezone auf {cur} stellen und in der App eintragen"
+
+msgid "not entered"
+msgstr "nicht eingetragen"
+
+msgid "Re-plug the device in normal mode"
+msgstr "Gerät im Normalmodus neu einstecken"
+
+msgid "no successful transfer in the log yet"
+msgstr "noch keine erfolgreiche Übertragung im Log"
+
+msgid "Check NetworkManager"
+msgstr "NetworkManager prüfen"
+
+msgid "Time"
+msgstr "Uhrzeit"
+
+msgid "{dev_manufacturer} {dev_product} {dev_usb_id}, serial number {dev_serial}"
+msgstr "{dev_manufacturer} {dev_product} {dev_usb_id}, Seriennummer {dev_serial}"
+
+msgid "Plug in and unlock"
+msgstr "Einstecken und entsperren"
+
+msgid "no MiixKey found"
+msgstr "kein MiixKey gefunden"
+
+msgid "Turn off “Switch USB to NRF” for the remaining checks"
+msgstr "Für die übrigen Prüfungen „Switch USB to NRF“ ausschalten"
+
+msgid "Device"
+msgstr "Gerät"
+
+msgid "run ./install.sh"
+msgstr "./install.sh ausführen"
+
+msgid "not registered"
+msgstr "nicht eingetragen"
+
+msgid "CCID driver knows the MiixKey"
+msgstr "CCID-Treiber kennt den MiixKey"
+
+msgid "not installed as RPM ({version})"
+msgstr "nicht als RPM installiert ({version})"
+
+msgid "Summary: {s_ok} ok, {s_warn} warnings, {s_fail} errors, {s_skip} skipped"
+msgstr "Zusammenfassung: {s_ok} ok, {s_warn} Warnungen, {s_fail} Fehler, {s_skip} übersprungen"
+
+msgid "For every password the first 5 characters of its SHA-1 hash are sent to api.pwnedpasswords.com (k-anonymity, with padding). The password itself does not leave the computer. Continue?"
+msgstr "Für jedes Passwort werden die ersten 5 Zeichen seines SHA-1-Hashes an api.pwnedpasswords.com gesendet (k-Anonymität, mit Padding). Das Passwort selbst verlässt den Rechner nicht. Fortfahren?"
+
+msgid "Check for data breaches"
+msgstr "Datenlecks prüfen"
+
+msgid "no problems 🎉"
+msgstr "keine Probleme 🎉"
+
+msgid "<b>{total} entries checked · score {score}/100</b> · "
+msgstr "<b>{total} Einträge geprüft · Bewertung {score}/100</b> · "
+
+msgid "<b>{self_s_label}</b> – start “Check”."
+msgstr "<b>{self_s_label}</b> – „Prüfen“ starten."
+
+msgid "First open a database under “Entries” (device or KeePassXC file)."
+msgstr "Zuerst unter „Einträge“ eine Datenbank öffnen (Gerät oder KeePassXC-Datei)."
+
+msgid "The check runs locally. “Check for data breaches” asks Have I Been Pwned using k-anonymity: only the first 5 characters of the SHA-1 hash leave the computer, never the password. Double-click opens the entry in the editor."
+msgstr "Die Prüfung läuft lokal. „Datenlecks prüfen“ fragt Have I Been Pwned per k-Anonymität: Nur die ersten 5 Zeichen des SHA-1-Hashes verlassen den Rechner, nie das Passwort. Doppelklick öffnet den Eintrag im Editor."
+
+msgid "Open database…"
+msgstr "Datenbank öffnen…"
+
+msgid "Check for data breaches (HIBP)…"
+msgstr "Datenlecks prüfen (HIBP)…"
+
+msgid "Check"
+msgstr "Prüfen"
+
+msgid "\n\nDon't forget: Save. The export file contains plain-text passwords – please delete it securely afterwards."
+msgstr "\n\nNicht vergessen: Speichern. Die Exportdatei enthält Klartext-Passwörter – bitte danach sicher löschen."
+
+msgid "\n\nToo long for the device (please shorten):\n- "
+msgstr "\n\nZu lang für das Gerät (bitte kürzen):\n- "
+
+msgid "{len_res_shortened} titles shortened"
+msgstr "{len_res_shortened} Titel gekürzt"
+
+msgid "{res_skipped_empty} empty ones skipped"
+msgstr "{res_skipped_empty} leere übersprungen"
+
+msgid "{res_duplicates} duplicates skipped"
+msgstr "{res_duplicates} Duplikate übersprungen"
+
+msgid "{len_recs} entries in the format “{fmt}” found.\nImport them into a new folder of the open database?"
+msgstr "{len_recs} Einträge im Format „{fmt}“ gefunden.\nIn einen neuen Ordner der geöffneten Datenbank importieren?"
+
+msgid "Import passwords"
+msgstr "Passwörter importieren"
+
+msgid "{res_imported} entries taken over into the folder “Vom MiixKey …” ({res_duplicates} duplicates skipped).\n\nSave now – afterwards temp.csv with the plain-text passwords is emptied on the device."
+msgstr "{res_imported} Einträge in den Ordner „Vom MiixKey …“ übernommen ({res_duplicates} Duplikate übersprungen).\n\nJetzt speichern – danach wird temp.csv mit den Klartext-Passwörtern auf dem Gerät geleert."
+
+msgid "Taken over from the device"
+msgstr "Vom Gerät übernommen"
+
+msgid "Move “{e_title}” to the recycle bin of the database?"
+msgstr "„{e_title}“ in den Papierkorb der Datenbank verschieben?"
+
+msgid "New entry"
+msgstr "Neuer Eintrag"
+
+msgid "Current code for confirmation on the website: {code_3} {code_32}\n\nDon't forget: Save. The screenshot contains the secret – please delete it."
+msgstr "Aktueller Code zur Bestätigung auf der Webseite: {code_3} {code_32}\n\nNicht vergessen: Speichern. Das Bildschirmfoto enthält das Geheimnis – bitte löschen."
+
+msgid "TOTP added"
+msgstr "TOTP übernommen"
+
+msgid "QR code image"
+msgstr "QR-Code-Bild"
+
+msgid "Use the image from the clipboard?\n(No = choose a file)"
+msgstr "Bild aus der Zwischenablage verwenden?\n(Nein = Datei wählen)"
+
+msgid "Take over entries created on the MiixKey under “New” (temp.csv, plain text); temp.csv is emptied after saving"
+msgstr "Am MiixKey unter „New“ angelegte Einträge (temp.csv, Klartext) übernehmen; nach dem Speichern wird temp.csv geleert"
+
+msgid "Take over from device"
+msgstr "Vom Gerät übernehmen"
+
+msgid "Take over from device ({n})"
+msgstr "Vom Gerät übernehmen ({n})"
+
+msgid "The generator avoids characters the device may type wrongly depending on the keyboard layout (´ ` ^ ¨ ~) and confusable ones (0/O, 1/l/I). Red counters = firmware limit exceeded."
+msgstr "Der Generator vermeidet Zeichen, die das Gerät je nach Tastaturlayout falsch tippt (´ ` ^ ¨ ~) sowie verwechselbare (0/O, 1/l/I). Rote Zähler = Firmware-Grenze überschritten."
+
+msgid "Read the website's QR code (screenshot/file or clipboard)"
+msgstr "QR-Code der Webseite (Bildschirmfoto/Datei oder Zwischenablage) einlesen"
+
+msgid "Password:"
+msgstr "Passwort:"
+
+msgid "Length of the generated password"
+msgstr "Länge des generierten Passworts"
+
+msgid "otpauth://totp/…  or Base32 secret"
+msgstr "otpauth://totp/…  oder Base32-Schlüssel"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "User"
+msgstr "Benutzer"
+
+msgid "Close"
+msgstr "Schliessen"
+
+msgid "Open KeePassXC file"
+msgstr "KeePassXC-Datei öffnen"
+
+msgid "Open from device"
+msgstr "Vom Gerät öffnen"
+
+msgid "UTF-8 bytes (umlauts count double) / firmware limit"
+msgstr "UTF-8-Bytes (Umlaute zählen doppelt) / Grenze der Firmware"
+
+msgid " – eject the drive so that the device imports it"
+msgstr " – Laufwerk auswerfen, damit das Gerät importiert"
+
+msgid "Could not empty temp.csv: {exc}"
+msgstr "Konnte temp.csv nicht leeren: {exc}"
+
+msgid "The database violates device limits:\n\n- "
+msgstr "Die Datenbank verletzt Gerätegrenzen:\n\n- "
+
+msgid "Not compatible with the device"
+msgstr "Nicht gerätekompatibel"
+
+msgid "Open KDBX"
+msgstr "KDBX öffnen"
+
+msgid "Open database"
+msgstr "Datenbank öffnen"
+
+msgid "  •  unsaved changes"
+msgstr "  •  ungespeicherte Änderungen"
+
+msgid "No database open"
+msgstr "Keine Datenbank geöffnet"
+
+msgid "Cannot be shown: {exc}"
+msgstr "Kann nicht angezeigt werden: {exc}"
+
+msgid "Showing: current wallpaper.bin from the device"
+msgstr "Anzeige: aktuelles wallpaper.bin vom Gerät"
+
+msgid "Enable Settings → Custom Background on the device and restart."
+msgstr "Am Gerät Settings → Custom Background aktivieren und neu starten."
+
+msgid "Wallpaper transferred"
+msgstr "Wallpaper übertragen"
+
+msgid "Found-it template"
+msgstr "Finderlohn-Vorlage"
+
+msgid "Please enter at least one contact detail."
+msgstr "Bitte mindestens eine Kontaktangabe eintragen."
+
+msgid "The wallpaper is visible to anyone holding the device – only enter contact details you want to reveal for this (e.g. a separate e-mail address)."
+msgstr "Das Wallpaper ist für jeden sichtbar, der das Gerät in der Hand hat – nur Kontaktdaten angeben, die Sie dafür preisgeben möchten (z.B. eine eigene E-Mail-Adresse)."
+
+msgid "Background:"
+msgstr "Hintergrund:"
+
+msgid "How much the image is darkened – so that the text stays readable"
+msgstr "Wie stark das Bild abgedunkelt wird – damit die Schrift lesbar bleibt"
+
+msgid "Chosen: "
+msgstr "Gewählt: "
+
+msgid "Choose background image"
+msgstr "Hintergrundbild wählen"
+
+msgid "Choose another image…"
+msgstr "Anderes Bild wählen…"
+
+msgid "Template: "
+msgstr "Vorlage: "
+
+msgid "Current image"
+msgstr "Aktuelles Bild"
+
+msgid "Gradient (no image)"
+msgstr "Farbverlauf (ohne Bild)"
+
+msgid "Show QR code with contact (vCard)"
+msgstr "QR-Code mit Kontakt (vCard) anzeigen"
+
+msgid "Phone:"
+msgstr "Telefon:"
+
+msgid "Name:"
+msgstr "Name:"
+
+msgid "Heading:"
+msgstr "Überschrift:"
+
+msgid "Found it?"
+msgstr "Gefunden?"
+
+msgid "Pasted image ({self_image_width}×{self_image_height})"
+msgstr "Eingefügtes Bild ({self_image_width}×{self_image_height})"
+
+msgid "Choose image"
+msgstr "Bild wählen"
+
+msgid "{path_name} is not a readable image."
+msgstr "{path_name} ist kein lesbares Bild."
+
+msgid "There is no wallpaper.bin on the device yet."
+msgstr "Auf dem Gerät liegt noch kein wallpaper.bin."
+
+msgid "wallpaper.bin not readable: {exc}"
+msgstr "wallpaper.bin nicht lesbar: {exc}"
+
+msgid "On the device: {wp_inspect_target_read_b}"
+msgstr "Auf dem Gerät: {wp_inspect_target_read_b}"
+
+msgid "Drive not mounted – enable USB mode on the device."
+msgstr "Laufwerk nicht eingehängt – am Gerät den USB-Modus aktivieren."
+
+msgid "Put your own images here: {d}"
+msgstr "Eigene Bilder hier ablegen: {d}"
+
+msgid "Then enable <i>Settings → Custom Background</i> on the device and restart (firmware ≥ 1.4.1). An existing wallpaper is backed up first."
+msgstr "Danach am Gerät <i>Settings → Custom Background</i> einschalten und neu starten (Firmware ≥ 1.4.1). Ein vorhandenes Wallpaper wird vorher gesichert."
+
+msgid "Show current"
+msgstr "Aktuelles anzeigen"
+
+msgid "Save as file…"
+msgstr "Als Datei speichern…"
+
+msgid "Transfer to device"
+msgstr "Aufs Gerät übertragen"
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Wallpaper with your contact details in case the MiixKey gets lost"
+msgstr "Wallpaper mit Ihren Kontaktdaten für den Fall, dass der MiixKey verloren geht"
+
+msgid "Found-it template…"
+msgstr "Finderlohn-Vorlage…"
+
+msgid "Dithering (smoother gradients on the 16-bit display)"
+msgstr "Dithering (glattere Farbverläufe auf dem 16-Bit-Display)"
+
+msgid "Fit (whole image)"
+msgstr "Einpassen (ganzes Bild)"
+
+msgid "Fill (crop)"
+msgstr "Füllen (zuschneiden)"
+
+msgid "Choose image…"
+msgstr "Bild wählen…"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "Ideal: <b>{wp_width} × {wp_height} pixels</b>, portrait (3:4) – or larger with the same ratio, e.g. 960 × 1280. Put your own images into the folder, then “Refresh”."
+msgstr "Ideal: <b>{wp_width} × {wp_height} Pixel</b>, hochkant (3:4) – oder grösser im gleichen Verhältnis, z.B. 960 × 1280. Eigene Bilder in den Ordner legen, dann „Aktualisieren“."
+
+msgid "Own folder…"
+msgstr "Eigener Ordner…"
+
+msgid "Click to use the image"
+msgstr "Klicken übernimmt das Bild"
+
+msgid "Preview in device colours (RGB565)"
+msgstr "Vorschau in Gerätefarben (RGB565)"
+
+msgid "Drag an image here\nor “Choose image…”"
+msgstr "Bild hierher ziehen\noder „Bild wählen…“"
+
+msgid "In a server console that is already open (Linux): adds your public key ({comment}) to ~/.ssh/authorized_keys. No Enter at the end – check it, then confirm yourself."
+msgstr "In einer bereits offenen Server-Konsole (Linux): trägt Ihren öffentlichen Schlüssel ({comment}) in ~/.ssh/authorized_keys ein. Ohne Enter am Schluss – prüfen, dann selbst bestätigen."
+
+msgid "Add SSH key on a server"
+msgstr "SSH-Schlüssel auf Server eintragen"
+
+msgid "Types your public key ({comment}) – e.g. into a server console without clipboard. The public key is not a secret."
+msgstr "Tippt Ihren öffentlichen Schlüssel ({comment}) – z.B. in eine Server-Konsole ohne Zwischenablage. Der öffentliche Schlüssel ist kein Geheimnis."
+
+msgid "Type public SSH key"
+msgstr "Öffentlichen SSH-Schlüssel eintippen"
+
+msgid "Types several lines, e.g. an address or e-mail signature – adapt it in the editor (no umlauts: the firmware skips them)."
+msgstr "Tippt mehrere Zeilen, z.B. Adresse oder E-Mail-Signatur – im Editor anpassen (keine Umlaute: die Firmware überspringt sie)."
+
+msgid "Starts the presentation in PowerPoint (Windows) or LibreOffice Impress (F5)."
+msgstr "Startet die Präsentation in PowerPoint (Windows) oder LibreOffice Impress (F5)."
+
+msgid "Start presentation"
+msgstr "Präsentation starten"
+
+msgid "Zoom microphone on/off"
+msgstr "Zoom Mikrofon an/aus"
+
+msgid "Mutes/unmutes the microphone in Zoom (Windows/Linux: Alt + A). On a Mac change it to “COMMAND SHIFT a” in the editor."
+msgstr "Schaltet in Zoom das Mikrofon stumm/laut (Windows/Linux: Alt + A). Am Mac im Editor auf „COMMAND SHIFT a“ ändern."
+
+msgid "Teams microphone on/off"
+msgstr "Teams Mikrofon an/aus"
+
+msgid "Mutes/unmutes the microphone in Microsoft Teams (Windows/Linux: Ctrl + Shift + M). On a Mac change it to “COMMAND SHIFT m” in the editor."
+msgstr "Schaltet in Microsoft Teams das Mikrofon stumm/laut (Windows/Linux: Ctrl + Shift + M). Am Mac im Editor auf „COMMAND SHIFT m“ ändern."
+
+msgid "Show desktop (KDE)"
+msgstr "Schreibtisch anzeigen (KDE)"
+
+msgid "Shows the desktop (Meta + D)."
+msgstr "Zeigt den Schreibtisch (Meta + D)."
+
+msgid "Show desktop"
+msgstr "Schreibtisch anzeigen"
+
+msgid "Show desktop (Windows)"
+msgstr "Schreibtisch anzeigen (Windows)"
+
+msgid "Minimises all windows (Win + D) – running it again brings them back."
+msgstr "Minimiert alle Fenster (Win + D) – nochmals ausführen holt sie zurück."
+
+msgid "Starts the Snipping Tool for a region (Win + Shift + S)."
+msgstr "Startet das Snipping-Tool für einen Ausschnitt (Win + Shift + S)."
+
+msgid "Opens the KDE process list (Ctrl + Esc)."
+msgstr "Öffnet die Prozessliste von KDE (Ctrl + Esc)."
+
+msgid "Opens “Force Quit Applications” (Cmd + Option + Esc)."
+msgstr "Öffnet „Programme sofort beenden“ (Cmd + Option + Esc)."
+
+msgid "Opens the Task Manager (Ctrl + Shift + Esc)."
+msgstr "Öffnet den Task-Manager (Ctrl + Shift + Esc)."
+
+msgid "Start program (KDE)"
+msgstr "Programm starten (KDE)"
+
+msgid "Starts a program or opens an address via KRunner (Alt + Space) – adapt it in the editor."
+msgstr "Startet ein Programm oder öffnet eine Adresse über KRunner (Alt + Leertaste) – im Editor anpassen."
+
+msgid "Open program or website"
+msgstr "Programm oder Webseite öffnen"
+
+msgid "Open website (macOS)"
+msgstr "Webseite öffnen (macOS)"
+
+msgid "Opens a website via Spotlight – adapt the address in the editor."
+msgstr "Öffnet eine Webseite über Spotlight – Adresse im Editor anpassen."
+
+msgid "Open website"
+msgstr "Webseite öffnen"
+
+msgid "Open website (Windows)"
+msgstr "Webseite öffnen (Windows)"
+
+msgid "Opens a website in the default browser – adapt the address in the editor."
+msgstr "Öffnet eine Webseite im Standardbrowser – Adresse im Editor anpassen."
+
+msgid "Set time (Linux)"
+msgstr "Uhrzeit stellen (Linux)"
+
+msgid "For Linux computers without this app: opens Konsole and sends the time (needs “nc”)."
+msgstr "Für Linux-Rechner ohne diese App: öffnet Konsole und sendet die Zeit (benötigt „nc“)."
+
+msgid "Set the MiixKey's time"
+msgstr "Uhrzeit des MiixKey stellen"
+
+msgid "Set time (macOS)"
+msgstr "Uhrzeit stellen (macOS)"
+
+msgid "For Macs without the MiixKey app: opens Terminal and sends the time (command from the manufacturer's documentation)."
+msgstr "Für Macs ohne MiixKey-App: öffnet das Terminal und sendet die Zeit (Befehl aus der Hersteller-Doku)."
+
+msgid "Set time (Windows)"
+msgstr "Uhrzeit stellen (Windows)"
+
+msgid "For computers without the MiixKey app: sends the current time via PowerShell (command from the manufacturer's documentation). The MiixKey must be connected via USB in normal mode."
+msgstr "Für Rechner ohne MiixKey-App: sendet die aktuelle Zeit per PowerShell (Befehl aus der Hersteller-Doku). Der MiixKey muss im Normalmodus per USB verbunden sein."
+
+msgid "Opens Konsole (Ctrl + Alt + T) and runs a command (example: system and uptime) – adapt it in the editor."
+msgstr "Öffnet Konsole (Ctrl + Alt + T) und führt einen Befehl aus (Beispiel: System und Laufzeit) – im Editor anpassen."
+
+msgid "Run a command in the terminal"
+msgstr "Befehl im Terminal ausführen"
+
+msgid "Opens Terminal via Spotlight and runs a command (example: macOS version and uptime) – adapt it in the editor."
+msgstr "Öffnet das Terminal über Spotlight und führt einen Befehl aus (Beispiel: macOS-Version und Laufzeit) – im Editor anpassen."
+
+msgid "Opens cmd via “Run” and runs a command (example: network settings) – adapt it in the editor. The window stays open (/k)."
+msgstr "Öffnet cmd über „Ausführen“ und führt einen Befehl aus (Beispiel: Netzwerk-Einstellungen) – im Editor anpassen. Das Fenster bleibt offen (/k)."
+
+msgid "Run a command in the command prompt (cmd)"
+msgstr "Befehl in der Eingabeaufforderung (cmd)"
+
+msgid "Opens PowerShell with administrator rights (Ctrl + Shift + Enter in the “Run” dialog). You confirm the Windows prompt (User Account Control) yourself."
+msgstr "Öffnet PowerShell mit Administratorrechten (Ctrl + Shift + Enter im „Ausführen“-Dialog). Die Windows-Rückfrage (Benutzerkontensteuerung) bestätigen Sie selbst."
+
+msgid "Opens PowerShell via “Run” and runs a command (example: computer name and Windows version) – adapt the command in the editor. The window stays open (-NoExit)."
+msgstr "Öffnet PowerShell über „Ausführen“ und führt einen Befehl aus (Beispiel: Rechnername und Windows-Version) – Befehl im Editor anpassen. Das Fenster bleibt offen (-NoExit)."
+
+msgid "Run a command in PowerShell"
+msgstr "Befehl in PowerShell ausführen"
+
+msgid "Open terminal (KDE)"
+msgstr "Terminal öffnen (KDE)"
+
+msgid "Opens Konsole (Ctrl + Alt + T)."
+msgstr "Öffnet Konsole (Ctrl + Alt + T)."
+
+msgid "Open terminal"
+msgstr "Terminal öffnen"
+
+msgid "Open terminal (macOS)"
+msgstr "Terminal öffnen (macOS)"
+
+msgid "Opens Terminal via Spotlight."
+msgstr "Öffnet das Terminal über Spotlight."
+
+msgid "Open terminal (Windows)"
+msgstr "Terminal öffnen (Windows)"
+
+msgid "Opens Windows Terminal via “Run”."
+msgstr "Öffnet das Windows-Terminal über „Ausführen“."
+
+msgid "Locks the screen in KDE Plasma (Meta + L)."
+msgstr "Sperrt den Bildschirm unter KDE Plasma (Meta + L)."
+
+msgid "Locks the Mac (Ctrl + Cmd + Q)."
+msgstr "Sperrt den Mac (Ctrl + Cmd + Q)."
+
+msgid "Locks the Windows screen (Windows key + L)."
+msgstr "Sperrt den Windows-Bildschirm (Windows-Taste + L)."
+
+msgid "REM {ascii_title} (template from miixkey-linux)"
+msgstr "REM {ascii_title} (Vorlage aus miixkey-linux)"
+
+msgid "Contains special characters – when saving choose “Adapted” if the target computer has the same layout as this one (otherwise “Native” for US computers)."
+msgstr "Enthält Sonderzeichen – beim Speichern „Angepasst“ wählen, wenn der Zielrechner dasselbe Layout wie dieser hat (sonst „Nativ“ für US-Rechner)."
+
+msgid "The backup contains several main databases – please upload the right one from {restore_dir} yourself."
+msgstr "Die Sicherung enthält mehrere Hauptdatenbanken – bitte die richtige aus {restore_dir} selbst aufspielen."
+
+msgid ".\nThey are in {restore_dir} and can be uploaded with their own password on the page “Emergency & duress mode”."
+msgstr ".\nSie liegen unter {restore_dir} und lassen sich über die Seite „Notfall- & Zwangsmodus“ mit ihrem eigenen Passwort aufspielen."
+
+msgid "The backup contains "
+msgstr "Die Sicherung enthält "
+
+msgid "{len_done} file(s) restored"
+msgstr "{len_done} Datei(en) zurückgespielt"
+
+msgid "Write the selected contents to the connected device? The existing database and wallpaper are backed up first, existing scripts are not overwritten."
+msgstr "Ausgewählte Inhalte auf das verbundene Gerät schreiben? Vorhandene Datenbank und Wallpaper werden vorher gesichert, vorhandene Skripte nicht überschrieben."
+
+msgid "Restore"
+msgstr "Zurückspielen"
+
+msgid "Open backup"
+msgstr "Sicherung öffnen"
+
+msgid "Decrypting backup…"
+msgstr "Entschlüssle Sicherung…"
+
+msgid "  (none recorded – use the card inventory)"
+msgstr "  (keine erfasst – Karten-Inventar nutzen)"
+
+msgid "Passkey accounts (register again on the new device):"
+msgstr "Passkey-Konten (auf dem neuen Gerät neu registrieren):"
+
+msgid "no"
+msgstr "nein"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "Scripts: {len_scripts}"
+msgstr "Skripte: {len_scripts}"
+
+msgid "Database: {join_path_d_name_for_d_i}"
+msgstr "Datenbank: {join_path_d_name_for_d_i}"
+
+msgid "Backup from {time_strftime_y_m_d_h_m_} (device {self_win_settings_device}, firmware {m_firmware_or}, NRF {m_nrf_firmware_or})"
+msgstr "Sicherung vom {time_strftime_y_m_d_h_m_} (Gerät {self_win_settings_device}, Firmware {m_firmware_or}, NRF {m_nrf_firmware_or})"
+
+msgid "MiixKey backup (*.miixbak)"
+msgstr "MiixKey-Sicherung (*.miixbak)"
+
+msgid "Backup"
+msgstr "Sicherung"
+
+msgid "Creating backup…"
+msgstr "Erstelle Sicherung…"
+
+msgid "Saved: {path}\n\nTip: keep it in a second place as well (e.g. encrypted cloud storage, USB stick in a safe).\n\n"
+msgstr "Gespeichert: {path}\n\nTipp: Zusätzlich an einem zweiten Ort aufbewahren (z.B. verschlüsselter Cloud-Speicher, USB-Stick im Safe).\n\n"
+
+msgid "Backup created"
+msgstr "Sicherung erstellt"
+
+msgid "Save backup"
+msgstr "Sicherung speichern"
+
+msgid "Create backup"
+msgstr "Sicherung erstellen"
+
+msgid "Passphrases do not match."
+msgstr "Passphrasen stimmen nicht überein."
+
+msgid "none yet"
+msgstr "noch keine"
+
+msgid "Restore to the connected device…"
+msgstr "Aufs verbundene Gerät zurückspielen…"
+
+msgid "Scripts"
+msgstr "Skripte"
+
+msgid "Database"
+msgstr "Datenbank"
+
+msgid "Open backup…"
+msgstr "Sicherung öffnen…"
+
+msgid "Restore / move to a replacement device"
+msgstr "Wiederherstellen / Umzug auf Ersatzgerät"
+
+msgid "Remind me when the last full backup is older than"
+msgstr "Erinnern, wenn die letzte Komplett-Sicherung älter ist als"
+
+msgid "Printable overview without secrets: what is where, what to do if lost/defective"
+msgstr "Druckbare Übersicht ohne Geheimnisse: was wo liegt, was bei Verlust/Defekt zu tun ist"
+
+msgid "Open backup folder"
+msgstr "Sicherungsordner öffnen"
+
+msgid "Create backup…"
+msgstr "Sicherung erstellen…"
+
+msgid "Backs up database, scripts, wallpaper, settings and card inventory into an <b>encrypted</b> file (AES-256, passphrase). Passkeys and keys generated on the card can never be backed up – but the backup contains the list of passkey accounts for the migration."
+msgstr "Sichert Datenbank, Skripte, Wallpaper, Einstellungen und Karten-Inventar in eine <b>verschlüsselte</b> Datei (AES-256, Passphrase). Passkeys und auf der Karte erzeugte Schlüssel lassen sich grundsätzlich nicht sichern – die Sicherung enthält aber die Liste der Passkey-Konten für den Umzug."
+
+msgid "Create full backup"
+msgstr "Komplett-Sicherung erstellen"
+
+msgid "Reading active card…"
+msgstr "Lese aktive Karte…"
+
+msgid "Card no. {rec_number} recorded."
+msgstr "Karte Nr. {rec_number} erfasst."
+
+msgid "FIDO PIN of the active card:"
+msgstr "FIDO-PIN der aktiven Karte:"
+
+msgid "No MiixKey connected in normal mode."
+msgstr "Kein MiixKey im Normalmodus verbunden."
+
+msgid "Card not readable: {m}"
+msgstr "Karte nicht lesbar: {m}"
+
+msgid "Active card not recorded yet – choose a number and record it."
+msgstr "Aktive Karte noch nicht erfasst – Nummer wählen und erfassen."
+
+msgid "Active card detected: <b>no. {rec_number} {rec_label}</b>"
+msgstr "Aktive Karte erkannt: <b>Nr. {rec_number} {rec_label}</b>"
+
+msgid "✅ All recorded passkeys exist on at least two devices."
+msgstr "✅ Alle erfassten Passkeys sind auf mindestens zwei Geräten vorhanden."
+
+msgid "Tip: with a second MiixKey (or another key) as spare, this page shows which accounts have a passkey on only one device."
+msgstr "Tipp: Mit einem zweiten MiixKey (oder anderem Schlüssel) als Ersatz zeigt diese Seite, welche Konten nur auf einem Gerät einen Passkey haben."
+
+msgid "⚠ <b>Registered on one device only</b> (add a second passkey): "
+msgstr "⚠ <b>Nur auf einem Gerät registriert</b> (zweiten Passkey anlegen): "
+
+msgid "empty (card {r_openpgp_serial})"
+msgstr "leer (Karte {r_openpgp_serial})"
+
+msgid "not read"
+msgstr "nicht gelesen"
+
+msgid "Detect active card"
+msgstr "Aktive Karte erkennen"
+
+msgid "Card"
+msgstr "Karte"
+
+msgid "Record active card"
+msgstr "Aktive Karte erfassen"
+
+msgid "Label, e.g. “Private” or “Work”"
+msgstr "Bezeichnung, z.B. „Privat“ oder „Arbeit“"
+
+msgid "Card no.:"
+msgstr "Karte Nr.:"
+
+msgid "The MiixKey has 5 cards, each with its own passkeys, OpenPGP and PIV keys. Select a card on the device (<i>Smart Card → Select Card</i>), then its number here and “Record active card”. Only <b>what</b> is where is stored – no keys, no PINs. The passkey list is only read with your FIDO PIN (optional)."
+msgstr "Der MiixKey hat 5 Karten mit jeweils eigenen Passkeys, OpenPGP- und PIV-Schlüsseln. Wählen Sie am Gerät eine Karte (<i>Smart Card → Select Card</i>), dann hier deren Nummer und „Aktive Karte erfassen“. Gespeichert wird nur, <b>was</b> wo liegt – keine Schlüssel, keine PINs. Die Passkey-Liste wird nur mit Ihrer FIDO-PIN gelesen (optional)."
+
+msgid "Self-test running…"
+msgstr "Selbsttest läuft…"
+
+msgid "<b>{s_ok} ok</b> · {s_warn} warnings · {s_fail} errors · {s_skip} skipped"
+msgstr "<b>{s_ok} ok</b> · {s_warn} Warnungen · {s_fail} Fehler · {s_skip} übersprungen"
+
+msgid "Hide the serial number in the report"
+msgstr "Seriennummer im Bericht unkenntlich machen"
+
+msgid "Check firmware online"
+msgstr "Firmware online prüfen"
+
+msgid "Test item"
+msgstr "Prüfung"
+
+msgid "Checks all functions of the MiixKey and of this computer – read-only, without PIN. For complete results run it once in normal mode and once in USB mode."
+msgstr "Prüft alle Funktionen des MiixKey und dieses Rechners – nur lesend, ohne PIN. Für vollständige Ergebnisse einmal im Normal- und einmal im USB-Modus ausführen."
+
+msgid "Create, fill in, keep safe."
+msgstr "Erstellen, ausfüllen, sicher aufbewahren."
+
+msgid "Create an encrypted backup and keep it in a second place."
+msgstr "Verschlüsselte Sicherung erstellen und an zweitem Ort aufbewahren."
+
+msgid "Store a second passkey or codes for important accounts."
+msgstr "Für wichtige Konten einen zweiten Passkey oder Codes hinterlegen."
+
+msgid "Second key / recovery codes"
+msgstr "Zweiter Schlüssel / Wiederherstellungscodes"
+
+msgid "Create a FIDO key and add it on servers/GitLab."
+msgstr "FIDO-Schlüssel erzeugen und bei Servern/GitLab eintragen."
+
+msgid "SSH key"
+msgstr "SSH-Schlüssel"
+
+msgid "Select your everyday card on the device and record it."
+msgstr "Am Gerät die Alltagskarte wählen und erfassen."
+
+msgid "Card(s) recorded in the inventory"
+msgstr "Karte(n) im Inventar erfasst"
+
+msgid "Upload or merge; then eject the drive."
+msgstr "Aufspielen bzw. zusammenführen; danach Laufwerk auswerfen."
+
+msgid "Database on the device"
+msgstr "Datenbank auf dem Gerät"
+
+msgid "Choose your main database."
+msgstr "Ihre Hauptdatenbank auswählen."
+
+msgid "KeePassXC file linked"
+msgstr "KeePassXC-Datei verknüpft"
+
+msgid "OpenPGP/PIV PINs changed"
+msgstr "OpenPGP-/PIV-PINs geändert"
+
+msgid "Is set with the first passkey in the browser; enter where the note is kept on the emergency sheet."
+msgstr "Wird beim ersten Passkey im Browser gesetzt; Ort der Notiz im Notfallblatt eintragen."
+
+msgid "FIDO PIN set and written down"
+msgstr "FIDO-PIN gesetzt und notiert"
+
+msgid "Check whether the device types all characters correctly; set the layout on the device accordingly."
+msgstr "Prüfen, ob das Gerät alle Zeichen richtig tippt; Layout am Gerät passend einstellen."
+
+msgid "Give it a name on the overview."
+msgstr "In der Übersicht einen Namen vergeben."
+
+msgid "Device name"
+msgstr "Gerätename"
+
+msgid "On the device Settings → System → Timezone and enter it on the overview."
+msgstr "Am Gerät Settings → System → Timezone und in der Übersicht eintragen."
+
+msgid "Time zone"
+msgstr "Zeitzone"
+
+msgid "Enter the version (device: Settings → About) or update."
+msgstr "Version eintragen (Gerät: Settings → About) bzw. aktualisieren."
+
+msgid "{st_firmware_installed} → {rels_0_version_str} available"
+msgstr "{st_firmware_installed} → {rels_0_version_str} verfügbar"
+
+msgid "Device types like {layout_name_st_keyboard_} · "
+msgstr "Gerät tippt wie {layout_name_st_keyboard_} · "
+
+msgid " · Scripts: {sc_layout}"
+msgstr " · Skripte: {sc_layout}"
+
+msgid "Passwords: {pw_layout}"
+msgstr "Passwörter: {pw_layout}"
+
+msgid "Device types correctly (computer: {host_or})"
+msgstr "Gerät tippt korrekt (Rechner: {host_or})"
+
+msgid "{n} characters arrive wrongly ({st_bad_chars_12}{if_n_12_else}) – check the layout on the device"
+msgstr "{n} Zeichen kommen falsch an ({st_bad_chars_12}{if_n_12_else}) – Layout am Gerät prüfen"
+
+msgid "Computer layout is now {host}, tested with {st_keyboard_test_layout} – repeat the test"
+msgstr "Rechner-Layout jetzt {host}, getestet mit {st_keyboard_test_layout} – Test wiederholen"
+
+msgid "not tested yet – does the device type correctly here?"
+msgstr "noch nicht getestet – tippt das Gerät hier richtig?"
+
+msgid "Scripts: {sc_layout} · passwords not tested yet (test via the password entry)"
+msgstr "Skripte: {sc_layout} · Passwörter noch nicht getestet (Test über den Passwort-Eintrag)"
+
+msgid "never created"
+msgstr "noch nie erstellt"
+
+msgid "{age:.0f} days ago"
+msgstr "vor {age:.0f} Tagen"
+
+msgid "none yet – turn on USB mode"
+msgstr "noch keines – USB-Modus einschalten"
+
+msgid "last one {age:.0f} days ago"
+msgstr "letztes vor {age:.0f} Tagen"
+
+msgid "USB mode for details"
+msgstr "USB-Modus für Details"
+
+msgid "Import password is still on the drive – eject"
+msgstr "Import-Passwort liegt noch auf dem Laufwerk – auswerfen"
+
+msgid "Take over {temp_rows} entries created on the device"
+msgstr "{temp_rows} am Gerät angelegte Einträge übernehmen"
+
+msgid "no database on the device"
+msgstr "keine Datenbank auf dem Gerät"
+
+msgid "Configuration invalid or several databases"
+msgstr "Konfiguration ungültig oder mehrere Datenbanken"
+
+msgid "Device {st_device_timezone}, computer {cur} – change it on the device"
+msgstr "Gerät {st_device_timezone}, Rechner {cur} – am Gerät umstellen"
+
+msgid "not entered (computer {cur})"
+msgstr "nicht eingetragen (Rechner {cur})"
+
+msgid "Error: {exc}"
+msgstr "Fehler: {exc}"
+
+msgid "Error: wrong password or key file"
+msgstr "Fehler: Passwort oder Schlüsseldatei falsch"
+
+msgid "Write the import password into {limits_config_file_name}"
+msgstr "Import-Passwort in {limits_config_file_name} schreiben"
+
+msgid "Start the graphical interface"
+msgstr "Grafische Oberfläche starten"
+
+msgid "Stop the GnuPG card daemon (scdaemon) if it holds the card"
+msgstr "GnuPG-Kartendienst (scdaemon) beenden, falls er die Karte belegt"
+
+msgid "Smart card overview: OpenPGP and PIV (read-only)"
+msgstr "Smartcard-Übersicht: OpenPGP und PIV (nur lesend)"
+
+msgid "Show Chameleon slots (read-only)"
+msgstr "Chameleon-Slots anzeigen (nur lesend)"
+
+msgid "Script name or local file (check) or target folder (export)"
+msgstr "Skriptname bzw. lokale Datei (check) bzw. Zielordner (export)"
+
+msgid "Ducky scripts: list, show, check, export"
+msgstr "Ducky-Skripte: auflisten, anzeigen, prüfen, exportieren"
+
+msgid "KDBX file (default: database on the device)"
+msgstr "KDBX-Datei (Standard: Datenbank auf dem Gerät)"
+
+msgid "Show current TOTP codes from a database"
+msgstr "Aktuelle TOTP-Codes aus einer Datenbank anzeigen"
+
+msgid "FIDO2: info, list passkeys, change PIN (no reset)"
+msgstr "FIDO2: Info, Passkeys auflisten, PIN ändern (kein Reset)"
+
+msgid "Remember the installed version, e.g. 1.5.2 (device: Settings → About)"
+msgstr "Installierte Version merken, z.B. 1.5.2 (Gerät: Settings → About)"
+
+msgid "Check/download/copy firmware updates from GitHub (Miixpro)"
+msgstr "Firmware-Updates von GitHub (Miixpro) prüfen/laden/kopieren"
+
+msgid "Show existing backups"
+msgstr "Vorhandene Backups anzeigen"
+
+msgid "Back up the device database (only if changed)"
+msgstr "Gerätedatenbank sichern (nur bei Änderungen)"
+
+msgid "Do not write the password into {limits_config_file_name}"
+msgstr "Passwort nicht in {limits_config_file_name} schreiben"
+
+msgid "Replace the existing database (with backup)"
+msgstr "Vorhandene Datenbank ersetzen (mit Backup)"
+
+msgid "File name on the device"
+msgstr "Dateiname auf dem Gerät"
+
+msgid "Copy a checked KDBX to the device"
+msgstr "Geprüfte KDBX aufs Gerät kopieren"
+
+msgid "Create it directly on the MiixKey drive"
+msgstr "Direkt auf dem MiixKey-Laufwerk anlegen"
+
+msgid "Create a new database in the firmware profile"
+msgstr "Neue Datenbank im Firmware-Profil anlegen"
+
+msgid "Shorten overlong titles automatically"
+msgstr "Zu lange Titel automatisch kürzen"
+
+msgid "Target file (default: overwrite with backup)"
+msgstr "Zieldatei (Standard: überschreiben mit Backup)"
+
+msgid "Target KDBX (default: database on the device)"
+msgstr "Ziel-KDBX (Standard: Datenbank auf dem Gerät)"
+
+msgid "Take over entries created on the device (temp.csv) into the database"
+msgstr "Am Gerät angelegte Einträge (temp.csv) in die Datenbank übernehmen"
+
+msgid "Bring entries into a device-safe form (e.g. after a crash on the device)"
+msgstr "Einträge in gerätesichere Form bringen (z.B. nach Absturz am Gerät)"
+
+msgid "Save to another file"
+msgstr "In andere Datei speichern"
+
+msgid "Accept suggestions without asking"
+msgstr "Vorschläge ohne Rückfrage übernehmen"
+
+msgid "Path to the MiixKey drive"
+msgstr "Pfad zum MiixKey-Laufwerk"
+
+msgid "Shorten overlong titles"
+msgstr "Zu lange Titel kürzen"
+
+msgid "Check a KDBX for device compatibility"
+msgstr "KDBX auf Gerätekompatibilität prüfen"
+
+msgid "Seconds to wait for an IPv4 address"
+msgstr "Sekunden auf IPv4-Adresse warten"
+
+msgid "Set the device's time"
+msgstr "Uhrzeit des Geräts setzen"
+
+msgid "Confirm the connected MiixKey as your own device"
+msgstr "Angeschlossenen MiixKey als eigenes Gerät bestätigen"
+
+msgid "Show connected devices and drive"
+msgstr "Angeschlossene Geräte und Laufwerk anzeigen"
+
+msgid "Read the password from stdin (or set MIIXKEY_PASSWORD)"
+msgstr "Passwort von stdin lesen (oder MIIXKEY_PASSWORD setzen)"
+
+msgid "Rewrite {limits_config_file_name} if its format is invalid (with backup)"
+msgstr "{limits_config_file_name} neu schreiben, falls das Format ungültig ist (mit Backup)"
+
+msgid "MiixKey v2 tool for Linux"
+msgstr "MiixKey v2 Werkzeug für Linux"
+
+msgid "{res_imported} entries taken over into {out_name} ({res_duplicates} duplicates). {limits_temp_csv_name} emptied on the device."
+msgstr "{res_imported} Einträge übernommen nach {out_name} ({res_duplicates} Duplikate). {limits_temp_csv_name} auf dem Gerät geleert."
+
+msgid "No entries created on the device (temp.csv is empty)."
+msgstr "Keine am Gerät angelegten Einträge (temp.csv ist leer)."
+
+msgid "Import password stored in {limits_config_file_name} – eject the drive, leave USB mode."
+msgstr "Import-Passwort in {limits_config_file_name} hinterlegt – Laufwerk auswerfen, USB-Modus verlassen."
+
+msgid "Incompletely structured entries: {len_bad}"
+msgstr "Unvollständig aufgebaute Einträge: {len_bad}"
+
+msgid "{len_issues} note(s)"
+msgstr "{len_issues} Hinweis(e)"
+
+msgid "No scripts present."
+msgstr "Keine Skripte vorhanden."
+
+msgid "No entries with TOTP found."
+msgstr "Keine Einträge mit TOTP gefunden."
+
+msgid "\nShown is the card selected on the device (Smart Card → Select Card, 1–5)."
+msgstr "\nAngezeigt wird die am Gerät gewählte Karte (Smart Card → Select Card, 1–5)."
+
+msgid "Error: {exc} With --release-gpg it is stopped briefly (GnuPG restarts it when needed)."
+msgstr "Fehler: {exc} Mit --release-gpg wird er kurz beendet (GnuPG startet ihn bei Bedarf neu)."
+
+msgid "Note: {e}"
+msgstr "Hinweis: {e}"
+
+msgid "  {c_slot} {c_purpose:<24}{c_subject_or}  ({c_key_or}, valid until {c_not_after_or})"
+msgstr "  {c_slot} {c_purpose:<24}{c_subject_or}  ({c_key_or}, gültig bis {c_not_after_or})"
+
+msgid "  ·  PIN attempts: {p_pin_retries}"
+msgstr "  ·  PIN-Versuche: {p_pin_retries}"
+
+msgid "  PIN attempts:   user {o_pin_retries} · reset code {o_reset_retries} · admin {o_admin_retries}"
+msgstr "  PIN-Versuche:   Benutzer {o_pin_retries} · Reset-Code {o_reset_retries} · Admin {o_admin_retries}"
+
+msgid "no key"
+msgstr "kein Schlüssel"
+
+msgid "OpenPGP {o_version}  ·  serial number {o_serial} (manufacturer {o_manufacturer})"
+msgstr "OpenPGP {o_version}  ·  Seriennummer {o_serial} (Hersteller {o_manufacturer})"
+
+msgid "PIN changed."
+msgstr "PIN geändert."
+
+msgid "PINs do not match"
+msgstr "PINs stimmen nicht überein"
+
+msgid "\n{len_rows} stored credentials on the selected card (structure only, no keys):"
+msgstr "\n{len_rows} gespeicherte Anmeldedaten auf der gewählten Karte (nur Struktur, keine Schlüssel):"
+
+msgid "\n{inv_existing} passkeys on the card selected on the device (1–5), room for {inv_remaining_if_inv_rem} more"
+msgstr "\n{inv_existing} Passkeys auf der am Gerät gewählten Karte (1–5), Platz für {inv_remaining_if_inv_rem} weitere"
+
+msgid ", {i_pin_retries} attempts left"
+msgstr ", {i_pin_retries} Versuche übrig"
+
+msgid "Now eject the drive and start Settings → About → Firmware Update on the device."
+msgstr "Jetzt Laufwerk auswerfen und am Gerät Settings → About → Firmware Update starten."
+
+msgid "Copied to the device and verified: {target}"
+msgstr "Auf das Gerät kopiert und geprüft: {target}"
+
+msgid "Database backed up first: {b_0_path}"
+msgstr "Datenbank vorher gesichert: {b_0_path}"
+
+msgid "Downloaded and SHA-256 verified: {path}"
+msgstr "Heruntergeladen und SHA-256 geprüft: {path}"
+
+msgid "=> update available"
+msgstr "=> Update verfügbar"
+
+msgid "The NRF firmware is not copied to the drive but flashed via DFU in ChameleonUltraGUI"
+msgstr "NRF-Firmware wird nicht aufs Laufwerk kopiert, sondern im ChameleonUltraGUI per DFU geflasht"
+
+msgid "Unchanged, no new backup needed."
+msgstr "Unverändert, kein neues Backup nötig."
+
+msgid "UTC is sent. The display is only right if Settings → System → Timezone on the device is set to {offset} (factory setting +0800). Adjust it when daylight saving time changes."
+msgstr "Gesendet wird UTC. Die Anzeige stimmt nur, wenn am Gerät unter Settings → System → Timezone {offset} eingestellt ist (Werkseinstellung +0800). Bei Sommer-/Winterzeitwechsel anpassen."
+
+msgid "Time sent via {iface} ({local}): timestamp={ts} ({time_strftime_y_m_d_h_m_})"
+msgstr "Zeit gesendet über {iface} ({local}): timestamp={ts} ({time_strftime_y_m_d_h_m_})"
+
+msgid "Password written to {s_config_path}."
+msgstr "Passwort in {s_config_path} geschrieben."
+
+msgid "Invalid configuration replaced by the firmware template."
+msgstr "Ungültige Konfiguration durch die Firmware-Vorlage ersetzt."
+
+msgid "Confirmed."
+msgstr "Bestätigt."
+
+msgid "Is this your device? [y/N] "
+msgstr "Ist das Ihr Gerät? [j/N] "
+
+msgid "Compare the number with the device (Settings → About). Only your own MiixKey may receive the database password."
+msgstr "Vergleichen Sie die Nummer mit dem Gerät (Settings → About). Nur Ihr eigener MiixKey darf das Datenbank-Passwort erhalten."
+
+msgid "MiixKey with serial number {s_serial} at {s_root}"
+msgstr "MiixKey mit Seriennummer {s_serial} an {s_root}"
+
+msgid "Serial number {s_serial}: already confirmed."
+msgstr "Seriennummer {s_serial}: bereits bestätigt."
+
+msgid "Password stored in {limits_config_file_name}; please eject the drive safely."
+msgstr "Passwort in {limits_config_file_name} hinterlegt; bitte Laufwerk sicher auswerfen."
+
+msgid "Copied to device: {target}"
+msgstr "Auf Gerät kopiert: {target}"
+
+msgid "Duress mode: the duress PIN deletes all other databases and smart card data on the device. Pass --yes-duress to confirm."
+msgstr "Zwangsmodus: Die Zwangs-PIN löscht am Gerät alle anderen Datenbanken und Smartcard-Daten. Zur Bestätigung --yes-duress angeben."
+
+msgid "Password for the import stored in {limits_config_file_name} (the device deletes it after reading)."
+msgstr "Passwort für den Import in {limits_config_file_name} hinterlegt (das Gerät löscht es nach dem Einlesen)."
+
+msgid "There is already {s_databases_0_name} on the drive"
+msgstr "Auf dem Laufwerk liegt bereits {s_databases_0_name}"
+
+msgid "The firmware does not support key files – please use a password only"
+msgstr "Schlüsseldateien unterstützt die Firmware nicht – bitte nur Passwort verwenden"
+
+msgid "{n} titles shortened, saved: {out}"
+msgstr "{n} Titel gekürzt, gespeichert: {out}"
+
+msgid "Import password not stored: {exc}"
+msgstr "Import-Passwort nicht hinterlegt: {exc}"
+
+msgid "File:         {path}"
+msgstr "Datei:        {path}"
+
+msgid "There must be exactly one database on the drive; please specify the file"
+msgstr "Auf dem Laufwerk muss genau eine Datenbank liegen; bitte Datei angeben"
+
+msgid "=> compatible with the device"
+msgstr "=> gerätekompatibel"
+
+msgid "Size:         {rep_file_bytes} bytes, {rep_entries} entries, {rep_groups} folders"
+msgstr "Grösse:       {rep_file_bytes} Bytes, {rep_entries} Einträge, {rep_groups} Ordner"
+
+msgid "  ! More than one database – the firmware supports only one"
+msgstr "  ! Mehr als eine Datenbank – die Firmware unterstützt nur eine"
+
+msgid "  ! {pending} entries newly created on the device in {limits_temp_csv_name} (plain text) – take them over with 'miixkey import-temp'"
+msgstr "  ! {pending} am Gerät neu angelegte(r) Eintrag/Einträge in {limits_temp_csv_name} (Klartext) – mit 'miixkey import-temp' übernehmen"
+
+msgid "  Database: {db_name}  ({db_stat_st_size} bytes)"
+msgstr "  Datenbank: {db_name}  ({db_stat_st_size} Bytes)"
+
+msgid "  ! There is still a password in the configuration (import pending)"
+msgstr "  ! In der Konfiguration steht noch ein Passwort (Import ausstehend)"
+
+msgid "  {limits_config_file_name}: {ja_if_s_config_present_e}   scripts: {s_script_directory_name_}"
+msgstr "  {limits_config_file_name}: {ja_if_s_config_present_e}   Skripte: {s_script_directory_name_}"
+
+msgid "Drive: {s_root}  ({s_confidence_value}{s_source_if_s_source_els})"
+msgstr "Laufwerk: {s_root}  ({s_confidence_value}{s_source_if_s_source_els})"
+
+msgid "  USB:      bus {d_busnum} device {d_devnum}  ({d_sysfs_path_name})"
+msgstr "  USB:      Bus {d_busnum} Gerät {d_devnum}  ({d_sysfs_path_name})"
+
+msgid "Device {d_usb_id}  {d_manufacturer} {d_product}  serial {d_serial_or}  [{state}]"
+msgstr "Gerät {d_usb_id}  {d_manufacturer} {d_product}  Seriennr. {d_serial_or}  [{state}]"
+
+msgid "unconfirmed"
+msgstr "unbestätigt"
+
+msgid "No MiixKey drive found (plugged in and mounted in Dolphin?). Alternatively pass --storage PATH."
+msgstr "Kein MiixKey-Laufwerk gefunden (eingesteckt und in Dolphin eingehängt?). Alternativ --storage PFAD angeben."
+
+msgid "Passwords do not match"
+msgstr "Passwörter stimmen nicht überein"
+
+msgid "Computer now {cur}, device {dev}: change Settings → System → Timezone on the device."
+msgstr "Rechner jetzt {cur}, Gerät {dev}: am Gerät Settings → System → Timezone umstellen."
+
+msgid "Adjust the MiixKey's time zone"
+msgstr "MiixKey-Zeitzone anpassen"
+
+msgid "Last backup: {last}. USB mode → “Backup & migration”."
+msgstr "Letzte Sicherung: {last}. USB-Modus → „Sicherung & Umzug“."
+
+msgid "Full backup due"
+msgstr "Komplett-Sicherung fällig"
+
+msgid "{age_86400:.0f} days ago"
+msgstr "vor {age_86400:.0f} Tagen"
+
+msgid "Locked – remembered passwords removed from memory"
+msgstr "Gesperrt – gemerkte Passwörter aus dem Speicher entfernt"
+
+msgid "Lock (forget passwords)"
+msgstr "Sperren (Passwörter vergessen)"
+
+msgid "Eject drive"
+msgstr "Laufwerk auswerfen"
+
+msgid "Send time"
+msgstr "Uhrzeit senden"
+
+msgid "Store master passwords permanently in the KDE wallet?\n\nThey are then protected by your login or wallet password. Anyone with access to your unlocked session can read them."
+msgstr "Masterpasswörter dauerhaft im KDE-Wallet speichern?\n\nSie sind dann durch Ihr Login bzw. Wallet-Passwort geschützt. Wer Zugriff auf Ihre entsperrte Sitzung hat, kann sie auslesen."
+
+msgid "Settings: {config_dir}<br>Backups: {backup_root_dir}"
+msgstr "Einstellungen: {config_dir}<br>Backups: {backup_root_dir}"
+
+msgid "“Session”: forgotten after the inactivity time, via “Lock” in the tray menu and on exit. “Wallet”: stays stored while your KDE wallet is unlocked – more convenient, but every program of your session with wallet access could read it."
+msgstr "„Sitzung“: wird nach der Inaktivitätszeit, über „Sperren“ im Symbolmenü und beim Beenden vergessen. „Wallet“: bleibt gespeichert, solange Ihr KDE-Wallet entsperrt ist – bequemer, aber jedes Programm Ihrer Sitzung mit Wallet-Zugriff könnte es lesen."
+
+msgid "Forget after inactivity:"
+msgstr "Vergessen nach Inaktivität:"
+
+msgid "For the session (memory only)"
+msgstr "Für die Sitzung (nur im Arbeitsspeicher)"
+
+msgid "Check for new firmware daily (GitHub)"
+msgstr "Täglich nach neuer Firmware suchen (GitHub)"
+
+msgid "Send the time automatically when connecting"
+msgstr "Uhrzeit beim Verbinden automatisch senden"
+
+msgid "Back up the device database automatically when mounted"
+msgstr "Gerätedatenbank beim Einhängen automatisch sichern"
+
+msgid "Mount the drive automatically"
+msgstr "Laufwerk automatisch einhängen"
+
+msgid "{t_name} verified – now eject and start the update on the device"
+msgstr "{t_name} geprüft – jetzt auswerfen und am Gerät das Update starten"
+
+msgid "Copy MiixKey_V{latest_version_str} to the device?\n\nThen eject the drive and start Settings → About → Firmware Update on the device. Do not disconnect the device during the update."
+msgstr "MiixKey_V{latest_version_str} aufs Gerät kopieren?\n\nDanach Laufwerk auswerfen und am Gerät Settings → About → Firmware Update starten. Gerät während des Updates nicht trennen."
+
+msgid "Firmware to device"
+msgstr "Firmware aufs Gerät"
+
+msgid "{p_name} downloaded, SHA-256 verified"
+msgstr "{p_name} heruntergeladen, SHA-256 geprüft"
+
+msgid "Firmware is up to date"
+msgstr "Firmware ist aktuell"
+
+msgid "Version {latest_version_str} is available"
+msgstr "Version {latest_version_str} ist verfügbar"
+
+msgid "<b>Procedure:</b> download the firmware (SHA-256 is verified) → USB mode → copy to the device (the database is backed up first) → eject the drive → on the device <i>Settings → About → Firmware Update</i>.<br><b>Caution:</b> only ESP32-P4 main firmware, never NRF firmware. Do not disconnect during the update. Whether an update keeps passkeys/smart card data is not documented – important accounts should have a second passkey or recovery codes."
+msgstr "<b>Ablauf:</b> Firmware herunterladen (SHA-256 wird geprüft) → USB-Modus → aufs Gerät kopieren (die Datenbank wird vorher gesichert) → Laufwerk auswerfen → am Gerät <i>Settings → About → Firmware Update</i>.<br><b>Achtung:</b> Nur ESP32-P4-Hauptfirmware, nie NRF-Firmware. Während des Updates nicht trennen. Ob ein Update Passkeys/Smartcard-Daten erhält, ist nicht dokumentiert – wichtige Konten sollten einen zweiten Passkey oder Wiederherstellungscodes haben."
+
+msgid "Copy to device…"
+msgstr "Aufs Gerät kopieren…"
+
+msgid "e.g. 1.5.2 (device: Settings → About)"
+msgstr "z.B. 1.5.2 (Gerät: Settings → About)"
+
+msgid "The GnuPG card daemon (scdaemon) holds the MiixKey.\n\nStop it briefly and read again? GnuPG restarts it by itself when needed; a cached card PIN has to be entered again afterwards."
+msgstr "Der GnuPG-Kartendienst (scdaemon) belegt den MiixKey.\n\nKurz beenden und erneut lesen? GnuPG startet ihn bei Bedarf selbst wieder; eine zwischengespeicherte Karten-PIN muss danach neu eingegeben werden."
+
+msgid "Card in use"
+msgstr "Karte belegt"
+
+msgid "{cmd_0} is not installed (sudo dnf install {cmd_0})."
+msgstr "{cmd_0} ist nicht installiert (sudo dnf install {cmd_0})."
+
+msgid "“Read card” is read-only. The MiixKey has 5 cards (Smart Card → Select Card); the selected one is shown. Factory defaults per manufacturer – please change them: OpenPGP PIN 123456 / admin 12345678; PIV PIN 123456 / PUK 12345678 / default management key."
+msgstr "„Karte lesen“ ist nur lesend. Der MiixKey hat 5 Karten (Smart Card → Select Card); angezeigt wird die gewählte. Werkseinstellungen laut Hersteller – bitte ändern: OpenPGP PIN 123456 / Admin 12345678; PIV PIN 123456 / PUK 12345678 / Standard-Verwaltungsschlüssel."
+
+msgid "Open in Kleopatra"
+msgstr "In Kleopatra öffnen"
+
+msgid "Read card"
+msgstr "Karte lesen"
+
+msgid "“Read card” shows the OpenPGP keys and PIV certificates of the card selected on the device."
+msgstr "„Karte lesen“ zeigt OpenPGP-Schlüssel und PIV-Zertifikate der am Gerät gewählten Karte."
+
+msgid "Changing the PIN failed"
+msgstr "PIN ändern fehlgeschlagen"
+
+msgid "New PIN is active"
+msgstr "Neue PIN ist aktiv"
+
+msgid "FIDO PIN changed"
+msgstr "FIDO-PIN geändert"
+
+msgid "The new PINs do not match – nothing was sent."
+msgstr "Die neuen PINs stimmen nicht überein – nichts wurde gesendet."
+
+msgid "Change PIN"
+msgstr "PIN ändern"
+
+msgid "Deletion failed"
+msgstr "Löschen fehlgeschlagen"
+
+msgid "Passkey deleted"
+msgstr "Passkey gelöscht"
+
+msgid "Delete passkey"
+msgstr "Passkey löschen"
+
+msgid "Type “{pk_rp_id}” to confirm:"
+msgstr "Zur Bestätigung „{pk_rp_id}“ eintippen:"
+
+msgid "Confirm"
+msgstr "Bestätigen"
+
+msgid "Delete the passkey for <b>{pk_rp_id}</b> ({pk_user_name_or_pk_user_}) permanently?<br><br>This cannot be undone. Without another way to sign in you lose access to this account."
+msgstr "Passkey für <b>{pk_rp_id}</b> ({pk_user_name_or_pk_user_}) endgültig löschen?<br><br>Das kann nicht rückgängig gemacht werden. Ohne weiteren Anmeldeweg verlieren Sie den Zugang zu diesem Konto."
+
+msgid "Delete passkey permanently"
+msgstr "Passkey endgültig löschen"
+
+msgid "Please select a passkey first."
+msgstr "Bitte zuerst einen Passkey auswählen."
+
+msgid "{inv_existing} passkeys on the selected card, room for {rem} more"
+msgstr "{inv_existing} Passkeys auf der gewählten Karte, Platz für {rem} weitere"
+
+msgid "Show passkeys"
+msgstr "Passkeys anzeigen"
+
+msgid "FIDO PIN of the MiixKey:"
+msgstr "FIDO-PIN des MiixKey:"
+
+msgid "FIDO not reachable: {m}"
+msgstr "FIDO nicht erreichbar: {m}"
+
+msgid "<b>{e_str_i_product}</b> · {e_join_map_str_i_version} · firmware {e_str_i_firmware_version}<br>PIN: {pin} · minimum length {e_str_i_min_pin_length} · transports: {e_join_map_str_i_transpo}<br><small>AAGUID {e_str_i_aaguid}</small>"
+msgstr "<b>{e_str_i_product}</b> · {e_join_map_str_i_version} · Firmware {e_str_i_firmware_version}<br>PIN: {pin} · Mindestlänge {e_str_i_min_pin_length} · Transporte: {e_join_map_str_i_transpo}<br><small>AAGUID {e_str_i_aaguid}</small>"
+
+msgid "not set"
+msgstr "nicht gesetzt"
+
+msgid "set, <b>{e_str_i_pin_retries}</b> attempts left"
+msgstr "gesetzt, <b>{e_str_i_pin_retries}</b> Versuche übrig"
+
+msgid "<b>Note:</b> the MiixKey has 5 cards, each with its own passkeys (and its own PIN). Only the card selected on the device is shown (Smart Card → Select Card). Non-discoverable credentials (classic “security key”/U2F) are never stored on the device and therefore appear in no list.<br>The PIN is sent exactly once, only on your input, and never stored. With 3 or fewer remaining attempts the program sends no more PINs. A FIDO reset (deletes all passkeys) is deliberately not built in."
+msgstr "<b>Hinweis:</b> Der MiixKey hat 5 Karten mit jeweils eigenen Passkeys (und eigener PIN). Angezeigt wird nur die am Gerät gewählte Karte (Smart Card → Select Card). Nicht auffindbare Anmeldeschlüssel (klassischer „Sicherheitsschlüssel“/U2F) werden nie auf dem Gerät gespeichert und erscheinen daher in keiner Liste.<br>Die PIN wird nur auf Ihre Eingabe hin genau einmal gesendet und nie gespeichert. Bei 3 oder weniger verbleibenden Versuchen sendet das Programm keine PIN mehr. Ein FIDO-Reset (löscht alle Passkeys) ist bewusst nicht eingebaut."
+
+msgid "Change PIN…"
+msgstr "PIN ändern…"
+
+msgid "Delete selected passkey…"
+msgstr "Ausgewählten Passkey löschen…"
+
+msgid "Show passkeys…"
+msgstr "Passkeys anzeigen…"
+
+msgid "Device info"
+msgstr "Geräteinfo"
+
+msgid "Please choose a backup first."
+msgstr "Bitte zuerst ein Backup auswählen."
+
+msgid "Repairing drive…"
+msgstr "Repariere Laufwerk…"
+
+msgid "Mounting again – then restore a backup."
+msgstr "Wird neu eingehängt – danach ein Backup zurückspielen."
+
+msgid "Drive repaired"
+msgstr "Laufwerk repariert"
+
+msgid "Unmount failed"
+msgstr "Aushängen fehlgeschlagen"
+
+msgid "The MiixKey drive ({s_source}) is unmounted and repaired with “fsck.fat”. Damaged files (e.g. the broken database) are truncated or removed – restore a backup afterwards.\n\nPasskeys, cards and firmware are not affected.\n\nThis needs the administrator password. Continue?"
+msgstr "Das MiixKey-Laufwerk ({s_source}) wird ausgehängt und mit „fsck.fat“ repariert. Beschädigte Dateien (z.B. die defekte Datenbank) werden dabei gekürzt oder entfernt – anschliessend ein Backup zurückspielen.\n\nPasskeys, Karten und Firmware sind nicht betroffen.\n\nDafür ist das Administrator-Passwort nötig. Fortfahren?"
+
+msgid "Repair drive"
+msgstr "Laufwerk reparieren"
+
+msgid "Unexpected device: {s_source}"
+msgstr "Unerwartetes Gerät: {s_source}"
+
+msgid "unchanged – no new backup needed"
+msgstr "unverändert – kein neues Backup nötig"
+
+msgid "Choose a backup → “Restore to device…”. Then eject first, then leave USB mode."
+msgstr "Backup auswählen → „Aufs Gerät zurückspielen…“. Danach erst auswerfen, dann den USB-Modus verlassen."
+
+msgid "⚠ The drive is mounted <b>read-only</b>: Linux found file system errors (usually after an interrupted write). First <b>“Repair drive…”</b>, then a backup can be restored. Passkeys and cards are not on the drive."
+msgstr "⚠ Das Laufwerk ist <b>schreibgeschützt</b> eingehängt: Linux hat Dateisystemfehler gefunden (meist nach einem Abbruch beim Schreiben). Zuerst <b>„Laufwerk reparieren…“</b>, danach kann ein Backup zurückgespielt werden. Passkeys und Karten liegen nicht auf dem Laufwerk."
+
+msgid "To restore, enable <b>USB mode</b> on the MiixKey – the drive then appears here automatically."
+msgstr "Zum Zurückspielen am MiixKey den <b>USB-Modus</b> aktivieren – das Laufwerk erscheint dann hier automatisch."
+
+msgid "Repair drive…"
+msgstr "Laufwerk reparieren…"
+
+msgid "Open folder"
+msgstr "Ordner öffnen"
+
+msgid "Restore to device…"
+msgstr "Aufs Gerät zurückspielen…"
+
+msgid "Size"
+msgstr "Grösse"
+
+msgid "Replace {src_name} with the database from the device?\nThe previous file is backed up next to it as .bak."
+msgstr "{src_name} durch die Datenbank vom Gerät ersetzen?\nDie bisherige Datei wird daneben als .bak gesichert."
+
+msgid "Device → KeePassXC"
+msgstr "Gerät → KeePassXC"
+
+msgid "Merge"
+msgstr "Zusammenführen"
+
+msgid "<p>Older versions of changed entries stay in the history. Both files are backed up first; afterwards both are identical.</p>"
+msgstr "<p>Ältere Versionen geänderter Einträge bleiben im Verlauf. Beide Dateien werden vorher gesichert; danach sind beide identisch.</p>"
+
+msgid "On the device (taken over from KeePassXC)"
+msgstr "Auf dem Gerät (aus KeePassXC übernommen)"
+
+msgid "In {html_escape_name} (taken over from the device)"
+msgstr "In {html_escape_name} (vom Gerät übernommen)"
+
+msgid "Preview: merge"
+msgstr "Vorschau: Zusammenführen"
+
+msgid "<li>📎 attachments skipped for: {html_escape_join_r_attac}</li>"
+msgstr "<li>📎 Anhänge übersprungen bei: {html_escape_join_r_attac}</li>"
+
+msgid "<li>📁 folder <b>{html_escape_x}</b> (new)</li>"
+msgstr "<li>📁 Ordner <b>{html_escape_x}</b> (neu)</li>"
+
+msgid "<li>🗑 <b>{html_escape_x}</b> (deleted)</li>"
+msgstr "<li>🗑 <b>{html_escape_x}</b> (gelöscht)</li>"
+
+msgid "<h3>{title}</h3><p>no changes</p>"
+msgstr "<h3>{title}</h3><p>keine Änderungen</p>"
+
+msgid "Merge failed"
+msgstr "Zusammenführen fehlgeschlagen"
+
+msgid "Merging…"
+msgstr "Führe zusammen…"
+
+msgid " – eject the drive so that the device imports it."
+msgstr " – Laufwerk auswerfen, damit das Gerät importiert."
+
+msgid "Merged"
+msgstr "Zusammengeführt"
+
+msgid "Merge cancelled – nothing changed"
+msgstr "Zusammenführen abgebrochen – nichts geändert"
+
+msgid "The device database has a different master password than the KeePassXC file. Please align them first (e.g. in KeePassXC)."
+msgstr "Die Gerätedatenbank hat ein anderes Masterpasswort als die KeePassXC-Datei. Bitte zuerst angleichen (z.B. in KeePassXC)."
+
+msgid "Status: device drive not mounted."
+msgstr "Status: Gerät-Laufwerk nicht eingehängt."
+
+msgid "KeePassXC database"
+msgstr "KeePassXC-Datenbank"
+
+msgid "Open in KeePassXC"
+msgstr "In KeePassXC öffnen"
+
+msgid "Combine the changes of both sides – nothing gets lost"
+msgstr "Änderungen beider Seiten vereinen – nichts geht verloren"
+
+msgid "Merge…"
+msgstr "Zusammenführen…"
+
+msgid "Device → KeePassXC…"
+msgstr "Gerät → KeePassXC…"
+
+msgid "KeePassXC → device…"
+msgstr "KeePassXC → Gerät…"
+
+msgid "Choose…"
+msgstr "Auswählen…"
+
+msgid "Choose your KeePassXC database. When the MiixKey is mounted they are compared and you are told if one side is newer. Nothing is transferred without confirmation."
+msgstr "Wählen Sie Ihre KeePassXC-Datenbank. Beim Einhängen des MiixKey wird verglichen und gemeldet, wenn eine Seite neuer ist. Übertragen wird erst nach Bestätigung."
+
+msgid "Code for {self_totp_entries_row_ti} copied"
+msgstr "Code für {self_totp_entries_row_ti} kopiert"
+
+msgid "No entries with TOTP found"
+msgstr "Keine Einträge mit TOTP gefunden"
+
+msgid "KDBX file"
+msgstr "KDBX-Datei"
+
+msgid "Double-click copies the code; the clipboard is cleared after {self_clipboard_clear_s} s. It locks automatically after {self_totp_autolock_s_60} minutes."
+msgstr "Doppelklick kopiert den Code; die Zwischenablage wird nach {self_clipboard_clear_s} s geleert. Nach {self_totp_autolock_s_60} Minuten wird automatisch gesperrt."
+
+msgid "Open KeePassXC file…"
+msgstr "KeePassXC-Datei öffnen…"
+
+msgid "Open device database…"
+msgstr "Gerätedatenbank öffnen…"
+
+msgid "Database created"
+msgstr "Datenbank angelegt"
+
+msgid "New database"
+msgstr "Neue Datenbank"
+
+msgid "Transfer failed"
+msgstr "Übertragen fehlgeschlagen"
+
+msgid "Database to device"
+msgstr "Datenbank aufs Gerät"
+
+msgid "{target_name} – eject the drive, then the device imports the database."
+msgstr "{target_name} – Laufwerk auswerfen, dann importiert das Gerät die Datenbank."
+
+msgid "Database transferred"
+msgstr "Datenbank übertragen"
+
+msgid "There is {join_p_name_for_p_in_s_d} on the device.\nReplace it? (The old file is backed up first.)"
+msgstr "Auf dem Gerät liegt {join_p_name_for_p_in_s_d}.\nErsetzen? (Die alte Datei wird vorher gesichert.)"
+
+msgid "Check KDBX file"
+msgstr "KDBX-Datei prüfen"
+
+msgid "Shortening failed"
+msgstr "Kürzen fehlgeschlagen"
+
+msgid "{n} entries"
+msgstr "{n} Einträge"
+
+msgid "Titles shortened"
+msgstr "Titel gekürzt"
+
+msgid "Check failed"
+msgstr "Prüfen fehlgeschlagen"
+
+msgid "Check database"
+msgstr "Datenbank prüfen"
+
+msgid "{len_overlong} titles are longer than {limits_max_title_bytes} bytes. Shorten them automatically (a backup is made)?"
+msgstr "{len_overlong} Titel sind länger als {limits_max_title_bytes} Bytes. Automatisch kürzen (Backup wird angelegt)?"
+
+msgid "Shorten titles"
+msgstr "Titel kürzen"
+
+msgid "✅ compatible with the device"
+msgstr "✅ gerätekompatibel"
+
+msgid "Content: {rep_entries} entries, {rep_groups} folders, {human_size_rep_file_byte}"
+msgstr "Inhalt:  {rep_entries} Einträge, {rep_groups} Ordner, {human_size_rep_file_byte}"
+
+msgid "File:    {path}"
+msgstr "Datei:   {path}"
+
+msgid "Device: {dbs}{pending}"
+msgstr "Gerät: {dbs}{pending}"
+
+msgid "  ·  ⏳ import password stored (the device has not imported yet)"
+msgstr "  ·  ⏳ Import-Passwort hinterlegt (Gerät hat noch nicht importiert)"
+
+msgid "Drive not mounted (enable USB mode on the device)."
+msgstr "Laufwerk nicht eingehängt (am Gerät USB-Modus aktivieren)."
+
+msgid "You edit entries in KeePassXC. Files from KeePassXC work unchanged on the device as long as KDBX 4, ChaCha20 (or AES), AES-KDF ≤ 100 000 rounds and “Compression” off are set."
+msgstr "Einträge bearbeiten Sie in KeePassXC. Dateien aus KeePassXC funktionieren auf dem Gerät unverändert, solange KDBX 4, ChaCha20 (oder AES), AES-KDF ≤ 100 000 Runden und „Komprimierung“ aus eingestellt sind."
+
+msgid "New database on device…"
+msgstr "Neue Datenbank auf Gerät…"
+
+msgid "Database to device…"
+msgstr "Datenbank aufs Gerät…"
+
+msgid "Check file…"
+msgstr "Datei prüfen…"
+
+msgid "Check device database…"
+msgstr "Gerätedatenbank prüfen…"
+
+msgid "Merge them under “KeePassXC sync”."
+msgstr "Unter „KeePassXC-Abgleich“ zusammenführen."
+
+msgid "Both sides changed"
+msgstr "Beide Seiten geändert"
+
+msgid "Check under “KeePassXC sync”."
+msgstr "Unter „KeePassXC-Abgleich“ prüfen."
+
+msgid "Device database differs"
+msgstr "Gerätedatenbank weicht ab"
+
+msgid "Transfer it to the device in the “KeePassXC” tab."
+msgstr "Im Tab „KeePassXC“ aufs Gerät übertragen."
+
+msgid "KeePassXC database is newer"
+msgstr "KeePassXC-Datenbank ist neuer"
+
+msgid "Fetch them into the database under “Entries” → “Take over from device” (temp.csv is plain text)."
+msgstr "Unter „Einträge“ → „Vom Gerät übernehmen“ in die Datenbank holen (temp.csv ist Klartext)."
+
+msgid "{pending} new entries on the device"
+msgstr "{pending} neue(r) Eintrag/Einträge am Gerät"
+
+msgid "Linux mounted the drive read-only because of file system errors. Fix it under “Backups” → “Repair drive…”."
+msgstr "Linux hat das Laufwerk wegen Dateisystemfehlern nur lesend eingehängt. Unter „Backups“ → „Laufwerk reparieren…“ beheben."
+
+msgid "MiixKey drive is read-only"
+msgstr "MiixKey-Laufwerk schreibgeschützt"
+
+msgid "A MiixKey with the serial number <b>{html_escape_s_serial}</b> was connected.<br><br>Is this <b>your own device</b>? The number is shown on the device under <i>Settings → About</i>.<br><br>Only a confirmed device receives your database password when saving. A foreign or counterfeit device could otherwise read it."
+msgstr "Ein MiixKey mit der Seriennummer <b>{html_escape_s_serial}</b> wurde angeschlossen.<br><br>Ist das <b>Ihr eigenes Gerät</b>? Die Nummer steht am Gerät unter <i>Settings → About</i>.<br><br>Nur ein bestätigtes Gerät erhält beim Speichern Ihr Datenbank-Passwort. Ein fremdes oder nachgebautes Gerät könnte es sonst auslesen."
+
+msgid "Drive ejected – USB mode can be left on the device."
+msgstr "Laufwerk ausgeworfen – USB-Modus am Gerät kann beendet werden."
+
+msgid "Mount failed"
+msgstr "Einhängen fehlgeschlagen"
+
+msgid "USB is switched to the NRF chip – reading slots."
+msgstr "USB ist auf den NRF-Chip geschaltet – Slots werden gelesen."
+
+msgid "Chameleon connected"
+msgstr "Chameleon verbunden"
+
+msgid "Time sent ({time_strftime_h_m_s_time})"
+msgstr "Uhrzeit gesendet ({time_strftime_h_m_s_time})"
+
+msgid "<b>Setup:</b> {done} of {len_required} steps done"
+msgstr "<b>Einrichtung:</b> {done} von {len_required} Schritten erledigt"
+
+msgid "cannot be determined: {exc}"
+msgstr "nicht ermittelbar: {exc}"
+
+msgid "Matches the computer ({cur}). The time is set automatically when plugging in."
+msgstr "Passt zum Rechner ({cur}). Die Uhrzeit wird beim Einstecken automatisch gestellt."
+
+msgid "⚠ The computer is now on <b>{cur}</b>, the device is set to {dev_tz} (daylight saving time?). Change it on the device and adjust it here."
+msgstr "⚠ Der Rechner ist jetzt auf <b>{cur}</b>, am Gerät ist {dev_tz} eingestellt (Sommer-/Winterzeit?). Am Gerät umstellen und hier anpassen."
+
+msgid "On the device set Settings → System → Timezone to <b>{cur}</b> (factory default +0800) and enter it here – otherwise the clock is wrong."
+msgstr "Am Gerät unter Settings → System → Timezone <b>{cur}</b> einstellen (ab Werk +0800) und hier eintragen – sonst geht die Uhr falsch."
+
+msgid "{join_snap_unmounted} (not mounted)"
+msgstr "{join_snap_unmounted} (nicht eingehängt)"
+
+msgid "no database"
+msgstr "keine Datenbank"
+
+msgid "Please plug in and unlock the MiixKey."
+msgstr "Bitte den MiixKey einstecken und entsperren."
+
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+msgid "Unknown device"
+msgstr "Unbekanntes Gerät"
+
+msgid "Please enter it as on the device, e.g. 0100, +0100 or -0930"
+msgstr "Bitte wie am Gerät eingeben, z.B. 0100, +0100 oder -0930"
+
+msgid "Drive:"
+msgstr "Laufwerk:"
+
+msgid "Serial number / USB ID:"
+msgstr "Seriennummer / USB-ID:"
+
+msgid "Apply"
+msgstr "Übernehmen"
+
+msgid "Set on the device:"
+msgstr "Am Gerät eingestellt:"
+
+msgid "Show files"
+msgstr "Dateien anzeigen"
+
+msgid "Mount the MiixKey's drive (USB mode must be active on the device)"
+msgstr "Laufwerk des MiixKey einhängen (am Gerät muss der USB-Modus aktiv sein)"
+
+msgid "Open drive"
+msgstr "Laufwerk öffnen"
+
+msgid "Set time"
+msgstr "Uhrzeit stellen"
+
+msgid "Click to give the device a name"
+msgstr "Klicken, um dem Gerät einen Namen zu geben"
+
+msgid "Remembered password is not valid (any more)"
+msgstr "Gemerktes Passwort ist nicht (mehr) gültig"
+
+msgid "Master password of {path_path_name}:"
+msgstr "Masterpasswort von {path_path_name}:"
+
+msgid "Decrypting…"
+msgstr "Entschlüssle…"
+
+msgid "The MiixKey drive is not mounted.\nEnable USB mode on the device."
+msgstr "Das MiixKey-Laufwerk ist nicht eingehängt.\nAm Gerät den USB-Modus aktivieren."
+
+msgid "No drive"
+msgstr "Kein Laufwerk"
+
+msgid "Serial number {d_serial}"
+msgstr "Seriennummer {d_serial}"
+
+msgid "MiixKey connected"
+msgstr "MiixKey verbunden"
+
+msgid "Automatic tasks, password memory and autostart."
+msgstr "Automatische Abläufe, Passwort-Speicher und Autostart."
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Find new firmware, verify it and put it on the device."
+msgstr "Neue Firmware finden, prüfen und aufs Gerät bringen."
+
+msgid "Back up everything encrypted, move to a new device, print the emergency sheet."
+msgstr "Alles verschlüsselt sichern, auf ein neues Gerät umziehen, Notfallblatt drucken."
+
+msgid "Backup & migration"
+msgstr "Sicherung & Umzug"
+
+msgid "Automatic backups of your password file – restore with one click."
+msgstr "Automatische Sicherungen Ihrer Passwortdatei – mit einem Klick zurückspielen."
+
+msgid "Checks whether the MiixKey types all characters correctly on this computer."
+msgstr "Prüft, ob der MiixKey alle Zeichen auf diesem Rechner richtig tippt."
+
+msgid "sudo by touch, screen lock when unplugging and signed Git commits."
+msgstr "sudo per Berührung, Bildschirmsperre beim Abziehen und signierte Git-Commits."
+
+msgid "Your own image for the MiixKey's display – also with a found-it contact."
+msgstr "Eigenes Bild für das Display des MiixKey – auch mit Finderlohn-Kontakt."
+
+msgid "Keyboard scripts"
+msgstr "Tastatur-Skripte"
+
+msgid "Sequences the MiixKey types as a keyboard at the push of a button."
+msgstr "Abläufe, die der MiixKey auf Knopfdruck als Tastatur tippt."
+
+msgid "View NFC and RFID cards and open the Chameleon client."
+msgstr "NFC- und RFID-Karten ansehen und den Chameleon-Client öffnen."
+
+msgid "Use the built-in Jade wallet with suitable programs."
+msgstr "Die eingebaute Jade-Wallet mit passenden Programmen nutzen."
+
+msgid "Access servers, GitLab and GitHub securely with the MiixKey."
+msgstr "Mit dem MiixKey sicher auf Server, GitLab und GitHub zugreifen."
+
+msgid "Keys for e-mail encryption, signatures and smart card login."
+msgstr "Schlüssel für E-Mail-Verschlüsselung, Signaturen und Smartcard-Anmeldung."
+
+msgid "Which of the MiixKey's five cards contains what."
+msgstr "Welche der fünf Karten des MiixKey was enthält."
+
+msgid "View passkeys on the MiixKey and manage the FIDO PIN."
+msgstr "Passkeys auf dem MiixKey ansehen und die FIDO-PIN verwalten."
+
+msgid "Security key"
+msgstr "Sicherheitsschlüssel"
+
+msgid "Where you can protect your accounts even better with the MiixKey."
+msgstr "Wo Sie Ihre Konten mit dem MiixKey noch besser schützen können."
+
+msgid "Finds weak, duplicate and already leaked passwords."
+msgstr "Findet schwache, doppelte und bereits geleakte Passwörter."
+
+msgid "Password check"
+msgstr "Passwort-Check"
+
+msgid "Emergency and duress mode"
+msgstr "Notfall- und Zwangsmodus"
+
+msgid "Access for trusted people in an emergency and protection if you are forced to unlock."
+msgstr "Zugang für Vertraute im Notfall und Schutz, wenn Sie zum Entsperren gezwungen werden."
+
+msgid "Current codes for two-factor sign-in – double-click copies."
+msgstr "Aktuelle Codes für die Zwei-Faktor-Anmeldung – Doppelklick kopiert."
+
+msgid "Sync with KeePassXC"
+msgstr "Abgleich mit KeePassXC"
+
+msgid "Keeps your KeePassXC file and the MiixKey in sync."
+msgstr "Hält Ihre KeePassXC-Datei und den MiixKey auf demselben Stand."
+
+msgid "Checks whether a password file works on the MiixKey and uploads it."
+msgstr "Prüft, ob eine Passwortdatei auf dem MiixKey funktioniert, und spielt sie auf."
+
+msgid "Passwords"
+msgstr "Passwörter"
+
+msgid "View, edit and import passwords on the device or in KeePassXC."
+msgstr "Passwörter auf dem Gerät oder in KeePassXC ansehen, ändern und importieren."
+
+msgid "Entries"
+msgstr "Einträge"
+
+msgid "Checks all functions and shows what needs to be done."
+msgstr "Prüft alle Funktionen und zeigt, was zu tun ist."
+
+msgid "Step by step to a fully set-up device – also after a reset."
+msgstr "Schritt für Schritt zum fertig eingerichteten Gerät – auch nach einem Zurücksetzen."
+
+msgid "Everything important about your MiixKey at a glance."
+msgstr "Alles Wichtige zu Ihrem MiixKey auf einen Blick."
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Digital signature"
+msgstr "Digitale Signatur"
+
+msgid "Start in the system tray only"
+msgstr "Nur im Systembereich starten"
+
+msgid "NRF52840 firmware (Chameleon/BT/NFC) instead of the main firmware"
+msgstr "NRF52840-Firmware (Chameleon/BT/NFC) statt Hauptfirmware"
+
+msgid "Upload as emg.kdbx (emergency mode) or drs.kdbx (duress mode)"
+msgstr "Als emg.kdbx (Notfallmodus) bzw. drs.kdbx (Zwangsmodus) aufspielen"
+
+msgid "Convert a KDBX into the firmware profile v2"
+msgstr "KDBX ins Firmware-Profil v2 umwandeln"
+
+msgid "Network interface (default: automatic)"
+msgstr "Netzwerkschnittstelle (Standard: automatisch)"
+
+msgid "Saved: {out}"
+msgstr "Gespeichert: {out}"
+
+msgid "Port {st_port} · firmware {st_version} {st_git} · mode {mode}"
+msgstr "Port {st_port} · Firmware {st_version} {st_git} · Modus {mode}"
+
+msgid "No problems found."
+msgstr "Keine Probleme gefunden."
+
+msgid "Please give a script name"
+msgstr "Bitte Skriptnamen angeben"
+
+msgid "  {c_slot} {c_purpose:<24}empty"
+msgstr "  {c_slot} {c_purpose:<24}leer"
+
+msgid "  ·  signatures: {o_signature_count}"
+msgstr "  ·  Signaturen: {o_signature_count}"
+
+msgid "{k_fingerprint}  (created {k_created_or})"
+msgstr "{k_fingerprint}  (erstellt {k_created_or})"
+
+msgid "Repeat new PIN: "
+msgstr "Neue PIN wiederholen: "
+
+msgid "New PIN: "
+msgstr "Neue PIN: "
+
+msgid "Current FIDO PIN: "
+msgstr "Aktuelle FIDO-PIN: "
+
+msgid "=> up to date"
+msgstr "=> aktuell"
+
+msgid "Installed (per settings): {installed_or_unbekannt}"
+msgstr "Installiert (laut Einstellung): {installed_or_unbekannt}"
+
+msgid "Time sync failed: {exc}"
+msgstr "Zeitsync fehlgeschlagen: {exc}"
+
+msgid "No MiixKey in USB mode found."
+msgstr "Kein MiixKey im USB-Modus gefunden."
+
+msgid "Created: {path}"
+msgstr "Erstellt: {path}"
+
+msgid "New master password: "
+msgstr "Neues Masterpasswort: "
+
+msgid "{path} already exists"
+msgstr "{path} existiert bereits"
+
+msgid "New title [{suggestion}]: "
+msgstr "Neuer Titel [{suggestion}]: "
+
+msgid "No overlong titles."
+msgstr "Keine zu langen Titel."
+
+msgid "  overlong title ({t_utf8_bytes} B): {t_title!r}"
+msgstr "  zu langer Titel ({t_utf8_bytes} B): {t_title!r}"
+
+msgid ", {rep_kdf_rounds} rounds"
+msgstr ", {rep_kdf_rounds} Runden"
+
+msgid "Profile:      {rep_profile_value}"
+msgstr "Profil:       {rep_profile_value}"
+
+msgid "  Storage: /dev/{b}  partitions: {join_device_partitions_o}"
+msgstr "  Speicher: /dev/{b}  Partitionen: {join_device_partitions_o}"
+
+msgid "  Network: {n}  IPv4 {timesync_interface_ipv4_}"
+msgstr "  Netzwerk: {n}  IPv4 {timesync_interface_ipv4_}"
+
+msgid "recognised"
+msgstr "erkannt"
+
+msgid "No MiixKey connected."
+msgstr "Kein MiixKey angeschlossen."
+
+msgid "KDBX master password: "
+msgstr "KDBX-Masterpasswort: "
+
+msgid " (up to date)"
+msgstr " (aktuell)"
+
+msgid "Main firmware (ESP32-P4)"
+msgstr "Hauptfirmware (ESP32-P4)"
+
+msgid "Enable USB mode → automatic backup"
+msgstr "USB-Modus aktivieren → automatisches Backup"
+
+msgid "none present"
+msgstr "keines vorhanden"
+
+msgid "KeePassXC sync"
+msgstr "KeePassXC-Abgleich"
+
+msgid "{rows} in {limits_temp_csv_name} (plain text!)"
+msgstr "{rows} in {limits_temp_csv_name} (Klartext!)"
+
+msgid "{db_name} present ({db_stat_st_size_1024} KiB)"
+msgstr "{db_name} vorhanden ({db_stat_st_size_1024} KiB)"
+
+msgid "{size_1024} KiB (limit 4 MiB)"
+msgstr "{size_1024} KiB (Grenze 4 MiB)"
+
+msgid "Databases"
+msgstr "Datenbanken"
+
+msgid "missing"
+msgstr "fehlt"
+
+msgid "in use"
+msgstr "belegt"
+
+msgid "Normal mode"
+msgstr "Normalmodus"
+
+msgid "Card reader"
+msgstr "Kartenleser"
+
+msgid "Smart card"
+msgstr "Smartcard"
+
+msgid "only in normal mode"
+msgstr "nur im Normalmodus"
+
+msgid "Set a PIN (e.g. with the first passkey in the browser)"
+msgstr "PIN setzen (z.B. beim ersten Passkey im Browser)"
+
+msgid "Automatic time sync"
+msgstr "Automatische Zeitsync"
+
+msgid "Time sent"
+msgstr "Zeit gesendet"
+
+msgid "USB network"
+msgstr "USB-Netzwerk"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "USB mode"
+msgstr "USB-Modus"
+
+msgid "Connection"
+msgstr "Verbindung"
+
+msgid "Chameleon mode (USB on the NRF chip)"
+msgstr "Chameleon-Modus (USB am NRF-Chip)"
+
+msgid "pcscd (smart card service)"
+msgstr "pcscd (Smartcard-Dienst)"
+
+msgid "registered"
+msgstr "eingetragen"
+
+msgid "present"
+msgstr "vorhanden"
+
+msgid "udev rule (time sync, Chameleon)"
+msgstr "udev-Regel (Zeitsync, Chameleon)"
+
+msgid "Package"
+msgstr "Paket"
+
+msgid "{word} without text"
+msgstr "{word} ohne Text"
+
+msgid "{name} already exists"
+msgstr "{name} existiert bereits"
+
+msgid "Reserved file name"
+msgstr "Reservierter Dateiname"
+
+msgid "Add SSH key to authorized_keys"
+msgstr "SSH-Schluessel in authorized_keys eintragen"
+
+msgid "Mute microphone (Zoom)"
+msgstr "Mikrofon stumm (Zoom)"
+
+msgid "Mute microphone (Teams)"
+msgstr "Mikrofon stumm (Teams)"
+
+msgid "Screenshot (KDE)"
+msgstr "Bildschirmfoto (KDE)"
+
+msgid "Starts Spectacle (Print key)."
+msgstr "Startet Spectacle (Druck-Taste)."
+
+msgid "Screenshot"
+msgstr "Bildschirmfoto"
+
+msgid "Screenshot (macOS)"
+msgstr "Bildschirmfoto (macOS)"
+
+msgid "Screenshot of a region (Cmd + Shift + 4)."
+msgstr "Bildschirmfoto eines Ausschnitts (Cmd + Shift + 4)."
+
+msgid "Screenshot (region)"
+msgstr "Bildschirmfoto (Ausschnitt)"
+
+msgid "Screenshot (Windows)"
+msgstr "Bildschirmfoto (Windows)"
+
+msgid "Force quit applications (macOS)"
+msgstr "Programme sofort beenden (macOS)"
+
+msgid "Force quit applications"
+msgstr "Programme sofort beenden"
+
+msgid "Run a command in the terminal (KDE)"
+msgstr "Befehl im Terminal ausfuehren (KDE)"
+
+msgid "Run a command in the terminal (macOS)"
+msgstr "Befehl im Terminal ausfuehren (macOS)"
+
+msgid "Run a command in cmd (Windows)"
+msgstr "Befehl in cmd ausfuehren (Windows)"
+
+msgid "Run a command in PowerShell (Windows)"
+msgstr "Befehl in PowerShell ausfuehren (Windows)"
+
+msgid "Lock screen (KDE)"
+msgstr "Bildschirm sperren (KDE)"
+
+msgid "Lock screen"
+msgstr "Bildschirm sperren"
+
+msgid "Lock screen (macOS)"
+msgstr "Bildschirm sperren (macOS)"
+
+msgid "Lock screen (Windows)"
+msgstr "Bildschirm sperren (Windows)"
+
+msgid "all systems"
+msgstr "alle Systeme"
+
+msgid "active ("
+msgstr "aktiv ("
+
+msgid "<h2>Cards (Smart Card → Select Card)</h2>"
+msgstr "<h2>Karten (Smart Card → Select Card)</h2>"
+
+msgid "{e_names_get_s_miixkey} (serial {e_s})"
+msgstr "{e_names_get_s_miixkey} (Seriennr. {e_s})"
+
+msgid "The PIN must be at least {min_len} characters long"
+msgstr "Die PIN muss mindestens {min_len} Zeichen lang sein"
+
+msgid "(other website)"
+msgstr "(andere Website)"
+
+msgid "Wrong PIN."
+msgstr "PIN falsch."
+
+msgid "## {r_version_str} ({r_published}) – installed\n\n{r_notes}"
+msgstr "## {r_version_str} ({r_published}) – installiert\n\n{r_notes}"
+
+msgid "Unexpected download address: {release_url}"
+msgstr "Unerwartete Download-Adresse: {release_url}"
+
+msgid "No firmware releases found. "
+msgstr "Keine Firmware-Releases gefunden. "
+
+msgid "The passphrase must have at least {min_passphrase} characters"
+msgstr "Die Passphrase muss mindestens {min_passphrase} Zeichen haben"
+
+msgid "Quit"
+msgstr "Beenden"
+
+msgid "Back up now"
+msgstr "Jetzt sichern"
+
+msgid "Store in the wallet?"
+msgstr "Im Wallet speichern?"
+
+msgid "Start in the system tray at login"
+msgstr "Beim Anmelden im Systembereich starten"
+
+msgid "Mode:"
+msgstr "Modus:"
+
+msgid "Store in the KDE wallet (permanent)"
+msgstr "Im KDE-Wallet speichern (dauerhaft)"
+
+msgid "Never – ask every time"
+msgstr "Nie – jedes Mal fragen"
+
+msgid "Remember master password"
+msgstr "Masterpasswort merken"
+
+msgid "Copying failed"
+msgstr "Kopieren fehlgeschlagen"
+
+msgid "Firmware copied"
+msgstr "Firmware kopiert"
+
+msgid "Download failed"
+msgstr "Download fehlgeschlagen"
+
+msgid "Firmware ready"
+msgstr "Firmware bereit"
+
+msgid "✅ up to date"
+msgstr "✅ aktuell"
+
+msgid "Firmware search failed"
+msgstr "Firmware-Suche fehlgeschlagen"
+
+msgid "New MiixKey firmware"
+msgstr "Neue MiixKey-Firmware"
+
+msgid "Enter the version in the format 1.5.2"
+msgstr "Version im Format 1.5.2 eingeben"
+
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+msgid "Installed:"
+msgstr "Installiert:"
+
+msgid "Reading smart card…"
+msgstr "Lese Smartcard…"
+
+msgid "Not installed"
+msgstr "Nicht installiert"
+
+msgid "Repeat new PIN:"
+msgstr "Neue PIN wiederholen:"
+
+msgid "New PIN:"
+msgstr "Neue PIN:"
+
+msgid "Reading passkeys…"
+msgstr "Lese Passkeys…"
+
+msgid "Repair failed"
+msgstr "Reparatur fehlgeschlagen"
+
+msgid "created"
+msgstr "erstellt"
+
+msgid "Calculating preview…"
+msgstr "Berechne Vorschau…"
+
+msgid "Lock"
+msgstr "Sperren"
+
+msgid "Creating failed"
+msgstr "Anlegen fehlgeschlagen"
+
+msgid "New master password:"
+msgstr "Neues Masterpasswort:"
+
+msgid "File name:"
+msgstr "Dateiname:"
+
+msgid "Replace?"
+msgstr "Ersetzen?"
+
+msgid "Profile: {rep_profile_value}"
+msgstr "Profil:  {rep_profile_value}"
+
+msgid "Backup failed"
+msgstr "Backup fehlgeschlagen"
+
+msgid "Database backup created"
+msgstr "Backup erstellt"
+
+msgid "New MiixKey"
+msgstr "Neuer MiixKey"
+
+msgid "Eject failed"
+msgstr "Auswerfen fehlgeschlagen"
+
+msgid "Time sync failed"
+msgstr "Zeitsync fehlgeschlagen"
+
+msgid "Chameleon mode"
+msgstr "Chameleon-Modus"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "USB network:"
+msgstr "USB-Netzwerk:"
+
+msgid "Continue setup"
+msgstr "Einrichtung fortsetzen"
+
+msgid "Eject safely"
+msgstr "Sicher auswerfen"
+
+msgid "MiixKey – give it a name"
+msgstr "MiixKey – Namen vergeben"
+
+msgid "Program version {version} (unofficial Linux tool)"
+msgstr "Programmversion {version} (inoffizielles Linux-Werkzeug)"
+
+msgid "Wallpaper"
+msgstr "Hintergrundbild"
+
+msgid "Content"
+msgstr "Inhalte"
+
+msgid "SSH access"
+msgstr "SSH-Zugang"
+
+msgid "Card inventory"
+msgstr "Karten-Inventar"
+
+msgid "2FA recommendations"
+msgstr "2FA-Empfehlungen"
+
+msgid "Emergency & duress"
+msgstr "Notfall & Zwang"
+
+msgid "Self-test"
+msgstr "Selbsttest"
+
+msgid "Setup"
+msgstr "Einrichtung"
+
+msgid "KDBX master password:"
+msgstr "KDBX-Masterpasswort:"
+
+msgid "NRF firmware ready"
+msgstr "NRF-Firmware bereit"
+
+msgid "Enter the version in the format 1.4.2"
+msgstr "Version im Format 1.4.2 eingeben"
+
+msgid "Installation failed"
+msgstr "Installation fehlgeschlagen"
+
+msgid "installed"
+msgstr "installiert"
+
+msgid "Installing… (may take a few minutes)"
+msgstr "Wird installiert… (kann einige Minuten dauern)"
+
+msgid "Install ChameleonUltraGUI"
+msgstr "ChameleonUltraGUI installieren"
+
+msgid "Reading Chameleon…"
+msgstr "Lese Chameleon…"
+
+msgid " · mode: {mode} · active slot: "
+msgstr " · Modus: {mode} · aktiver Slot: "
+
+msgid "Read Chameleon"
+msgstr "Chameleon lesen"
+
+msgid "Slots (read-only)"
+msgstr "Slots (nur lesend)"
+
+msgid "Instructions"
+msgstr "Anleitung"
+
+msgid "2FA directory"
+msgstr "2FA-Verzeichnis"
+
+msgid "Service"
+msgstr "Dienst"
+
+msgid "Find recommendations"
+msgstr "Empfehlungen ermitteln"
+
+msgid "(missing)"
+msgstr "(fehlt)"
+
+msgid "Clear field"
+msgstr "Feld leeren"
+
+msgid "Evaluate"
+msgstr "Auswerten"
+
+msgid "Restore backup"
+msgstr "Wiederherstellen"
+
+msgid "Mode databases"
+msgstr "Modus-Datenbanken"
+
+msgid "Repeat passphrase:"
+msgstr "Passphrase wiederholen:"
+
+msgid "Passphrase (at least {fullbackup_min_passphras} characters):"
+msgstr "Passphrase (mind. {fullbackup_min_passphras} Zeichen):"
+
+msgid "Emergency sheet saved"
+msgstr "Notfallblatt gespeichert"
+
+msgid "MiixKey-emergency-sheet-{time_strftime_y_m_d}.pdf"
+msgstr "MiixKey-Notfallblatt-{time_strftime_y_m_d}.pdf"
+
+msgid "Save emergency sheet"
+msgstr "Notfallblatt speichern"
+
+msgid "Save as PDF…"
+msgstr "Als PDF speichern…"
+
+msgid "Emergency sheet"
+msgstr "Notfallblatt"
+
+msgid "  · last one: "
+msgstr "  · letzte: "
+
+msgid " days"
+msgstr " Tage"
+
+msgid "Emergency sheet…"
+msgstr "Notfallblatt…"
+
+msgid "Inventory"
+msgstr "Inventar"
+
+msgid "Read passkeys"
+msgstr "Passkeys lesen"
+
+msgid "empty"
+msgstr "leer"
+
+msgid "Also read passkeys (FIDO PIN)"
+msgstr "Passkeys mitlesen (FIDO-PIN)"
+
+msgid "Saved: {f}"
+msgstr "Gespeichert: {f}"
+
+msgid "Save report"
+msgstr "Bericht speichern"
+
+msgid "Report copied"
+msgstr "Bericht kopiert"
+
+msgid "Save report…"
+msgstr "Bericht speichern…"
+
+msgid "Copy report"
+msgstr "Bericht kopieren"
+
+msgid "Start self-test"
+msgstr "Selbsttest starten"
+
+msgid "Result"
+msgstr "Ergebnis"
+
+msgid "Save anyway?"
+msgstr "Trotzdem speichern?"
+
+msgid "Native ({source_upper})"
+msgstr "Nativ ({source_upper})"
+
+msgid "Adapted ({lay_name})"
+msgstr "Angepasst ({lay_name})"
+
+msgid "No problems found"
+msgstr "Keine Probleme gefunden"
+
+msgid "Line %d: "
+msgstr "Zeile %d: "
+
+msgid "Export all…"
+msgstr "Alle exportieren…"
+
+msgid "REM Example\nGUI r\nDELAY 1000\nSTRING notepad\nENTER"
+msgstr "REM Beispiel\nGUI r\nDELAY 1000\nSTRING notepad\nENTER"
+
+msgid "No terminal found. Command: "
+msgstr "Kein Terminal gefunden. Befehl: "
+
+msgid "Serial interface detected: "
+msgstr "Serielle Schnittstelle erkannt: "
+
+msgid "Upload failed"
+msgstr "Aufspielen fehlgeschlagen"
+
+msgid "✅ present ({p_stat_st_size_1024} KiB)"
+msgstr "✅ vorhanden ({p_stat_st_size_1024} KiB)"
+
+msgid "Upload…"
+msgstr "Aufspielen…"
+
+msgid "Installing…"
+msgstr "Wird installiert…"
+
+msgid "Install {self_name}"
+msgstr "{self_name} installieren"
+
+msgid "Register"
+msgstr "Registrieren"
+
+msgid "Register MiixKey"
+msgstr "MiixKey registrieren"
+
+msgid "Test signature"
+msgstr "Testsignatur"
+
+msgid "Git signing"
+msgstr "Git-Signatur"
+
+msgid "3. Test (terminal)"
+msgstr "3. Testen (Terminal)"
+
+msgid "1. Register MiixKey"
+msgstr "1. MiixKey registrieren"
+
+msgid "Normal mode + storage"
+msgstr "Normalmodus + Speicher"
+
+msgid "Start over"
+msgstr "Von vorn beginnen"
+
+msgid "Tick yourself when done"
+msgstr "Selbst abhaken, wenn erledigt"
+
+msgid "Detected automatically"
+msgstr "Automatisch erkannt"
+
+msgid "Start over…"
+msgstr "Von vorn beginnen…"
+
+msgid "No terminal found. Command: ssh-copy-id -i {k_path} {target}"
+msgstr "Kein Terminal gefunden. Befehl: ssh-copy-id -i {k_path} {target}"
+
+msgid "Target (user@server):"
+msgstr "Ziel (benutzer@server):"
+
+msgid "Install on server"
+msgstr "Auf Server installieren"
+
+msgid "Comment:"
+msgstr "Kommentar:"
+
+msgid "These servers via gpg-agent:"
+msgstr "Diese Server per gpg-agent:"
+
+msgid "e.g. server.example.org *.company.com (empty = nowhere)"
+msgstr "z.B. server.example.org *.firma.ch (leer = nirgends)"
+
+msgid "Install on server…"
+msgstr "Auf Server installieren…"
+
+msgid "Comment"
+msgstr "Kommentar"
+
+msgid "{res_imported} imported"
+msgstr "{res_imported} importiert"
+
+msgid "Images (*.png *.jpg *.jpeg *.webp *.bmp)"
+msgstr "Bilder (*.png *.jpg *.jpeg *.webp *.bmp)"
+
+msgid "Images"
+msgstr "Bilder"
+
+msgid "(untitled)"
+msgstr "(ohne Titel)"
+
+msgid "Title:"
+msgstr "Titel:"
+
+msgid "Saved"
+msgstr "Gespeichert"
+
+msgid "Not saved"
+msgstr "Nicht gespeichert"
+
+msgid "\n\nSave anyway?"
+msgstr "\n\nTrotzdem speichern?"
+
+msgid "Save wallpaper.bin"
+msgstr "wallpaper.bin speichern"
+
+msgid " Old wallpaper backed up."
+msgstr " Altes Wallpaper gesichert."
+
+msgid "Found it"
+msgstr "Finderlohn"
+
+msgid "Own: "
+msgstr "Eigenes: "
+
+msgid "Please get in touch – reward guaranteed."
+msgstr "Bitte melden – Finderlohn garantiert."
+
+msgid "Found-it wallpaper"
+msgstr "Finderlohn-Wallpaper"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Templates"
+msgstr "Vorlagen"
+
+msgid "Images (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tif *.tiff)"
+msgstr "Bilder (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tif *.tiff)"
+
+msgid "Register, enable, test."
+msgstr "Registrieren, aktivieren, testen."
+
+msgid "Replace the factory defaults (123456 / 12345678)."
+msgstr "Werkseinstellungen (123456 / 12345678) ersetzen."
+
+msgid "Firmware up to date"
+msgstr "Firmware aktuell"
+
+msgid "{st_firmware_installed} up to date"
+msgstr "{st_firmware_installed} aktuell"
+
+msgid "enter the installed version"
+msgstr "installierte Version eintragen"
+
+msgid "Chameleon mode (USB on the NRF)"
+msgstr "Chameleon-Modus (USB am NRF)"
+
+msgid "pkexec (polkit) is missing"
+msgstr "pkexec (polkit) fehlt"
+
+msgid "Registration failed"
+msgstr "Registrierung fehlgeschlagen"
+
+msgid "Signing failed"
+msgstr "Signieren fehlgeschlagen"
+
+msgid "{pubkey_path} is missing"
+msgstr "{pubkey_path} fehlt"
+
+msgid "(see list)"
+msgstr "(siehe Liste)"
+
+msgid "only timestamps/metadata"
+msgstr "nur Zeitstempel/Metadaten"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "in {n:,} known data breaches"
+msgstr "in {n:,} bekannten Datenlecks"
+
+msgid "duplicate"
+msgstr "doppelt"
+
+msgid "too long"
+msgstr "zu lang"
+
+msgid "≈{bits:.0f} bits (recommended ≥ 60)"
+msgstr "≈{bits:.0f} Bit (empfohlen ≥ 60)"
+
+msgid "Enable TOTP (store the code in the MiixKey)"
+msgstr "TOTP aktivieren (Code im MiixKey speichern)"
+
+msgid "The master password must not contain a line break"
+msgstr "Das Masterpasswort darf keinen Zeilenumbruch enthalten"
+
+msgid "v2 (ChaCha20, no compression)"
+msgstr "v2 (ChaCha20, ohne Kompression)"
+
+msgid "{len_data} bytes instead of {file_bytes}"
+msgstr "{len_data} Bytes statt {file_bytes}"
+
+msgid "{w}×{h} instead of {width}×{height} (portrait)"
+msgstr "{w}×{h} statt {width}×{height} (hochkant)"
+
+msgid "Colour format 0x{cf:02X} instead of RGB565"
+msgstr "Farbformat 0x{cf:02X} statt RGB565"
+
+msgid "Expected {width}×{height} RGBA pixels"
+msgstr "Erwartet {width}×{height} RGBA-Pixel"
+
+msgid "Sign"
+msgstr "Signieren"
+
+msgid "Authenticate"
+msgstr "Authentifizieren"
+
+msgid "compression {state}, inner stream {stream}"
+msgstr "Kompression {state}, innerer Stream {stream}"
+
+msgid "compression {state}"
+msgstr "Kompression {state}"
+
+msgid "Line {n}: "
+msgstr "Zeile {n}: "
+
+msgid "without address"
+msgstr "ohne Adresse"
+
+msgid "Repair"
+msgstr "Reparatur"
+
+msgid "Expected"
+msgstr "Erwartet"
+
+msgid "Arrived"
+msgstr "Angekommen"
+
+msgid "Emergency mode"
+msgstr "Notfallmodus"
+
+msgid "Duress mode"
+msgstr "Zwangsmodus (Duress)"
+
+msgid "on"
+msgstr "an"
+
+msgid "no address"
+msgstr "keine Adresse"
+
+msgid "set"
+msgstr "gesetzt"
+
+msgid "unchanged, the last backup is up to date"
+msgstr "unverändert, letztes Backup ist aktuell"
+
+msgid "Number of backups to keep:"
+msgstr "Anzahl Backups behalten:"
+
+msgid "Language:"
+msgstr "Sprache:"
+
+msgid "Like the system"
+msgstr "Wie das System"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "The new language is used after restarting the app."
+msgstr "Die neue Sprache gilt nach einem Neustart der App."
+
+msgid "TLV truncated"
+msgstr "TLV abgeschnitten"
+
+msgid "Latest firmware: {version} from {date} ({repo})"
+msgstr "Neueste Firmware: {version} vom {date} ({repo})"
+
+msgid "serial port, e.g. /dev/ttyACM0"
+msgstr "serieller Port, z.B. /dev/ttyACM0"
+
+msgid "WARNING:  {w}"
+msgstr "WARNUNG:  {w}"
+
+msgid "Last backup"
+msgstr "Letztes Backup"
+
+msgid "Sum of all DELAYs: {s} s"
+msgstr "Summe aller DELAY: {s} s"
+
+msgid "PowerShell as administrator"
+msgstr "PowerShell als Administrator"
+
+msgid "My MiixKey"
+msgstr "Mein MiixKey"
+
+msgid "One-time codes (TOTP)"
+msgstr "Einmalcodes (TOTP)"
+
+msgid "Technical details"
+msgstr "Technische Details"
+
+msgid "~/Documents/Passwords.kdbx"
+msgstr "~/Dokumente/Passwords.kdbx"
+
+msgid "{name} updated"
+msgstr "{name} aktualisiert"
+
+msgid "Latest:"
+msgstr "Neueste:"
+
+msgid "Show in file manager"
+msgstr "Im Dateimanager zeigen"
+
+msgid "Install…"
+msgstr "Installieren…"
+
+msgid "Loading directories…"
+msgstr "Lade Verzeichnisse…"
+
+msgid "Print…"
+msgstr "Drucken…"
+
+msgid "Import…"
+msgstr "Importieren…"
+
+msgid "Remove…"
+msgstr "Entfernen…"
+
+msgid "{title} prepared"
+msgstr "{title} vorbereitet"
+
+msgid "Sign Git commits"
+msgstr "Git-Commits signieren"
+
+msgid "Saving…"
+msgstr "Speichere…"
+
+msgid "Search…"
+msgstr "Suchen…"
+
+msgid "User name:"
+msgstr "Benutzername:"
+
+msgid "From QR code…"
+msgstr "Aus QR-Code…"
+
+msgid "Notes:"
+msgstr "Notizen:"
+
+msgid "Exports (*.csv *.json);;Bitwarden JSON (*.json);;CSV (*.csv)"
+msgstr "Exporte (*.csv *.json);;Bitwarden JSON (*.json);;CSV (*.csv)"
+
+msgid "Display:"
+msgstr "Darstellung:"
+
+msgid "Rotate:"
+msgstr "Drehen:"
+
+msgid "Vertical:"
+msgstr "Vertikal:"
+
+msgid "Darken:"
+msgstr "Abdunkeln:"
+
+msgid "Enable"
+msgstr "Aktivieren"
+
+msgid "Turn off"
+msgstr "Ausschalten"
+
+msgid "Show"
+msgstr "Anzeigen"
+
+msgid "Fix →"
+msgstr "Beheben →"
+
+msgid "Recorded"
+msgstr "Erfasst"
+
+msgid "Reachable"
+msgstr "Erreichbar"
+
+msgid "Exported: {p}"
+msgstr "Exportiert: {p}"
+
+msgid "Backed up: {p}"
+msgstr "Gesichert: {p}"
+
+msgid "Identical"
+msgstr "Identisch"
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Latest: {version} from {date}"
+msgstr "Neueste: {version} vom {date}"
+
+msgid "Registered"
+msgstr "Registriert"
+
+msgid "WARNING: {x}"
+msgstr "WARNUNG: {x}"
+
+msgid "Repeat: "
+msgstr "Wiederholen: "
+
+msgid "Repeat:"
+msgstr "Wiederholen:"
+
+msgid "{n} new"
+msgstr "{n} neu"
+
+msgid "{n} updated"
+msgstr "{n} aktualisiert"
+
+msgid "<li>➕ <b>{x}</b> (new)</li>"
+msgstr "<li>➕ <b>{x}</b> (neu)</li>"
+
+msgid "User name"
+msgstr "Benutzername"
+
+msgid "Notes"
+msgstr "Notizen"
+
+msgid "script.txt"
+msgstr "skript.txt"
+
+msgid "Import entries"
+msgstr "Importieren"
+
+msgid "TOTP codes"
+msgstr "TOTP-Codes"
+
+msgid "System"
+msgstr "System"
+
+msgid "Linux integration"
+msgstr "Linux-Integration"
+
+msgid "Maintenance"
+msgstr "Wartung"
+
+msgid "Status"
+msgstr "Zustand"
+
+msgid "The duress PIN deletes ALL other databases and the smart card data (passkeys!) on the device.\nType “{word}” to confirm:"
+msgstr "Die Zwangs-PIN löscht am Gerät ALLE anderen Datenbanken und die Smartcard-Daten (Passkeys!).\nZur Bestätigung „{word}“ eintippen:"
+
+msgid "DURESS"
+msgstr "ZWANGSMODUS"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Problem"
+msgstr "Problem"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Black"
+msgstr "Schwarz"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Important"
+msgstr "Wichtig"
+
+msgid "Reader mode"
+msgstr "Lesemodus"
+
+msgid "Emulation"
+msgstr "Emulation"
+
+msgid "Recommendation"
+msgstr "Empfehlung"
+
+msgid "Unsaved"
+msgstr "Ungespeichert"
+
+msgid "Generate"
+msgstr "Generieren"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Time left"
+msgstr "Restzeit"
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "Background colour"
+msgstr "Hintergrundfarbe"
+
+msgid "E-mail:"
+msgstr "E-Mail:"
+
+msgid "Message:"
+msgstr "Nachricht:"
+
+msgid "Authentication"
+msgstr "Authentifizierung"
+
+msgid "Card authentication"
+msgstr "Kartenauthentifizierung"
+
+msgid "Task Manager"
+msgstr "Task-Manager"
+
+msgid "Task Manager (Windows)"
+msgstr "Task-Manager (Windows)"
+
+msgid "System monitor"
+msgstr "Systemmonitor"
+
+msgid "Text snippet"
+msgstr "Textbaustein"
+
+msgid "Jane Doe"
+msgstr "Max Muster"
+
+msgid "Sample Street 1"
+msgstr "Musterstrasse 1"
+
+msgid "12345 Sample Town"
+msgstr "8000 Zürich"
+
+msgid "(from MiixKey)"
+msgstr "(vom MiixKey)"
+
+msgid "Aurora"
+msgstr "Polarlicht"
+
+msgid "Circuit board"
+msgstr "Platine"
+
+msgid "Crystal"
+msgstr "Kristall"
+
+msgid "Dithering"
+msgstr "Dithering"
+
+msgid "Zoom:"
+msgstr "Zoom:"
+
+msgid "Horizontal:"
+msgstr "Horizontal:"
+
+
+msgid "Backups"
+msgstr "Backups"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "{version} from {date}"
+msgstr "{version} vom {date}"
+
+msgid "Firmware"
+msgstr "Firmware"
+
+msgid "→ “Database to device” transfers a compatible copy (KDBX 4.0) automatically – your file stays unchanged."
+msgstr "→ „Datenbank aufs Gerät“ überträgt automatisch eine passende Kopie (KDBX 4.0) – Ihre Datei bleibt unverändert."
+
+msgid "Format KDBX 4.0 (file: {v})"
+msgstr "Format KDBX 4.0 (Datei: {v})"
+
+msgid "Encryption ChaCha20 or AES-256 (file: {c})"
+msgstr "Verschlüsselung ChaCha20 oder AES-256 (Datei: {c})"
+
+msgid "Key derivation “AES-KDF (KDBX 3.1)” (file: {k})"
+msgstr "Schlüsselableitung „AES-KDF (KDBX 3.1)“ (Datei: {k})"
+
+msgid "AES rounds between {lo} and {hi} (file: {r})"
+msgstr "AES-Runden zwischen {lo} und {hi} (Datei: {r})"
+
+msgid "Compression off with ChaCha20 / GZip with AES (file: {z})"
+msgstr "Kompression aus bei ChaCha20 / GZip bei AES (Datei: {z})"
+
+msgid "Header layout as written by KeePassXC/firmware"
+msgstr "Aufbau des Dateikopfs wie bei KeePassXC/Firmware"
+
+msgid "Not a KeePass database (KDBX)"
+msgstr "Keine KeePass-Datenbank (KDBX)"
+
+msgid "Check the format of a KDBX file without the password"
+msgstr "Format einer KDBX-Datei ohne Passwort prüfen"
+
+msgid "Transferred as a compatible KDBX 4.0 copy – your file stays unchanged."
+msgstr "Als passende KDBX-4.0-Kopie übertragen – Ihre Datei bleibt unverändert."
+
+msgid "{name} is now the KeePassXC file for the sync"
+msgstr "{name} ist jetzt die KeePassXC-Datei für den Abgleich"
+
+msgid "KeePassXC file"
+msgstr "KeePassXC-Datei"
+
+msgid "Use {new} from now on for the KeePassXC sync (instead of {old})?"
+msgstr "{new} künftig für den KeePassXC-Abgleich verwenden (statt {old})?"
+
+msgid "2019"
+msgstr "2019"
+
+msgid "Bike lock code"
+msgstr "Velo-Schloss Code"
+
+msgid "Cancel before renewal!"
+msgstr "Vor Verlängerung kündigen!"
+
+msgid "Contract number {n}"
+msgstr "Vertragsnummer {n}"
+
+msgid "Contracts & authorities"
+msgstr "Verträge & Behörden"
+
+msgid "Create a decoy database for the duress mode"
+msgstr "Täusch-Datenbank für den Zwangsmodus erzeugen"
+
+msgid "Create decoy database"
+msgstr "Täusch-Datenbank erzeugen"
+
+msgid "Create decoy database…"
+msgstr "Täusch-Datenbank erzeugen…"
+
+msgid "Creating decoy database…"
+msgstr "Erzeuge Täusch-Datenbank…"
+
+msgid "Customer number {n}"
+msgstr "Kundennummer {n}"
+
+msgid "Decoy database created"
+msgstr "Täusch-Datenbank erzeugt"
+
+msgid "E-mail"
+msgstr "E-Mail"
+
+msgid "Finance"
+msgstr "Finanzen"
+
+msgid "Forums & communities"
+msgstr "Foren & Communities"
+
+msgid "Gaming"
+msgstr "Gaming"
+
+msgid "Generates a believable database with everyday accounts and random passwords – no real data."
+msgstr "Erzeugt eine glaubwürdige Datenbank mit Alltagskonten und Zufallspasswörtern – keine echten Daten."
+
+msgid "Gym membership"
+msgstr "Fitnessabo"
+
+msgid "Home & devices"
+msgstr "Zuhause & Geräte"
+
+msgid "Laptop login"
+msgstr "Laptop-Anmeldung"
+
+msgid "Library card"
+msgstr "Bibliotheksausweis"
+
+msgid "Number of entries:"
+msgstr "Anzahl Einträge:"
+
+msgid "Old password before the change: see paper notebook"
+msgstr "Altes Passwort vor der Änderung: siehe Notizbuch"
+
+msgid "Old phone backup"
+msgstr "Backup altes Handy"
+
+msgid "Other"
+msgstr "Sonstiges"
+
+msgid "Parcel locker"
+msgstr "Paketautomat"
+
+msgid "Password of the decoy database:"
+msgstr "Passwort der Täusch-Datenbank:"
+
+msgid "Password of the decoy database: "
+msgstr "Passwort der Täusch-Datenbank: "
+
+msgid "Printer web interface"
+msgstr "Drucker Weboberfläche"
+
+msgid "Recovery codes printed"
+msgstr "Wiederherstellungscodes ausgedruckt"
+
+msgid "Router admin"
+msgstr "Router Admin"
+
+msgid "Security question: name of first pet – {w}"
+msgstr "Sicherheitsfrage: Name des ersten Haustiers – {w}"
+
+msgid "Shared with family"
+msgstr "Mit Familie geteilt"
+
+msgid "Shopping"
+msgstr "Shopping"
+
+msgid "Social media"
+msgstr "Social Media"
+
+msgid "Software & licences"
+msgstr "Software & Lizenzen"
+
+msgid "Streaming & music"
+msgstr "Streaming & Musik"
+
+msgid "Transfer it to the device right away"
+msgstr "Direkt aufs Gerät übertragen"
+
+msgid "Travel & mobility"
+msgstr "Reisen & Mobilität"
+
+msgid "Under duress only this database is visible. It is filled with everyday accounts (e-mail, shopping, streaming, travel …), usernames of one person and random passwords – a realistic mix, nothing real."
+msgstr "Unter Zwang ist nur diese Datenbank sichtbar. Sie wird mit Alltagskonten gefüllt (E-Mail, Shopping, Streaming, Reisen …), Benutzernamen einer Person und Zufallspasswörtern – eine realistische Mischung, nichts Echtes."
+
+msgid "Use a password that differs from your real master password – you will set it on the device together with the duress PIN."
+msgstr "Verwenden Sie ein anderes Passwort als Ihr echtes Masterpasswort – Sie legen es am Gerät zusammen mit der Zwangs-PIN fest."
+
+msgid "VPN work"
+msgstr "VPN Arbeit"
+
+msgid "Wi-Fi at home"
+msgstr "WLAN Zuhause"
+
+msgid "Wi-Fi guest network"
+msgstr "WLAN Gästenetz"
+
+msgid "Work"
+msgstr "Arbeit"
+
+msgid "Work e-mail"
+msgstr "Arbeits-E-Mail"
+
+msgid "family"
+msgstr "Familie"
+
+msgid "old"
+msgstr "alt"
+
+msgid "optional – otherwise one is made up"
+msgstr "optional – sonst wird eine erfunden"
+
+msgid "optional, e.g. your name – looks more genuine"
+msgstr "optional, z.B. Ihr Name – wirkt echter"
+
+msgid "second account"
+msgstr "2. Konto"
+
+msgid "test"
+msgstr "Test"
+
+msgid "work"
+msgstr "Arbeit"
+
+msgid "{n} entries in {path} – upload it later with “Upload…”."
+msgstr "{n} Einträge in {path} – später mit „Aufspielen…“ aufs Gerät bringen."
+
+msgid "Without a FIDO PIN the MiixKey stores no passkeys – set a PIN first."
+msgstr "Ohne FIDO-PIN speichert der MiixKey keine Passkeys – zuerst eine PIN setzen."
+
+msgid "Set PIN…"
+msgstr "PIN setzen…"
+
+msgid "Set PIN"
+msgstr "PIN setzen"
+
+msgid "New FIDO PIN for the card selected on the device (at least 4 characters, ideally 6–8 digits). Write it down – after 8 wrong entries FIDO is blocked:"
+msgstr "Neue FIDO-PIN für die am Gerät gewählte Karte (mindestens 4 Zeichen, ideal 6–8 Ziffern). Gut notieren – nach 8 Fehleingaben ist FIDO gesperrt:"
+
+msgid "FIDO PIN set"
+msgstr "FIDO-PIN gesetzt"
+
+msgid "Setting the PIN failed"
+msgstr "PIN setzen fehlgeschlagen"

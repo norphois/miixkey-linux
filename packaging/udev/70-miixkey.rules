@@ -1,0 +1,13 @@
+# MiixPro MiixKey v2 (unofficial Linux support)
+# Start the time sync service whenever the MiixKey USB network interface appears.
+# Not limited to ACTION=="add": systemd ignores the add event of an interface that
+# is being renamed (eth0 -> enp…) and activates the device unit on the following
+# "move" event, so SYSTEMD_WANTS must be present there too.
+ACTION!="remove", SUBSYSTEM=="net", ATTRS{idVendor}=="303a", ATTRS{manufacturer}=="MiixPro", \
+  TAG+="systemd", ENV{SYSTEMD_WANTS}+="miixkey-timesync.service"
+
+# Chameleon (ChameleonUltra protocol on the MiixKey's NRF52840, "Switch USB to NRF"):
+# keep ModemManager off the serial port and give the logged-in user access.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="6868", ATTRS{idProduct}=="8686", \
+  ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="uaccess"
