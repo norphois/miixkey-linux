@@ -17,6 +17,13 @@ First public release on GitHub.
 - The RPM recommends the matching SSH password prompt for the desktop
   (`ksshaskpass` on KDE, `openssh-askpass` on GNOME).
 
+### Security
+- A device you declined as “not my MiixKey” could later be trusted silently, because the automatic
+  backup created a folder for its serial and the old migration rule trusted every known serial.
+  The migration now runs only once for settings from versions without a trust list, and automatic
+  backups are made only for confirmed devices.
+- The encrypted full backup file is created with owner-only permissions from the start.
+
 ### Changed
 - Linux integration: note that unlocking by touch needs the MiixKey plugged in before the screen locks,
   and that the wallet/keyring stays locked after a login with the MiixKey alone.

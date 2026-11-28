@@ -615,12 +615,12 @@ class MainWindow(QMainWindow):
         return False
 
     def on_storage_mounted(self, s) -> None:
-        self.confirm_device(s)
+        trusted = self.confirm_device(s)
         if s.read_only:
             self.notify(_("MiixKey drive is read-only"),
                         _("Linux mounted the drive read-only because of file system errors. Fix it under “Backups” → “Repair drive…”."), critical=True)
         QTimer.singleShot(4000, lambda: self.backup_reminder(force=False))
-        if self.settings.auto_backup and s.databases:
+        if self.settings.auto_backup and s.databases and trusted:   # never collect data of a foreign device
             try:
                 made = backup.backup_storage(s, s.serial, self.settings.backup_keep)
                 if made:

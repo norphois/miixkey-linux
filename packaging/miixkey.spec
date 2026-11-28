@@ -125,6 +125,9 @@ systemctl daemon-reload >/dev/null 2>&1 || :
   Fenster bleibt nach dem Befehl offen
 - Empfehlungen je nach Desktop (ksshaskpass / openssh-askpass, AppIndicator-Erweiterung)
 - Texte desktop-neutral (Schlüsselbund statt KDE-Wallet, Anmeldebildschirm statt SDDM)
+- Sicherheit: abgelehntes Gerät wurde über Backup-Ordner später still vertrauenswürdig;
+  Übernahme alter Geräte nur noch einmal, Auto-Backup nur für bestätigte Geräte
+- Komplett-Sicherung von Anfang an nur für den Besitzer lesbar
 - Linux-Integration: Hinweis, dass Entsperren per Berührung den beim Sperren eingesteckten
   MiixKey braucht und das Wallet nach einer Anmeldung nur per MiixKey gesperrt bleibt
 

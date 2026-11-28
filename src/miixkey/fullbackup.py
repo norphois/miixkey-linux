@@ -133,8 +133,9 @@ def default_dir() -> Path:
 
 def write(blob: bytes, target: Path) -> Path:
     tmp = target.with_suffix(".tmp")
-    tmp.write_bytes(blob)
-    os.chmod(tmp, 0o600)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)   # private from the start
+    with os.fdopen(fd, "wb") as fh:
+        fh.write(blob)
     os.replace(tmp, target)
     return target
 

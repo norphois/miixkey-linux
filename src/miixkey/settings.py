@@ -90,6 +90,12 @@ class Settings:
         from .kbdtest import layout_code               # German labels of older versions -> codes
         for f in ("keyboard_password_layout", "keyboard_script_layout", "keyboard_device_layout"):
             setattr(s, f, layout_code(getattr(s, f)))
+        if "trusted_devices" not in raw:               # file from a version without trust list
+            s._migrate_trust()
+            try:
+                s.save()
+            except OSError:
+                pass
         return s
 
     def save(self) -> None:
@@ -102,22 +108,22 @@ class Settings:
         os.replace(tmp, p)
 
     def is_trusted(self, serial: str) -> bool:
-        """Serial confirmed by the user – or already known from earlier use (backups, names, sync)."""
+        """Only serials the user explicitly confirmed (or migrated once from an old settings file)."""
         from .device import clean_serial
-        if not serial or clean_serial(serial) != serial:
-            return False
-        if serial in self.trusted_devices:
-            return True
-        known = serial in self.device_names or serial in self.sync_state
-        if not known:
-            known = (data_dir() / "backups" / serial).is_dir()
-        if known:                                  # migration from versions without trust list
-            self.trusted_devices.append(serial)
-            try:
-                self.save()
-            except OSError:
-                pass
-        return known
+        return bool(serial) and clean_serial(serial) == serial and serial in self.trusted_devices
+
+    def _migrate_trust(self) -> None:
+        """Settings written before the trust list existed: trust the devices used back then – once.
+
+        Must never run again later: a declined, foreign device could otherwise become trusted just
+        because a backup folder or sync state was created for it.
+        """
+        from .device import clean_serial
+        known = set(self.device_names) | set(self.sync_state)
+        root = data_dir() / "backups"
+        if root.is_dir():
+            known |= {p.name for p in root.iterdir() if p.is_dir()}
+        self.trusted_devices = sorted(k for k in known if k and clean_serial(k) == k)
 
     def trust(self, serial: str) -> None:
         if serial and serial not in self.trusted_devices:

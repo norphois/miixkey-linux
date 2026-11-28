@@ -161,3 +161,69 @@ def test_decoy_database_is_valid_and_believable(tmp_path, lang):
     years = {e.ctime.year for e in kp.entries}
     assert len(years) >= 4                                     # created over several years
     assert len({e.group.name for e in kp.entries}) >= 8
+
+
+def test_declined_device_never_becomes_trusted_via_backup_folder(tmp_path, monkeypatch):
+    """A foreign device the user declined must not become trusted just because a backup
+    folder or sync state exists for its serial (used to happen through the old migration)."""
+    for k in ("XDG_DATA_HOME", "XDG_CONFIG_HOME"):
+        monkeypatch.setenv(k, str(tmp_path / k.lower()))
+    from miixkey import backup
+    from miixkey.settings import Settings
+    st = Settings()
+    st.save()                                         # current format: has a trust list
+    backup.device_dir("200002")                       # e.g. created by an auto-backup
+    st = Settings.load()
+    st.sync_state["200002"] = {"src": "x", "dev": "y"}
+    assert not st.is_trusted("200002")
+    assert not Settings.load().is_trusted("200002")
+    st.trust("100001")
+    assert Settings.load().is_trusted("100001")
+
+
+def test_old_settings_migrate_known_devices_once(tmp_path, monkeypatch):
+    import json
+    for k in ("XDG_DATA_HOME", "XDG_CONFIG_HOME"):
+        monkeypatch.setenv(k, str(tmp_path / k.lower()))
+    from miixkey import backup
+    from miixkey.settings import Settings
+    backup.device_dir("100001")
+    Settings.path().parent.mkdir(parents=True)
+    Settings.path().write_text(json.dumps({"device_names": {"100003": "Zweit-Key"}}))   # no trust list yet
+    st = Settings.load()
+    assert st.is_trusted("100001") and st.is_trusted("100003")
+    assert "trusted_devices" in json.loads(Settings.path().read_text())              # migrated and saved
+    backup.device_dir("200002")                                                      # appears later
+    assert not Settings.load().is_trusted("200002")
+
+
+def test_auto_backup_skips_unconfirmed_device(tmp_path, monkeypatch):
+    import os
+    from types import SimpleNamespace
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    pytest.importorskip("PySide6")
+    for k in ("XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"):
+        monkeypatch.setenv(k, str(tmp_path / k.lower()))
+    from PySide6.QtWidgets import QApplication
+    QApplication.instance() or QApplication([])
+    from miixkey import device, storage
+    from miixkey.gui import app as appmod, monitor
+    monkeypatch.setattr(monitor, "take_snapshot", lambda: monitor.Snapshot())
+    monkeypatch.setattr(device, "discover", lambda *a, **k: [])
+    monkeypatch.setattr(storage, "find", lambda *a, **k: [])
+    calls = []
+    monkeypatch.setattr(appmod.backup, "backup_storage", lambda *a, **k: calls.append(a) or [])
+    w = appmod.MainWindow(tray_only=True)
+    w.monitor._timer.stop()
+    s = SimpleNamespace(serial="200002", read_only=False, databases=[tmp_path / "x.kdbx"],
+                        temp_csv=tmp_path / "temp.csv")
+    monkeypatch.setattr(w, "confirm_device", lambda _s: False)          # user answered “No”
+    monkeypatch.setattr(appmod.sync, "compare", lambda *a, **k: SimpleNamespace(state=None))
+    monkeypatch.setattr(w, "_refresh_backups", lambda: None)
+    w.on_storage_mounted(s)
+    assert calls == []
+    monkeypatch.setattr(w, "confirm_device", lambda _s: True)
+    w.on_storage_mounted(s)
+    assert len(calls) == 1
+    w._quitting = True
+    w.close()
