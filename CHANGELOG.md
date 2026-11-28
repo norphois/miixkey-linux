@@ -18,6 +18,8 @@ First public release on GitHub.
   (`ksshaskpass` on KDE, `openssh-askpass` on GNOME).
 
 ### Changed
+- Linux integration: note that unlocking by touch needs the MiixKey plugged in before the screen locks,
+  and that the wallet/keyring stays locked after a login with the MiixKey alone.
 - Desktop-neutral wording: “system keyring” instead of “KDE wallet”, “login screen” instead of “SDDM”.
 
 ## [0.24.2] – 2026-11-27

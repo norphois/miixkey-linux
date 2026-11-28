@@ -4245,7 +4245,7 @@ msgstr ""
 msgid "Export public key…"
 msgstr ""
 
-#: gui/extra_tabs.py:297 gui/integration_tab.py:140
+#: gui/extra_tabs.py:297 gui/integration_tab.py:143
 msgid "There is no OpenPGP signing key on the active card."
 msgstr ""
 
@@ -4332,99 +4332,103 @@ msgstr ""
 msgid "Installing…"
 msgstr ""
 
-#: gui/integration_tab.py:110
+#: gui/integration_tab.py:102
+msgid "Login and screen lock: unlocking by touch only works if the MiixKey was already plugged in and unlocked when the screen locked – the check starts at that moment and does not notice a key plugged in later. Then use your password. After a login with the MiixKey alone, your wallet/keyring stays locked because no password was entered."
+msgstr ""
+
+#: gui/integration_tab.py:113
 msgid "git is not installed (sudo dnf install git)."
 msgstr ""
 
-#: gui/integration_tab.py:112
+#: gui/integration_tab.py:115
 #, python-brace-format
 msgid "✅ Active: format <b>{g_format_or_openpgp}</b>, key {g_key}"
 msgstr ""
 
-#: gui/integration_tab.py:114
+#: gui/integration_tab.py:117
 msgid "Off. Choose a MiixKey key – every commit then needs a confirmation on the device."
 msgstr ""
 
-#: gui/integration_tab.py:118
+#: gui/integration_tab.py:121
 msgid "OpenPGP signing key of the card"
 msgstr ""
 
-#: gui/integration_tab.py:121
+#: gui/integration_tab.py:124
 msgid "active (touch)"
 msgstr ""
 
-#: gui/integration_tab.py:121
+#: gui/integration_tab.py:124
 msgid "active (touch + PIN)"
 msgstr ""
 
-#: gui/integration_tab.py:122
+#: gui/integration_tab.py:125
 msgid "active"
 msgstr ""
 
-#: gui/integration_tab.py:123
+#: gui/integration_tab.py:126
 #, python-brace-format
 msgid "Registered MiixKeys: <b>{n}</b> · sudo: <b>{text_st_sudo}</b> · login/lock: <b>{system}</b>"
 msgstr ""
 
-#: gui/integration_tab.py:131
+#: gui/integration_tab.py:134
 #, python-brace-format
 msgid "A signature is already set up ({cur_format} {cur_key}). Replace it?"
 msgstr ""
 
-#: gui/integration_tab.py:143
+#: gui/integration_tab.py:146
 msgid "Git signing"
 msgstr ""
 
-#: gui/integration_tab.py:146
+#: gui/integration_tab.py:149
 msgid "Git signing active"
 msgstr ""
 
-#: gui/integration_tab.py:146
+#: gui/integration_tab.py:149
 msgid "Check with “Test signature”"
 msgstr ""
 
-#: gui/integration_tab.py:153
+#: gui/integration_tab.py:156
 msgid "Signing a test commit – confirm on the MiixKey…"
 msgstr ""
 
-#: gui/integration_tab.py:159
+#: gui/integration_tab.py:162
 msgid "Register MiixKey"
 msgstr ""
 
-#: gui/integration_tab.py:160
+#: gui/integration_tab.py:163
 msgid "Confirm on the MiixKey in a moment (touch). You can add more keys (e.g. a spare MiixKey) the same way afterwards."
 msgstr ""
 
-#: gui/integration_tab.py:161
+#: gui/integration_tab.py:164
 msgid "Waiting for confirmation on the MiixKey…"
 msgstr ""
 
-#: gui/integration_tab.py:163
+#: gui/integration_tab.py:166
 msgid "Registered"
 msgstr ""
 
-#: gui/integration_tab.py:163
+#: gui/integration_tab.py:166
 #, python-brace-format
 msgid "{n} keys for your user"
 msgstr ""
 
-#: gui/integration_tab.py:164
+#: gui/integration_tab.py:167
 msgid "Register"
 msgstr ""
 
-#: gui/integration_tab.py:168
+#: gui/integration_tab.py:171
 msgid "Set up – please check with “3. Test”"
 msgstr ""
 
-#: gui/integration_tab.py:181
+#: gui/integration_tab.py:184
 msgid "Login & screen lock"
 msgstr ""
 
-#: gui/integration_tab.py:182
+#: gui/integration_tab.py:185
 msgid "This makes the MiixKey a system-wide alternative to the password: login screen, screen lock, sudo and administrator dialogs.\n\nCaution: system-wide a touch is enough (without PIN). Whoever has your MiixKey and your computer can log in. The password stays valid.\n\nIn addition the system-wide variant uses the key file in your home directory: whoever sits at your unlocked session for a moment could add their own key there. For sudo alone “2. Enable for sudo” is safer (the key file belongs to root).\n\nReally enable?"
 msgstr ""
 
-#: gui/integration_tab.py:192
+#: gui/integration_tab.py:195
 msgid "Undone"
 msgstr ""
 
@@ -4456,7 +4460,7 @@ msgstr ""
 msgid "Turn off"
 msgstr ""
 
-#: gui/integration_tab.py:61 gui/integration_tab.py:155
+#: gui/integration_tab.py:61 gui/integration_tab.py:158
 msgid "Test signature"
 msgstr ""
 

@@ -125,6 +125,8 @@ systemctl daemon-reload >/dev/null 2>&1 || :
   Fenster bleibt nach dem Befehl offen
 - Empfehlungen je nach Desktop (ksshaskpass / openssh-askpass, AppIndicator-Erweiterung)
 - Texte desktop-neutral (Schlüsselbund statt KDE-Wallet, Anmeldebildschirm statt SDDM)
+- Linux-Integration: Hinweis, dass Entsperren per Berührung den beim Sperren eingesteckten
+  MiixKey braucht und das Wallet nach einer Anmeldung nur per MiixKey gesperrt bleibt
 
 * Fri Nov 27 2026 miixkey-linux - 0.24.2-1
 - Einrichtung: Absturz beim manuellen Abhaken eines Schritts behoben

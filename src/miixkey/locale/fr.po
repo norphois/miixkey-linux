@@ -4358,3 +4358,6 @@ msgstr "Appuyez sur Entrée pour fermer cette fenêtre."
 
 msgid "No system tray found – MiixKey runs only while its window is open. On GNOME enable the “AppIndicator and KStatusNotifierItem Support” extension to keep it in the background."
 msgstr "Aucune zone de notification trouvée – MiixKey ne fonctionne que tant que sa fenêtre est ouverte. Sous GNOME, activez l'extension « AppIndicator and KStatusNotifierItem Support » pour qu'il reste en arrière-plan."
+
+msgid "Login and screen lock: unlocking by touch only works if the MiixKey was already plugged in and unlocked when the screen locked – the check starts at that moment and does not notice a key plugged in later. Then use your password. After a login with the MiixKey alone, your wallet/keyring stays locked because no password was entered."
+msgstr "Connexion et verrouillage de l'écran : le déverrouillage par contact ne fonctionne que si le MiixKey était déjà branché et déverrouillé au moment du verrouillage – la vérification démarre à cet instant et ne remarque pas une clé branchée plus tard. Utilisez alors votre mot de passe. Après une connexion avec le MiixKey seul, votre portefeuille/trousseau reste verrouillé, car aucun mot de passe n'a été saisi."
