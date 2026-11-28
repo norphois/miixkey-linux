@@ -27,7 +27,7 @@ body:
     attributes:
       label: miixkey-linux version
       description: Output of `miixkey --version` (or shown at the bottom of the side bar)
-      placeholder: "0.24.2"
+      placeholder: "0.25.0"
     validations:
       required: true
   - type: input

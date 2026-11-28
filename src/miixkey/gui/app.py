@@ -29,7 +29,7 @@ from ..i18n import _
 deploy = lazy("miixkey.deploy")
 vault = lazy("miixkey.vault")
 from ..settings import Settings, config_dir
-from . import tasks
+from . import desktop, tasks
 from .chameleon_tab import ChameleonTab
 from .vault_tabs import EntriesTab, PwCheckTab, VaultSession
 from .device_tabs import FullBackupTab, InventoryTab, SelfTestTab
@@ -194,8 +194,10 @@ class MainWindow(QMainWindow):
         self._hourly.start(3600 * 1000)
         QTimer.singleShot(3000, self.periodic_checks)
 
-        if not tray_only:
+        if not tray_only or not self.has_tray:
             self.show()
+        if not self.has_tray:
+            self.statusBar().showMessage(_("No system tray found – MiixKey runs only while its window is open. On GNOME enable the “AppIndicator and KStatusNotifierItem Support” extension to keep it in the background."), 30000)
 
     # ------------------------------------------------------------------ helpers
     @property
@@ -204,8 +206,10 @@ class MainWindow(QMainWindow):
 
     def notify(self, title: str, text: str, critical: bool = False) -> None:
         icon = QSystemTrayIcon.MessageIcon.Warning if critical else QSystemTrayIcon.MessageIcon.Information
-        if self.tray.isVisible():
+        if self.has_tray:
             self.tray.showMessage(title, text, icon, 8000)
+        elif not self.isActiveWindow():
+            desktop.notify(title, text, critical)      # e.g. GNOME without tray extension
         self.statusBar().showMessage(f"{title}: {text}", 10000)
 
     def error(self, title: str, text: str) -> None:
@@ -1588,7 +1592,7 @@ class MainWindow(QMainWindow):
         self.cmb_pw = QComboBox()
         self.cmb_pw.addItem(_("Never – ask every time"), "never")
         self.cmb_pw.addItem(_("For the session (memory only)"), "session")
-        self.cmb_pw.addItem(_("Store in the KDE wallet (permanent)"), "wallet")
+        self.cmb_pw.addItem(_("Store in the system keyring (permanent)"), "wallet")
         self.cmb_pw.setCurrentIndex(max(self.cmb_pw.findData(st.password_memory), 0))
         if not PasswordStore.wallet_available():
             self.cmb_pw.model().item(2).setEnabled(False)
@@ -1600,7 +1604,7 @@ class MainWindow(QMainWindow):
         sp_idle.setValue(st.password_idle_minutes)
         sp_idle.valueChanged.connect(self._set_pw_idle)
         pl.addRow(_("Forget after inactivity:"), sp_idle)
-        hint = QLabel(_("“Session”: forgotten after the inactivity time, via “Lock” in the tray menu and on exit. “Wallet”: stays stored while your KDE wallet is unlocked – more convenient, but every program of your session with wallet access could read it."))
+        hint = QLabel(_("“Session”: forgotten after the inactivity time, via “Lock” in the tray menu and on exit. “Keyring”: stays stored while your keyring is unlocked – more convenient, but every program of your session with keyring access could read it."))
         hint.setWordWrap(True)
         pl.addRow(hint)
         lay.addWidget(pwbox)
@@ -1620,7 +1624,7 @@ class MainWindow(QMainWindow):
         mode = self.cmb_pw.currentData()
         if mode == "wallet" and QMessageBox.question(
                 self, _("Store in the wallet?"),
-                _("Store master passwords permanently in the KDE wallet?\n\nThey are then protected by your login or wallet password. Anyone with access to your unlocked session can read them.")) \
+                _("Store master passwords permanently in the system keyring (KDE Wallet / GNOME Keyring)?\n\nThey are then protected by your login or keyring password. Anyone with access to your unlocked session can read them.")) \
                 != QMessageBox.StandardButton.Yes:
             self.cmb_pw.setCurrentIndex(self.cmb_pw.findData(self.pw.mode))
             return
@@ -1637,6 +1641,9 @@ class MainWindow(QMainWindow):
 
     # -------------------------------------------------------------------- tray
     def _build_tray(self) -> None:
+        # Plain GNOME has no tray: then the window is the app (closing it quits) and
+        # notifications go to the desktop's notification service instead.
+        self.has_tray = desktop.tray_available()
         self.tray = QSystemTrayIcon(app_icon(), self)
         menu = QMenu()
         menu.addAction(_("Open"), self.show_window)
@@ -1648,7 +1655,8 @@ class MainWindow(QMainWindow):
         menu.addAction(_("Quit"), self.quit)
         self.tray.setContextMenu(menu)
         self.tray.activated.connect(self._tray_clicked)
-        self.tray.show()
+        if self.has_tray:
+            self.tray.show()
 
     def _refresh_tray(self) -> None:
         d = self.snap.device
@@ -1668,11 +1676,13 @@ class MainWindow(QMainWindow):
 
     def closeEvent(self, event) -> None:
         self.lock_totp()
-        if not self._quitting and self.tray.isVisible():
+        if not self._quitting and self.has_tray:
             self.hide()
             event.ignore()
         else:
             event.accept()
+            if not self._quitting:
+                self.quit()                    # no tray: nothing would be left to reopen the window
 
     def lock_all(self) -> None:
         self.pw.lock()
@@ -1757,7 +1767,7 @@ def main(argv: list[str] | None = None) -> int:
 
     win = MainWindow(tray_only="--tray" in argv)
     server.newConnection.connect(lambda: (server.nextPendingConnection(), win.show_window()))
-    if not win.settings.autostart_initialized:
+    if not win.settings.autostart_initialized and win.has_tray:   # without tray: no hidden background start
         win.settings.autostart_initialized = True
         win.settings.save()
         win.cb_autostart.setChecked(True)   # toggled signal writes the autostart file

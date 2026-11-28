@@ -5,9 +5,22 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). The detailed history of earlier versions is in the
 `%changelog` section of [packaging/miixkey.spec](packaging/miixkey.spec) (German).
 
-## [0.24.2] – 2026-11-27
+## [0.25.0] – 2026-11-28
 
 First public release on GitHub.
+
+### Added
+- GNOME support: without a tray the window opens at start, closing it quits the app and messages
+  are shown as desktop notifications. The RPM recommends the AppIndicator extension on GNOME.
+- Terminal actions also work with Ptyxis, GNOME Console and `xdg-terminal-exec`; the terminal
+  stays open after the command so its output can be read.
+- The RPM recommends the matching SSH password prompt for the desktop
+  (`ksshaskpass` on KDE, `openssh-askpass` on GNOME).
+
+### Changed
+- Desktop-neutral wording: “system keyring” instead of “KDE wallet”, “login screen” instead of “SDDM”.
+
+## [0.24.2] – 2026-11-27
 
 ### Fixed
 - Setup: the app crashed when a step was ticked by hand (the checkbox was deleted inside its own
@@ -42,6 +55,7 @@ Initial development. Summary of what these versions brought:
 - Versioned backups, encrypted full backup and migration, emergency sheet, firmware updates.
 - Translations: English, German, French, Italian.
 
-[0.24.2]: https://github.com/norphois/miixkey-linux/releases/tag/v0.24.2
+[0.25.0]: https://github.com/norphois/miixkey-linux/releases/tag/v0.25.0
+[0.24.2]: https://github.com/norphois/miixkey-linux/blob/main/packaging/miixkey.spec
 [0.24.1]: https://github.com/norphois/miixkey-linux/blob/main/packaging/miixkey.spec
 [0.24.0]: https://github.com/norphois/miixkey-linux/blob/main/packaging/miixkey.spec

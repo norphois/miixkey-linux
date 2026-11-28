@@ -1755,8 +1755,8 @@ msgstr "Sauvegardes automatiques de votre fichier de mots de passe – restaurat
 msgid "For the session (memory only)"
 msgstr "Pour la session (en mémoire uniquement)"
 
-msgid "Store in the KDE wallet (permanent)"
-msgstr "Enregistrer dans le portefeuille KDE (permanent)"
+msgid "Store in the system keyring (permanent)"
+msgstr "Enregistrer dans le trousseau du système (permanent)"
 
 msgid "Mode:"
 msgstr "Mode :"
@@ -1764,8 +1764,8 @@ msgstr "Mode :"
 msgid "Forget after inactivity:"
 msgstr "Oublier après inactivité :"
 
-msgid "“Session”: forgotten after the inactivity time, via “Lock” in the tray menu and on exit. “Wallet”: stays stored while your KDE wallet is unlocked – more convenient, but every program of your session with wallet access could read it."
-msgstr "« Session » : oublié après la durée d'inactivité, via « Verrouiller » dans le menu de la zone de notification et à la fermeture. « Portefeuille » : reste enregistré tant que votre portefeuille KDE est déverrouillé – plus pratique, mais tout programme de votre session ayant accès au portefeuille pourrait le lire."
+msgid "“Session”: forgotten after the inactivity time, via “Lock” in the tray menu and on exit. “Keyring”: stays stored while your keyring is unlocked – more convenient, but every program of your session with keyring access could read it."
+msgstr "« Session » : oublié après la durée d'inactivité, via « Verrouiller » dans le menu de la zone de notification et à la fermeture. « Trousseau » : reste enregistré tant que votre trousseau est déverrouillé – plus pratique, mais tout programme de votre session ayant accès au trousseau pourrait le lire."
 
 msgid "Start in the system tray at login"
 msgstr "Démarrer dans la zone de notification à la connexion"
@@ -1782,8 +1782,8 @@ msgstr "Réglages : {config_dir}<br>Sauvegardes : {backup_root_dir}"
 msgid "Store in the wallet?"
 msgstr "Enregistrer dans le portefeuille ?"
 
-msgid "Store master passwords permanently in the KDE wallet?\n\nThey are then protected by your login or wallet password. Anyone with access to your unlocked session can read them."
-msgstr "Enregistrer durablement les mots de passe maîtres dans le portefeuille KDE ?\n\nIls sont alors protégés par votre mot de passe de session ou de portefeuille. Toute personne ayant accès à votre session déverrouillée peut les lire."
+msgid "Store master passwords permanently in the system keyring (KDE Wallet / GNOME Keyring)?\n\nThey are then protected by your login or keyring password. Anyone with access to your unlocked session can read them."
+msgstr "Enregistrer durablement les mots de passe maîtres dans le trousseau du système (KDE Wallet / trousseau GNOME) ?\n\nIls sont alors protégés par votre mot de passe de session ou de trousseau. Toute personne ayant accès à votre session déverrouillée peut les lire."
 
 msgid "Find new firmware, verify it and put it on the device."
 msgstr "Trouver un nouveau firmware, le vérifier et le mettre sur l'appareil."
@@ -2937,8 +2937,8 @@ msgstr "Configuré – veuillez vérifier avec « 3. Tester »"
 msgid "Login & screen lock"
 msgstr "Connexion & verrouillage de l'écran"
 
-msgid "This makes the MiixKey a system-wide alternative to the password: login (SDDM), screen lock, sudo and administrator dialogs.\n\nCaution: system-wide a touch is enough (without PIN). Whoever has your MiixKey and your computer can log in. The password stays valid.\n\nIn addition the system-wide variant uses the key file in your home directory: whoever sits at your unlocked session for a moment could add their own key there. For sudo alone “2. Enable for sudo” is safer (the key file belongs to root).\n\nReally enable?"
-msgstr "Le MiixKey devient ainsi une alternative au mot de passe dans tout le système : connexion (SDDM), verrouillage de l'écran, sudo et boîtes de dialogue administrateur.\n\nAttention : à l'échelle du système, un contact suffit (sans PIN). Quiconque possède votre MiixKey et votre ordinateur peut se connecter. Le mot de passe reste valable.\n\nDe plus, la variante système utilise le fichier de clés de votre dossier personnel : quiconque s'assoit un instant devant votre session déverrouillée pourrait y ajouter sa propre clé. Pour sudo seul, « 2. Activer pour sudo » est plus sûr (le fichier de clés appartient à root).\n\nVraiment activer ?"
+msgid "This makes the MiixKey a system-wide alternative to the password: login screen, screen lock, sudo and administrator dialogs.\n\nCaution: system-wide a touch is enough (without PIN). Whoever has your MiixKey and your computer can log in. The password stays valid.\n\nIn addition the system-wide variant uses the key file in your home directory: whoever sits at your unlocked session for a moment could add their own key there. For sudo alone “2. Enable for sudo” is safer (the key file belongs to root).\n\nReally enable?"
+msgstr "Le MiixKey devient ainsi une alternative au mot de passe dans tout le système : écran de connexion, verrouillage de l'écran, sudo et boîtes de dialogue administrateur.\n\nAttention : à l'échelle du système, un contact suffit (sans PIN). Quiconque possède votre MiixKey et votre ordinateur peut se connecter. Le mot de passe reste valable.\n\nDe plus, la variante système utilise le fichier de clés de votre dossier personnel : quiconque s'assoit un instant devant votre session déverrouillée pourrait y ajouter sa propre clé. Pour sudo seul, « 2. Activer pour sudo » est plus sûr (le fichier de clés appartient à root).\n\nVraiment activer ?"
 
 msgid "Undone"
 msgstr "Annulé"
@@ -3039,8 +3039,8 @@ msgstr "Commentaire :"
 msgid "Identifier on the device:"
 msgstr "Identifiant sur l'appareil :"
 
-msgid "KDE will ask for the <b>FIDO PIN</b> in a moment (the PIN goes directly to OpenSSH, not to this program). Then <b>confirm</b> on the MiixKey. The key is stored on the currently selected card."
-msgstr "KDE va demander le <b>PIN FIDO</b> (le PIN va directement à OpenSSH, pas à ce programme). Ensuite <b>confirmez</b> sur le MiixKey. La clé est stockée sur la carte actuellement sélectionnée."
+msgid "The system will ask for the <b>FIDO PIN</b> in a moment (the PIN goes directly to OpenSSH, not to this program). Then <b>confirm</b> on the MiixKey. The key is stored on the currently selected card."
+msgstr "Le système va demander le <b>PIN FIDO</b> (le PIN va directement à OpenSSH, pas à ce programme). Ensuite <b>confirmez</b> sur le MiixKey. La clé est stockée sur la carte actuellement sélectionnée."
 
 msgid "SSH key created"
 msgstr "Clé SSH créée"
@@ -4352,3 +4352,9 @@ msgstr "PIN FIDO défini"
 
 msgid "Setting the PIN failed"
 msgstr "Échec de la définition du PIN"
+
+msgid "Press Enter to close this window."
+msgstr "Appuyez sur Entrée pour fermer cette fenêtre."
+
+msgid "No system tray found – MiixKey runs only while its window is open. On GNOME enable the “AppIndicator and KStatusNotifierItem Support” extension to keep it in the background."
+msgstr "Aucune zone de notification trouvée – MiixKey ne fonctionne que tant que sa fenêtre est ouverte. Sous GNOME, activez l'extension « AppIndicator and KStatusNotifierItem Support » pour qu'il reste en arrière-plan."

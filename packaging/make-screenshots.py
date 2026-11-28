@@ -42,6 +42,9 @@ from miixkey.gui import monitor                       # noqa: E402
 monitor.take_snapshot = lambda: monitor.Snapshot()
 device.discover = lambda *a, **k: []
 storage.find = lambda *a, **k: []
+from miixkey.gui import desktop                       # noqa: E402
+
+desktop.tray_available = lambda: True               # pictures as on a desktop with tray (no GNOME hint)
 for name in ("question", "warning", "information", "critical"):
     setattr(QMessageBox, name, staticmethod(lambda *a, **k: QMessageBox.StandardButton.No))
 

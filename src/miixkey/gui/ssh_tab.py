@@ -3,9 +3,7 @@
 from __future__ import annotations
 
 import getpass
-import shutil
 import socket
-import subprocess
 
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
@@ -15,16 +13,9 @@ from PySide6.QtWidgets import (
 )
 
 from .. import ssh
+from .desktop import open_terminal  # noqa: F401  (re-exported for other pages)
 from . import tasks
 from ..i18n import _
-
-
-def open_terminal(cmd: list[str]) -> bool:
-    for term, args in (("konsole", ["--hold", "-e"]), ("gnome-terminal", ["--"]), ("xterm", ["-hold", "-e"])):
-        if shutil.which(term):
-            subprocess.Popen([term, *args, *cmd], start_new_session=True)
-            return True
-    return False
 
 
 class SshTab(QWidget):
@@ -130,7 +121,7 @@ class SshTab(QWidget):
         form.addRow(_("Comment:"), ed_comment)
         form.addRow(_("Identifier on the device:"), ed_app)
         form.addRow(cb_verify)
-        hint = QLabel(_("KDE will ask for the <b>FIDO PIN</b> in a moment (the PIN goes directly to OpenSSH, not to this program). Then <b>confirm</b> on the MiixKey. The key is stored on the currently selected card."))
+        hint = QLabel(_("The system will ask for the <b>FIDO PIN</b> in a moment (the PIN goes directly to OpenSSH, not to this program). Then <b>confirm</b> on the MiixKey. The key is stored on the currently selected card."))
         hint.setWordWrap(True)
         form.addRow(hint)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)

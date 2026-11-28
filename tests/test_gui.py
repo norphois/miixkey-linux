@@ -123,3 +123,74 @@ def test_setup_manual_tick_does_not_crash(tmp_path, monkeypatch):
     after = [cb for cb in tab.area.widget().findChildren(QCheckBox) if cb.isEnabled() and cb.isChecked()]
     assert after                               # rebuilt view shows the tick
     w.close()
+
+
+def test_terminal_detection_prefers_available_and_holds(monkeypatch):
+    """GNOME (Fedora ≥ 41) has Ptyxis instead of gnome-terminal; terminals that close by
+    themselves get a wrapper that waits for Enter so output stays readable."""
+    from miixkey.gui import desktop
+    avail = {"ptyxis": "/usr/bin/ptyxis"}
+    monkeypatch.setattr(desktop.shutil, "which", lambda n: avail.get(n))
+    argv, env = desktop.terminal_command(["gpg", "--card-edit"])
+    assert argv[:3] == ["/usr/bin/ptyxis", "--new-window", "--"]
+    assert argv[3:5] == ["sh", "-c"] and argv[-2:] == ["gpg", "--card-edit"]
+    assert env["MIIXKEY_PROMPT"]
+    avail["konsole"] = "/usr/bin/konsole"                   # KDE first, holds by itself
+    argv, env = desktop.terminal_command(["gpg", "--card-edit"])
+    assert argv == ["/usr/bin/konsole", "--hold", "-e", "gpg", "--card-edit"] and env == {}
+    avail.clear()
+    assert desktop.terminal_command(["true"]) is None
+
+
+def test_notify_command_quotes_text(monkeypatch):
+    import json
+    from miixkey.gui import desktop
+    monkeypatch.setattr(desktop.shutil, "which", lambda n: "/usr/bin/gdbus")
+    cmd = desktop.notify_command('Title "x"', "äöü \\ ok", critical=True)
+    assert cmd[0] == "/usr/bin/gdbus" and "uint32 0" in cmd and "int32 8000" in cmd
+    assert json.loads(cmd[cmd.index("uint32 0") + 2]) == 'Title "x"'
+    assert json.loads(cmd[cmd.index("uint32 0") + 3]) == "äöü \\ ok"
+    assert any("<byte 2>" in c for c in cmd)
+    monkeypatch.setattr(desktop.shutil, "which", lambda n: None)
+    assert desktop.notify_command("a", "b") is None
+
+
+def test_without_tray_window_shows_and_close_quits(tmp_path, monkeypatch):
+    """Plain GNOME: no tray → the window opens even for --tray, closing it quits the app
+    (instead of running invisibly) and notifications go to the desktop."""
+    for k in ("XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"):
+        monkeypatch.setenv(k, str(tmp_path / k.lower()))
+    from PySide6.QtWidgets import QApplication
+    QApplication.instance() or QApplication([])
+    from miixkey.gui import app as appmod, desktop
+    monkeypatch.setattr(desktop, "tray_available", lambda: False)
+    sent = []
+    monkeypatch.setattr(desktop, "notify", lambda t, x, c=False: sent.append(t) or True)
+    quits = []
+    monkeypatch.setattr(appmod.QApplication, "quit", staticmethod(lambda: quits.append(1)))
+    w = appmod.MainWindow(tray_only=True)
+    w.monitor._timer.stop()
+    assert not w.has_tray and w.isVisible() and not w.tray.isVisible()
+    w.notify("Title", "Text")
+    assert sent == ["Title"] or w.isActiveWindow()
+    w.close()
+    assert quits == [1] and w._quitting
+
+
+def test_with_tray_close_only_hides(tmp_path, monkeypatch):
+    for k in ("XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"):
+        monkeypatch.setenv(k, str(tmp_path / k.lower()))
+    from PySide6.QtWidgets import QApplication
+    QApplication.instance() or QApplication([])
+    from miixkey.gui import app as appmod, desktop
+    monkeypatch.setattr(desktop, "tray_available", lambda: True)
+    quits = []
+    monkeypatch.setattr(appmod.QApplication, "quit", staticmethod(lambda: quits.append(1)))
+    w = appmod.MainWindow(tray_only=True)
+    w.monitor._timer.stop()
+    assert w.has_tray and not w.isVisible()
+    w.show()
+    w.close()
+    assert quits == [] and not w.isVisible()
+    w._quitting = True
+    w.close()

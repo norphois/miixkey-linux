@@ -222,7 +222,7 @@ msgstr ""
 msgid "Compare the number with the device (Settings → About). Only your own MiixKey may receive the database password."
 msgstr ""
 
-#: cli.py:25 gui/app.py:794 gui/extra_tabs.py:140
+#: cli.py:25 gui/app.py:798 gui/extra_tabs.py:140
 msgid "Passwords do not match"
 msgstr ""
 
@@ -316,7 +316,7 @@ msgstr ""
 msgid "set"
 msgstr ""
 
-#: cli.py:331 gui/app.py:1271
+#: cli.py:331 gui/app.py:1275
 msgid "not set"
 msgstr ""
 
@@ -744,11 +744,11 @@ msgstr ""
 msgid "compression {state}, inner stream {stream}"
 msgstr ""
 
-#: cli.py:84 gui/app.py:692 vault.py:366
+#: cli.py:84 gui/app.py:696 vault.py:366
 msgid "on"
 msgstr ""
 
-#: cli.py:84 emergency.py:92 gui/app.py:692
+#: cli.py:84 emergency.py:92 gui/app.py:696
 msgid "off"
 msgstr ""
 
@@ -1098,7 +1098,7 @@ msgstr ""
 msgid "Re-plug the device in normal mode"
 msgstr ""
 
-#: diagnostics.py:137 diagnostics.py:140 gui/app.py:344
+#: diagnostics.py:137 diagnostics.py:140 gui/app.py:348
 msgid "Time zone on the device"
 msgstr ""
 
@@ -1213,7 +1213,7 @@ msgstr ""
 msgid "Databases"
 msgstr ""
 
-#: diagnostics.py:202 gui/app.py:676 gui/check_tabs.py:93
+#: diagnostics.py:202 gui/app.py:680 gui/check_tabs.py:93
 msgid "none"
 msgstr ""
 
@@ -1790,7 +1790,7 @@ msgstr ""
 msgid "\n<h1>MiixKey – emergency sheet</h1>\n<p>Created on {now} for {e_getpass_getuser}@{e_socket_gethostname} with miixkey-linux {version}.\n<b>This sheet contains no passwords or PINs.</b> Keep it printed in a safe place\n(e.g. with the recovery codes) and create it again after changes.</p>\n<h2>Devices</h2><table>\n<tr><th>Device</th><th>Main firmware</th><th>NRF firmware</th></tr>"
 msgstr ""
 
-#: emergency.py:48 gui/app.py:1700 gui/device_tabs.py:274
+#: emergency.py:48 gui/app.py:1710 gui/device_tabs.py:274
 msgid "never"
 msgstr ""
 
@@ -1997,77 +1997,77 @@ msgstr ""
 msgid "Wrong passphrase or damaged file"
 msgstr ""
 
-#: gui/app.py:1020
+#: gui/app.py:1024
 msgid "The device database has a different master password than the KeePassXC file. Please align them first (e.g. in KeePassXC)."
 msgstr ""
 
-#: gui/app.py:1030
+#: gui/app.py:1034
 msgid "Merge cancelled – nothing changed"
 msgstr ""
 
-#: gui/app.py:1045
+#: gui/app.py:1049
 msgid "Merged"
 msgstr ""
 
-#: gui/app.py:1045
+#: gui/app.py:1049
 msgid " – eject the drive so that the device imports it."
 msgstr ""
 
-#: gui/app.py:1050
+#: gui/app.py:1054
 msgid "Merging…"
 msgstr ""
 
-#: gui/app.py:1053 gui/app.py:1082
+#: gui/app.py:1057 gui/app.py:1086
 msgid "Merge"
 msgstr ""
 
-#: gui/app.py:1053 gui/app.py:1051
+#: gui/app.py:1057 gui/app.py:1055
 msgid "Merge failed"
 msgstr ""
 
-#: gui/app.py:1054
+#: gui/app.py:1058
 msgid "Calculating preview…"
-msgstr ""
-
-#: gui/app.py:1062
-#, python-brace-format
-msgid "<h3>{title}</h3><p>no changes</p>"
-msgstr ""
-
-#: gui/app.py:1063
-#, python-brace-format
-msgid "<li>➕ <b>{x}</b> (new)</li>"
 msgstr ""
 
 #: gui/app.py:1066
 #, python-brace-format
-msgid "<li>🗑 <b>{html_escape_x}</b> (deleted)</li>"
+msgid "<h3>{title}</h3><p>no changes</p>"
 msgstr ""
 
 #: gui/app.py:1067
 #, python-brace-format
+msgid "<li>➕ <b>{x}</b> (new)</li>"
+msgstr ""
+
+#: gui/app.py:1070
+#, python-brace-format
+msgid "<li>🗑 <b>{html_escape_x}</b> (deleted)</li>"
+msgstr ""
+
+#: gui/app.py:1071
+#, python-brace-format
 msgid "<li>📁 folder <b>{html_escape_x}</b> (new)</li>"
 msgstr ""
 
-#: gui/app.py:1069
+#: gui/app.py:1073
 #, python-brace-format
 msgid "<li>📎 attachments skipped for: {html_escape_join_r_attac}</li>"
 msgstr ""
 
-#: gui/app.py:1073
+#: gui/app.py:1077
 msgid "Preview: merge"
 msgstr ""
 
-#: gui/app.py:1077
+#: gui/app.py:1081
 #, python-brace-format
 msgid "In {html_escape_name} (taken over from the device)"
 msgstr ""
 
-#: gui/app.py:1078
+#: gui/app.py:1082
 msgid "On the device (taken over from KeePassXC)"
 msgstr ""
 
-#: gui/app.py:1079
+#: gui/app.py:1083
 msgid "<p>Older versions of changed entries stay in the history. Both files are backed up first; afterwards both are identical.</p>"
 msgstr ""
 
@@ -2083,20 +2083,20 @@ msgstr ""
 msgid "My MiixKey"
 msgstr ""
 
-#: gui/app.py:1094
+#: gui/app.py:1098
 msgid "Device → KeePassXC"
 msgstr ""
 
-#: gui/app.py:1095
+#: gui/app.py:1099
 #, python-brace-format
 msgid "Replace {src_name} with the database from the device?\nThe previous file is backed up next to it as .bak."
 msgstr ""
 
-#: gui/app.py:1101 gui/ssh_tab.py:246
+#: gui/app.py:1105 gui/ssh_tab.py:237
 msgid "Applied"
 msgstr ""
 
-#: gui/app.py:1101
+#: gui/app.py:1105
 #, python-brace-format
 msgid "{name} updated"
 msgstr ""
@@ -2109,32 +2109,24 @@ msgstr ""
 msgid "Step by step to a fully set-up device – also after a reset."
 msgstr ""
 
-#: gui/app.py:1116
+#: gui/app.py:1120
 msgid "Date"
 msgstr ""
 
-#: gui/app.py:1116 gui/ssh_tab.py:43 gui/vault_tabs.py:51
+#: gui/app.py:1120 gui/ssh_tab.py:34 gui/vault_tabs.py:51
 msgid "File"
 msgstr ""
 
-#: gui/app.py:1116
+#: gui/app.py:1120
 msgid "Size"
 msgstr ""
 
-#: gui/app.py:1122 gui/app.py:1644
+#: gui/app.py:1126 gui/app.py:1651
 msgid "Back up now"
 msgstr ""
 
-#: gui/app.py:1124
+#: gui/app.py:1128
 msgid "Restore to device…"
-msgstr ""
-
-#: gui/app.py:1126
-msgid "Open folder"
-msgstr ""
-
-#: gui/app.py:1129
-msgid "Repair drive…"
 msgstr ""
 
 #: gui/app.py:113 gui/device_tabs.py:109
@@ -2145,20 +2137,20 @@ msgstr ""
 msgid "Checks all functions and shows what needs to be done."
 msgstr ""
 
+#: gui/app.py:1130
+msgid "Open folder"
+msgstr ""
+
+#: gui/app.py:1133
+msgid "Repair drive…"
+msgstr ""
+
 #: gui/app.py:114 gui/app.py:117
 msgid "Passwords"
 msgstr ""
 
-#: gui/app.py:1164
-msgid "To restore, enable <b>USB mode</b> on the MiixKey – the drive then appears here automatically."
-msgstr ""
-
-#: gui/app.py:1166
-msgid "⚠ The drive is mounted <b>read-only</b>: Linux found file system errors (usually after an interrupted write). First <b>“Repair drive…”</b>, then a backup can be restored. Passkeys and cards are not on the drive."
-msgstr ""
-
 #: gui/app.py:1168
-msgid "Choose a backup → “Restore to device…”. Then eject first, then leave USB mode."
+msgid "To restore, enable <b>USB mode</b> on the MiixKey – the drive then appears here automatically."
 msgstr ""
 
 #: gui/app.py:117
@@ -2169,19 +2161,15 @@ msgstr ""
 msgid "View, edit and import passwords on the device or in KeePassXC."
 msgstr ""
 
-#: gui/app.py:1176 gui/app.py:1225 gui/device_tabs.py:390
-msgid "Backup"
+#: gui/app.py:1170
+msgid "⚠ The drive is mounted <b>read-only</b>: Linux found file system errors (usually after an interrupted write). First <b>“Repair drive…”</b>, then a backup can be restored. Passkeys and cards are not on the drive."
 msgstr ""
 
-#: gui/app.py:1176
-msgid "created"
+#: gui/app.py:1172
+msgid "Choose a backup → “Restore to device…”. Then eject first, then leave USB mode."
 msgstr ""
 
-#: gui/app.py:1176
-msgid "unchanged – no new backup needed"
-msgstr ""
-
-#: gui/app.py:118 gui/app.py:719
+#: gui/app.py:118 gui/app.py:723
 msgid "Check database"
 msgstr ""
 
@@ -2189,22 +2177,30 @@ msgstr ""
 msgid "Checks whether a password file works on the MiixKey and uploads it."
 msgstr ""
 
-#: gui/app.py:1186 gui/app.py:1189
-msgid "Repair drive"
+#: gui/app.py:1180 gui/app.py:1229 gui/device_tabs.py:390
+msgid "Backup"
 msgstr ""
 
-#: gui/app.py:1186
-#, python-brace-format
-msgid "Unexpected device: {s_source}"
+#: gui/app.py:1180
+msgid "created"
+msgstr ""
+
+#: gui/app.py:1180
+msgid "unchanged – no new backup needed"
+msgstr ""
+
+#: gui/app.py:1190 gui/app.py:1193
+msgid "Repair drive"
 msgstr ""
 
 #: gui/app.py:1190
 #, python-brace-format
-msgid "The MiixKey drive ({s_source}) is unmounted and repaired with “fsck.fat”. Damaged files (e.g. the broken database) are truncated or removed – restore a backup afterwards.\n\nPasskeys, cards and firmware are not affected.\n\nThis needs the administrator password. Continue?"
+msgid "Unexpected device: {s_source}"
 msgstr ""
 
-#: gui/app.py:1199
-msgid "Unmount failed"
+#: gui/app.py:1194
+#, python-brace-format
+msgid "The MiixKey drive ({s_source}) is unmounted and repaired with “fsck.fat”. Damaged files (e.g. the broken database) are truncated or removed – restore a backup afterwards.\n\nPasskeys, cards and firmware are not affected.\n\nThis needs the administrator password. Continue?"
 msgstr ""
 
 #: gui/app.py:120
@@ -2213,6 +2209,10 @@ msgstr ""
 
 #: gui/app.py:120
 msgid "Sync with KeePassXC"
+msgstr ""
+
+#: gui/app.py:1203
+msgid "Unmount failed"
 msgstr ""
 
 #: gui/app.py:121
@@ -2227,27 +2227,27 @@ msgstr ""
 msgid "One-time codes (TOTP)"
 msgstr ""
 
-#: gui/app.py:1212
+#: gui/app.py:1216
 msgid "Drive repaired"
 msgstr ""
 
-#: gui/app.py:1212
+#: gui/app.py:1216
 msgid "Mounting again – then restore a backup."
 msgstr ""
 
-#: gui/app.py:1215
+#: gui/app.py:1219
 msgid "Repair failed"
 msgstr ""
 
-#: gui/app.py:1218
+#: gui/app.py:1222
 msgid "Repairing drive…"
 msgstr ""
 
-#: gui/app.py:1220
+#: gui/app.py:1224
 msgid "Repair"
 msgstr ""
 
-#: gui/app.py:1225
+#: gui/app.py:1229
 msgid "Please choose a backup first."
 msgstr ""
 
@@ -2263,14 +2263,6 @@ msgstr ""
 msgid "Emergency and duress mode"
 msgstr ""
 
-#: gui/app.py:1247
-msgid "Device info"
-msgstr ""
-
-#: gui/app.py:1249
-msgid "Show passkeys…"
-msgstr ""
-
 #: gui/app.py:125
 msgid "Password check"
 msgstr ""
@@ -2280,14 +2272,22 @@ msgid "Finds weak, duplicate and already leaked passwords."
 msgstr ""
 
 #: gui/app.py:1251
+msgid "Device info"
+msgstr ""
+
+#: gui/app.py:1253
+msgid "Show passkeys…"
+msgstr ""
+
+#: gui/app.py:1255
 msgid "Delete selected passkey…"
 msgstr ""
 
-#: gui/app.py:1254 gui/app.py:1280
+#: gui/app.py:1258 gui/app.py:1284
 msgid "Change PIN…"
 msgstr ""
 
-#: gui/app.py:1260
+#: gui/app.py:1264
 msgid "<b>Note:</b> the MiixKey has 5 cards, each with its own passkeys (and its own PIN). Only the card selected on the device is shown (Smart Card → Select Card). Non-discoverable credentials (classic “security key”/U2F) are never stored on the device and therefore appear in no list.<br>The PIN is sent exactly once, only on your input, and never stored. With 3 or fewer remaining attempts the program sends no more PINs. A FIDO reset (deletes all passkeys) is deliberately not built in."
 msgstr ""
 
@@ -2299,38 +2299,38 @@ msgstr ""
 msgid "Where you can protect your accounts even better with the MiixKey."
 msgstr ""
 
-#: gui/app.py:1271
+#: gui/app.py:1275
 #, python-brace-format
 msgid "set, <b>{e_str_i_pin_retries}</b> attempts left"
 msgstr ""
 
-#: gui/app.py:1273
+#: gui/app.py:1277
 #, python-brace-format
 msgid "<b>{e_str_i_product}</b> · {e_join_map_str_i_version} · firmware {e_str_i_firmware_version}<br>PIN: {pin} · minimum length {e_str_i_min_pin_length} · transports: {e_join_map_str_i_transpo}<br><small>AAGUID {e_str_i_aaguid}</small>"
-msgstr ""
-
-#: gui/app.py:1278
-msgid "Without a FIDO PIN the MiixKey stores no passkeys – set a PIN first."
 msgstr ""
 
 #: gui/app.py:128
 msgid "Security key"
 msgstr ""
 
-#: gui/app.py:1280
+#: gui/app.py:1282
+msgid "Without a FIDO PIN the MiixKey stores no passkeys – set a PIN first."
+msgstr ""
+
+#: gui/app.py:1284
 msgid "Set PIN…"
 msgstr ""
 
-#: gui/app.py:1283
+#: gui/app.py:1287
 #, python-brace-format
 msgid "FIDO not reachable: {m}"
 msgstr ""
 
-#: gui/app.py:1286
+#: gui/app.py:1290
 msgid "FIDO PIN of the MiixKey:"
 msgstr ""
 
-#: gui/app.py:1291
+#: gui/app.py:1295
 msgid "Show passkeys"
 msgstr ""
 
@@ -2338,12 +2338,12 @@ msgstr ""
 msgid "View passkeys on the MiixKey and manage the FIDO PIN."
 msgstr ""
 
-#: gui/app.py:1306
+#: gui/app.py:1310
 #, python-brace-format
 msgid "{inv_existing} passkeys on the selected card, room for {rem} more"
 msgstr ""
 
-#: gui/app.py:1315
+#: gui/app.py:1319
 msgid "Reading passkeys…"
 msgstr ""
 
@@ -2355,70 +2355,58 @@ msgstr ""
 msgid "Which of the MiixKey's five cards contains what."
 msgstr ""
 
-#: gui/app.py:1322
+#: gui/app.py:1326
 msgid "Please select a passkey first."
 msgstr ""
 
-#: gui/app.py:1326
+#: gui/app.py:1330
 msgid "Delete passkey permanently"
 msgstr ""
 
-#: gui/app.py:1327
+#: gui/app.py:1331
 #, python-brace-format
 msgid "Delete the passkey for <b>{pk_rp_id}</b> ({pk_user_name_or_pk_user_}) permanently?<br><br>This cannot be undone. Without another way to sign in you lose access to this account."
 msgstr ""
 
-#: gui/app.py:1331
+#: gui/app.py:1335
 msgid "Confirm"
 msgstr ""
 
-#: gui/app.py:1331
+#: gui/app.py:1335
 #, python-brace-format
 msgid "Type “{pk_rp_id}” to confirm:"
 msgstr ""
 
-#: gui/app.py:1334 gui/app.py:1322
+#: gui/app.py:1338 gui/app.py:1326
 msgid "Delete passkey"
-msgstr ""
-
-#: gui/app.py:1338
-msgid "Passkey deleted"
 msgstr ""
 
 #: gui/app.py:134
 msgid "Keys for e-mail encryption, signatures and smart card login."
 msgstr ""
 
-#: gui/app.py:1340
+#: gui/app.py:1342
+msgid "Passkey deleted"
+msgstr ""
+
+#: gui/app.py:1344
 msgid "Deletion failed"
 msgstr ""
 
-#: gui/app.py:1345
+#: gui/app.py:1349
 msgid "Set PIN"
 msgstr ""
 
-#: gui/app.py:1347
+#: gui/app.py:1351
 msgid "New FIDO PIN for the card selected on the device (at least 4 characters, ideally 6–8 digits). Write it down – after 8 wrong entries FIDO is blocked:"
 msgstr ""
 
-#: gui/app.py:1352 gui/app.py:1371
+#: gui/app.py:1356 gui/app.py:1375
 msgid "Repeat new PIN:"
 msgstr ""
 
-#: gui/app.py:1354 gui/app.py:1373
+#: gui/app.py:1358 gui/app.py:1377
 msgid "The new PINs do not match – nothing was sent."
-msgstr ""
-
-#: gui/app.py:1357
-msgid "FIDO PIN set"
-msgstr ""
-
-#: gui/app.py:1357 gui/app.py:1376
-msgid "New PIN is active"
-msgstr ""
-
-#: gui/app.py:1358
-msgid "Setting the PIN failed"
 msgstr ""
 
 #: gui/app.py:136
@@ -2429,43 +2417,55 @@ msgstr ""
 msgid "SSH access"
 msgstr ""
 
-#: gui/app.py:1365 gui/app.py:1368 gui/app.py:1371
+#: gui/app.py:1361
+msgid "FIDO PIN set"
+msgstr ""
+
+#: gui/app.py:1361 gui/app.py:1380
+msgid "New PIN is active"
+msgstr ""
+
+#: gui/app.py:1362
+msgid "Setting the PIN failed"
+msgstr ""
+
+#: gui/app.py:1369 gui/app.py:1372 gui/app.py:1375
 msgid "Change PIN"
 msgstr ""
 
-#: gui/app.py:1368
+#: gui/app.py:1372
 msgid "New PIN:"
-msgstr ""
-
-#: gui/app.py:1376
-msgid "FIDO PIN changed"
-msgstr ""
-
-#: gui/app.py:1377
-msgid "Changing the PIN failed"
 msgstr ""
 
 #: gui/app.py:138
 msgid "Use the built-in Jade wallet with suitable programs."
 msgstr ""
 
-#: gui/app.py:1389
+#: gui/app.py:1380
+msgid "FIDO PIN changed"
+msgstr ""
+
+#: gui/app.py:1381
+msgid "Changing the PIN failed"
+msgstr ""
+
+#: gui/app.py:1393
 msgid "“Read card” shows the OpenPGP keys and PIV certificates of the card selected on the device."
 msgstr ""
 
-#: gui/app.py:1392
-msgid "Read card"
-msgstr ""
-
 #: gui/app.py:1396
-msgid "Open in Kleopatra"
+msgid "Read card"
 msgstr ""
 
 #: gui/app.py:140
 msgid "View NFC and RFID cards and open the Chameleon client."
 msgstr ""
 
-#: gui/app.py:1402
+#: gui/app.py:1400
+msgid "Open in Kleopatra"
+msgstr ""
+
+#: gui/app.py:1406
 msgid "“Read card” is read-only. The MiixKey has 5 cards (Smart Card → Select Card); the selected one is shown. Factory defaults per manufacturer – please change them: OpenPGP PIN 123456 / admin 12345678; PIV PIN 123456 / PUK 12345678 / default management key."
 msgstr ""
 
@@ -2473,29 +2473,29 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: gui/app.py:1411
+#: gui/app.py:1415
 msgid "Not installed"
 msgstr ""
 
-#: gui/app.py:1411
+#: gui/app.py:1415
 #, python-brace-format
 msgid "{cmd_0} is not installed (sudo dnf install {cmd_0})."
 msgstr ""
 
-#: gui/app.py:1419 gui/ssh_tab.py:214
+#: gui/app.py:1423 gui/ssh_tab.py:205
 #, python-brace-format
 msgid "Error: {m}"
 msgstr ""
 
-#: gui/app.py:1421
+#: gui/app.py:1425
 msgid "Card in use"
 msgstr ""
 
-#: gui/app.py:1422
+#: gui/app.py:1426
 msgid "The GnuPG card daemon (scdaemon) holds the MiixKey.\n\nStop it briefly and read again? GnuPG restarts it by itself when needed; a cached card PIN has to be entered again afterwards."
 msgstr ""
 
-#: gui/app.py:1425
+#: gui/app.py:1429
 msgid "Reading smart card…"
 msgstr ""
 
@@ -2511,15 +2511,15 @@ msgstr ""
 msgid "Keyboard scripts"
 msgstr ""
 
-#: gui/app.py:1435
+#: gui/app.py:1439
 msgid "e.g. 1.5.2 (device: Settings → About)"
 msgstr ""
 
-#: gui/app.py:1437 gui/chameleon_tab.py:70
+#: gui/app.py:1441 gui/chameleon_tab.py:70
 msgid "Installed:"
 msgstr ""
 
-#: gui/app.py:1439
+#: gui/app.py:1443
 msgid "Latest:"
 msgstr ""
 
@@ -2531,15 +2531,15 @@ msgstr ""
 msgid "Your own image for the MiixKey's display – also with a found-it contact."
 msgstr ""
 
-#: gui/app.py:1451 gui/chameleon_tab.py:80
+#: gui/app.py:1455 gui/chameleon_tab.py:80
 msgid "Check for updates"
 msgstr ""
 
-#: gui/app.py:1453 gui/chameleon_tab.py:82
+#: gui/app.py:1457 gui/chameleon_tab.py:82
 msgid "Download and verify"
 msgstr ""
 
-#: gui/app.py:1455
+#: gui/app.py:1459
 msgid "Copy to device…"
 msgstr ""
 
@@ -2547,11 +2547,11 @@ msgstr ""
 msgid "System"
 msgstr ""
 
-#: gui/app.py:1462
+#: gui/app.py:1466
 msgid "<b>Procedure:</b> download the firmware (SHA-256 is verified) → USB mode → copy to the device (the database is backed up first) → eject the drive → on the device <i>Settings → About → Firmware Update</i>.<br><b>Caution:</b> only ESP32-P4 main firmware, never NRF firmware. Do not disconnect during the update. Whether an update keeps passkeys/smart card data is not documented – important accounts should have a second passkey or recovery codes."
 msgstr ""
 
-#: gui/app.py:1473
+#: gui/app.py:1477
 msgid "Enter the version in the format 1.5.2"
 msgstr ""
 
@@ -2563,20 +2563,20 @@ msgstr ""
 msgid "sudo by touch, screen lock when unplugging and signed Git commits."
 msgstr ""
 
-#: gui/app.py:1488
+#: gui/app.py:1492
 msgid "New MiixKey firmware"
 msgstr ""
 
-#: gui/app.py:1488
+#: gui/app.py:1492
 #, python-brace-format
 msgid "Version {latest_version_str} is available"
 msgstr ""
 
-#: gui/app.py:1490
+#: gui/app.py:1494
 msgid "Firmware is up to date"
 msgstr ""
 
-#: gui/app.py:1493
+#: gui/app.py:1497
 msgid "Firmware search failed"
 msgstr ""
 
@@ -2588,15 +2588,15 @@ msgstr ""
 msgid "Checks whether the MiixKey types all characters correctly on this computer."
 msgstr ""
 
-#: gui/app.py:1500 gui/chameleon_tab.py:195
+#: gui/app.py:1504 gui/chameleon_tab.py:195
 msgid "🆕 Update available"
 msgstr ""
 
-#: gui/app.py:1500 gui/chameleon_tab.py:196
+#: gui/app.py:1504 gui/chameleon_tab.py:196
 msgid "✅ up to date"
 msgstr ""
 
-#: gui/app.py:1501
+#: gui/app.py:1505
 #, python-brace-format
 msgid "{version} from {date}"
 msgstr ""
@@ -2605,16 +2605,16 @@ msgstr ""
 msgid "Maintenance"
 msgstr ""
 
-#: gui/app.py:1520
+#: gui/app.py:1524
 msgid "Firmware ready"
 msgstr ""
 
-#: gui/app.py:1520
+#: gui/app.py:1524
 #, python-brace-format
 msgid "{p_name} downloaded, SHA-256 verified"
 msgstr ""
 
-#: gui/app.py:1524
+#: gui/app.py:1528
 msgid "Download failed"
 msgstr ""
 
@@ -2626,34 +2626,26 @@ msgstr ""
 msgid "Automatic backups of your password file – restore with one click."
 msgstr ""
 
-#: gui/app.py:1533
+#: gui/app.py:1537
 msgid "Firmware to device"
 msgstr ""
 
-#: gui/app.py:1534
+#: gui/app.py:1538
 #, python-brace-format
 msgid "Copy MiixKey_V{latest_version_str} to the device?\n\nThen eject the drive and start Settings → About → Firmware Update on the device. Do not disconnect the device during the update."
 msgstr ""
 
-#: gui/app.py:1542
+#: gui/app.py:1546
 msgid "Firmware copied"
 msgstr ""
 
-#: gui/app.py:1542
+#: gui/app.py:1546
 #, python-brace-format
 msgid "{t_name} verified – now eject and start the update on the device"
 msgstr ""
 
-#: gui/app.py:1543
+#: gui/app.py:1547
 msgid "Copying failed"
-msgstr ""
-
-#: gui/app.py:1549
-msgid "Language"
-msgstr ""
-
-#: gui/app.py:1549
-msgid "The new language is used after restarting the app."
 msgstr ""
 
 #: gui/app.py:155
@@ -2664,36 +2656,40 @@ msgstr ""
 msgid "Back up everything encrypted, move to a new device, print the emergency sheet."
 msgstr ""
 
-#: gui/app.py:1556
+#: gui/app.py:1553
+msgid "Language"
+msgstr ""
+
+#: gui/app.py:1553
+msgid "The new language is used after restarting the app."
+msgstr ""
+
+#: gui/app.py:1560
 msgid "Mount the drive automatically"
 msgstr ""
 
-#: gui/app.py:1557
+#: gui/app.py:1561
 msgid "Back up the device database automatically when mounted"
 msgstr ""
 
-#: gui/app.py:1558
+#: gui/app.py:1562
 msgid "Send the time automatically when connecting"
 msgstr ""
 
-#: gui/app.py:1559
+#: gui/app.py:1563
 msgid "Check for new firmware daily (GitHub)"
-msgstr ""
-
-#: gui/app.py:1566
-msgid "Number of backups to keep:"
 msgstr ""
 
 #: gui/app.py:157
 msgid "Find new firmware, verify it and put it on the device."
 msgstr ""
 
-#: gui/app.py:1575
-msgid "Language:"
+#: gui/app.py:1570
+msgid "Number of backups to keep:"
 msgstr ""
 
-#: gui/app.py:1578
-msgid "Like the system"
+#: gui/app.py:1579
+msgid "Language:"
 msgstr ""
 
 #: gui/app.py:158
@@ -2704,24 +2700,24 @@ msgstr ""
 msgid "Automatic tasks, password memory and autostart."
 msgstr ""
 
-#: gui/app.py:1586
-msgid "Remember master password"
-msgstr ""
-
-#: gui/app.py:1589
-msgid "Never – ask every time"
+#: gui/app.py:1582
+msgid "Like the system"
 msgstr ""
 
 #: gui/app.py:1590
+msgid "Remember master password"
+msgstr ""
+
+#: gui/app.py:1593
+msgid "Never – ask every time"
+msgstr ""
+
+#: gui/app.py:1594
 msgid "For the session (memory only)"
 msgstr ""
 
-#: gui/app.py:1591
-msgid "Store in the KDE wallet (permanent)"
-msgstr ""
-
-#: gui/app.py:1596
-msgid "Mode:"
+#: gui/app.py:1595
+msgid "Store in the system keyring (permanent)"
 msgstr ""
 
 #: gui/app.py:160
@@ -2729,48 +2725,52 @@ msgstr ""
 msgid "Program version {version} (unofficial Linux tool)"
 msgstr ""
 
-#: gui/app.py:1602
+#: gui/app.py:1600
+msgid "Mode:"
+msgstr ""
+
+#: gui/app.py:1606
 msgid "Forget after inactivity:"
 msgstr ""
 
-#: gui/app.py:1603
-msgid "“Session”: forgotten after the inactivity time, via “Lock” in the tray menu and on exit. “Wallet”: stays stored while your KDE wallet is unlocked – more convenient, but every program of your session with wallet access could read it."
+#: gui/app.py:1607
+msgid "“Session”: forgotten after the inactivity time, via “Lock” in the tray menu and on exit. “Keyring”: stays stored while your keyring is unlocked – more convenient, but every program of your session with keyring access could read it."
 msgstr ""
 
-#: gui/app.py:1607
+#: gui/app.py:1611
 msgid "Start in the system tray at login"
 msgstr ""
 
-#: gui/app.py:1612
+#: gui/app.py:1616
 #, python-brace-format
 msgid "Settings: {config_dir}<br>Backups: {backup_root_dir}"
 msgstr ""
 
-#: gui/app.py:1622
+#: gui/app.py:1626
 msgid "Store in the wallet?"
 msgstr ""
 
-#: gui/app.py:1623
-msgid "Store master passwords permanently in the KDE wallet?\n\nThey are then protected by your login or wallet password. Anyone with access to your unlocked session can read them."
+#: gui/app.py:1627
+msgid "Store master passwords permanently in the system keyring (KDE Wallet / GNOME Keyring)?\n\nThey are then protected by your login or keyring password. Anyone with access to your unlocked session can read them."
 msgstr ""
 
-#: gui/app.py:1642 gui/setup_tab.py:72
+#: gui/app.py:1649 gui/setup_tab.py:72
 msgid "Open"
 msgstr ""
 
-#: gui/app.py:1643
+#: gui/app.py:1650
 msgid "Send time"
 msgstr ""
 
-#: gui/app.py:1645
+#: gui/app.py:1652
 msgid "Eject drive"
 msgstr ""
 
-#: gui/app.py:1646
+#: gui/app.py:1653
 msgid "Lock (forget passwords)"
 msgstr ""
 
-#: gui/app.py:1648
+#: gui/app.py:1655
 msgid "Quit"
 msgstr ""
 
@@ -2783,530 +2783,534 @@ msgstr ""
 msgid "Serial number {d_serial}"
 msgstr ""
 
-#: gui/app.py:1683
+#: gui/app.py:1693
 msgid "Locked – remembered passwords removed from memory"
 msgstr ""
 
-#: gui/app.py:1701
+#: gui/app.py:1711
 #, python-brace-format
 msgid "{age_86400:.0f} days ago"
 msgstr ""
 
-#: gui/app.py:1702
+#: gui/app.py:1712
 msgid "Full backup due"
 msgstr ""
 
-#: gui/app.py:1702
+#: gui/app.py:1712
 #, python-brace-format
 msgid "Last backup: {last}. USB mode → “Backup & migration”."
 msgstr ""
 
-#: gui/app.py:1708
+#: gui/app.py:1718
 msgid "Adjust the MiixKey's time zone"
 msgstr ""
 
-#: gui/app.py:1709
+#: gui/app.py:1719
 #, python-brace-format
 msgid "Computer now {cur}, device {dev}: change Settings → System → Timezone on the device."
 msgstr ""
 
-#: gui/app.py:217
-msgid "No drive"
-msgstr ""
-
-#: gui/app.py:217
-msgid "The MiixKey drive is not mounted.\nEnable USB mode on the device."
+#: gui/app.py:200
+msgid "No system tray found – MiixKey runs only while its window is open. On GNOME enable the “AppIndicator and KStatusNotifierItem Support” extension to keep it in the background."
 msgstr ""
 
 #: gui/app.py:221
+msgid "No drive"
+msgstr ""
+
+#: gui/app.py:221
+msgid "The MiixKey drive is not mounted.\nEnable USB mode on the device."
+msgstr ""
+
+#: gui/app.py:225
 msgid "Decrypting…"
 msgstr ""
 
-#: gui/app.py:229
+#: gui/app.py:233
 #, python-brace-format
 msgid "Master password of {path_path_name}:"
 msgstr ""
 
-#: gui/app.py:240 gui/tasks.py:33
+#: gui/app.py:244 gui/tasks.py:33
 msgid "Wrong password"
 msgstr ""
 
-#: gui/app.py:243
+#: gui/app.py:247
 msgid "Remembered password is not valid (any more)"
 msgstr ""
 
-#: gui/app.py:282
+#: gui/app.py:286
 msgid "MiixKey – give it a name"
 msgstr ""
 
-#: gui/app.py:283
+#: gui/app.py:287
 msgid "Click to give the device a name"
 msgstr ""
 
-#: gui/app.py:297
+#: gui/app.py:301
 msgid "Set time"
 msgstr ""
 
-#: gui/app.py:299
+#: gui/app.py:303
 msgid "Open drive"
 msgstr ""
 
-#: gui/app.py:300
+#: gui/app.py:304
 msgid "Mount the MiixKey's drive (USB mode must be active on the device)"
 msgstr ""
 
-#: gui/app.py:302
+#: gui/app.py:306
 msgid "Eject safely"
 msgstr ""
 
-#: gui/app.py:304
+#: gui/app.py:308
 msgid "Show files"
 msgstr ""
 
-#: gui/app.py:324
+#: gui/app.py:328
 msgid "Continue setup"
 msgstr ""
 
-#: gui/app.py:330 gui/app.py:489
+#: gui/app.py:334 gui/app.py:493
 msgid "Status"
 msgstr ""
 
-#: gui/app.py:348
+#: gui/app.py:352
 msgid "Set on the device:"
 msgstr ""
 
-#: gui/app.py:353
+#: gui/app.py:357
 msgid "Apply"
 msgstr ""
 
-#: gui/app.py:367
+#: gui/app.py:371
 msgid "Technical details"
 msgstr ""
 
-#: gui/app.py:378
+#: gui/app.py:382
 msgid "Serial number / USB ID:"
 msgstr ""
 
-#: gui/app.py:379
+#: gui/app.py:383
 msgid "USB network:"
 msgstr ""
 
-#: gui/app.py:380
+#: gui/app.py:384
 msgid "Drive:"
 msgstr ""
 
-#: gui/app.py:419 health.py:172 health.py:52
+#: gui/app.py:423 health.py:172 health.py:52
 msgid "Time zone"
 msgstr ""
 
-#: gui/app.py:419
+#: gui/app.py:423
 msgid "Please enter it as on the device, e.g. 0100, +0100 or -0930"
 msgstr ""
 
-#: gui/app.py:431
+#: gui/app.py:435
 msgid "Connected"
 msgstr ""
 
-#: gui/app.py:431
+#: gui/app.py:435
 msgid "Unknown device"
 msgstr ""
 
-#: gui/app.py:433
+#: gui/app.py:437
 msgid "Chameleon mode"
 msgstr ""
 
-#: gui/app.py:435
+#: gui/app.py:439
 msgid "Not connected"
 msgstr ""
 
-#: gui/app.py:444 gui/monitor.py:38 health.py:48
+#: gui/app.py:448 gui/monitor.py:38 health.py:48
 msgid "not connected"
 msgstr ""
 
-#: gui/app.py:444
+#: gui/app.py:448
 msgid "Please plug in and unlock the MiixKey."
 msgstr ""
 
-#: gui/app.py:446
+#: gui/app.py:450
 msgid "no address"
 msgstr ""
 
-#: gui/app.py:448
+#: gui/app.py:452
 msgid "no database"
 msgstr ""
 
-#: gui/app.py:451
+#: gui/app.py:455
 #, python-brace-format
 msgid "{join_snap_unmounted} (not mounted)"
 msgstr ""
 
-#: gui/app.py:462
+#: gui/app.py:466
 #, python-brace-format
 msgid "On the device set Settings → System → Timezone to <b>{cur}</b> (factory default +0800) and enter it here – otherwise the clock is wrong."
 msgstr ""
 
-#: gui/app.py:464
+#: gui/app.py:468
 #, python-brace-format
 msgid "⚠ The computer is now on <b>{cur}</b>, the device is set to {dev_tz} (daylight saving time?). Change it on the device and adjust it here."
 msgstr ""
 
-#: gui/app.py:466
+#: gui/app.py:470
 #, python-brace-format
 msgid "Matches the computer ({cur}). The time is set automatically when plugging in."
 msgstr ""
 
-#: gui/app.py:489
+#: gui/app.py:493
 #, python-brace-format
 msgid "cannot be determined: {exc}"
 msgstr ""
 
-#: gui/app.py:510
+#: gui/app.py:514
 msgid "Fix →"
 msgstr ""
 
-#: gui/app.py:532
+#: gui/app.py:536
 #, python-brace-format
 msgid "<b>Setup:</b> {done} of {len_required} steps done"
 msgstr ""
 
-#: gui/app.py:539
+#: gui/app.py:543
 #, python-brace-format
 msgid "Time sent ({time_strftime_h_m_s_time})"
 msgstr ""
 
-#: gui/app.py:545
+#: gui/app.py:549
 msgid "Time sync failed"
 msgstr ""
 
-#: gui/app.py:561
+#: gui/app.py:565
 msgid "Chameleon connected"
 msgstr ""
 
-#: gui/app.py:561
+#: gui/app.py:565
 msgid "USB is switched to the NRF chip – reading slots."
 msgstr ""
 
-#: gui/app.py:574
+#: gui/app.py:578
 msgid "Mount failed"
 msgstr ""
 
-#: gui/app.py:586
+#: gui/app.py:590
 msgid "Eject failed"
 msgstr ""
 
-#: gui/app.py:588
+#: gui/app.py:592
 msgid "Drive ejected – USB mode can be left on the device."
 msgstr ""
 
-#: gui/app.py:604
+#: gui/app.py:608
 msgid "New MiixKey"
 msgstr ""
 
-#: gui/app.py:605
+#: gui/app.py:609
 #, python-brace-format
 msgid "A MiixKey with the serial number <b>{html_escape_s_serial}</b> was connected.<br><br>Is this <b>your own device</b>? The number is shown on the device under <i>Settings → About</i>.<br><br>Only a confirmed device receives your database password when saving. A foreign or counterfeit device could otherwise read it."
 msgstr ""
 
-#: gui/app.py:616
+#: gui/app.py:620
 msgid "MiixKey drive is read-only"
 msgstr ""
 
-#: gui/app.py:617
+#: gui/app.py:621
 msgid "Linux mounted the drive read-only because of file system errors. Fix it under “Backups” → “Repair drive…”."
 msgstr ""
 
-#: gui/app.py:623
+#: gui/app.py:627
 msgid "Database backup created"
 msgstr ""
 
-#: gui/app.py:625
+#: gui/app.py:629
 msgid "Backup failed"
 msgstr ""
 
-#: gui/app.py:632
+#: gui/app.py:636
 #, python-brace-format
 msgid "{pending} new entries on the device"
 msgstr ""
 
-#: gui/app.py:633
+#: gui/app.py:637
 msgid "Fetch them into the database under “Entries” → “Take over from device” (temp.csv is plain text)."
 msgstr ""
 
-#: gui/app.py:636
+#: gui/app.py:640
 msgid "KeePassXC database is newer"
 msgstr ""
 
-#: gui/app.py:637
+#: gui/app.py:641
 msgid "Transfer it to the device in the “KeePassXC” tab."
 msgstr ""
 
-#: gui/app.py:639
+#: gui/app.py:643
 msgid "Device database differs"
 msgstr ""
 
-#: gui/app.py:639
+#: gui/app.py:643
 msgid "Check under “KeePassXC sync”."
 msgstr ""
 
-#: gui/app.py:641
+#: gui/app.py:645
 msgid "Both sides changed"
 msgstr ""
 
-#: gui/app.py:641
+#: gui/app.py:645
 msgid "Merge them under “KeePassXC sync”."
 msgstr ""
 
-#: gui/app.py:651
+#: gui/app.py:655
 msgid "Check device database…"
 msgstr ""
 
-#: gui/app.py:653
+#: gui/app.py:657
 msgid "Check file…"
 msgstr ""
 
-#: gui/app.py:655
+#: gui/app.py:659
 msgid "Database to device…"
 msgstr ""
 
-#: gui/app.py:657
+#: gui/app.py:661
 msgid "New database on device…"
 msgstr ""
 
-#: gui/app.py:666
+#: gui/app.py:670
 msgid "You edit entries in KeePassXC. Files from KeePassXC work unchanged on the device as long as KDBX 4, ChaCha20 (or AES), AES-KDF ≤ 100 000 rounds and “Compression” off are set."
 msgstr ""
 
-#: gui/app.py:674
+#: gui/app.py:678
 msgid "Drive not mounted (enable USB mode on the device)."
 msgstr ""
 
-#: gui/app.py:680
+#: gui/app.py:684
 msgid "  ·  ⏳ import password stored (the device has not imported yet)"
 msgstr ""
 
-#: gui/app.py:683
+#: gui/app.py:687
 #, python-brace-format
 msgid "Device: {dbs}{pending}"
 msgstr ""
 
-#: gui/app.py:690
+#: gui/app.py:694
 #, python-brace-format
 msgid "File:    {path}"
 msgstr ""
 
-#: gui/app.py:690
+#: gui/app.py:694
 #, python-brace-format
 msgid "Profile: {rep_profile_value}"
 msgstr ""
 
-#: gui/app.py:692
+#: gui/app.py:696
 #, python-brace-format
 msgid "compression {state}"
 msgstr ""
 
-#: gui/app.py:694
+#: gui/app.py:698
 #, python-brace-format
 msgid "Content: {rep_entries} entries, {rep_groups} folders, {human_size_rep_file_byte}"
 msgstr ""
 
-#: gui/app.py:695
+#: gui/app.py:699
 #, python-brace-format
 msgid "WARNING: {x}"
 msgstr ""
 
-#: gui/app.py:697
+#: gui/app.py:701
 msgid "✅ compatible with the device"
 msgstr ""
 
-#: gui/app.py:715
+#: gui/app.py:719
 msgid "Shorten titles"
 msgstr ""
 
-#: gui/app.py:716
+#: gui/app.py:720
 #, python-brace-format
 msgid "{len_overlong} titles are longer than {limits_max_title_bytes} bytes. Shorten them automatically (a backup is made)?"
 msgstr ""
 
-#: gui/app.py:719
+#: gui/app.py:723
 msgid "Check failed"
 msgstr ""
 
-#: gui/app.py:735
+#: gui/app.py:739
 msgid "Titles shortened"
 msgstr ""
 
-#: gui/app.py:735
+#: gui/app.py:739
 #, python-brace-format
 msgid "{n} entries"
 msgstr ""
 
-#: gui/app.py:736
+#: gui/app.py:740
 msgid "Shortening failed"
 msgstr ""
 
-#: gui/app.py:739
+#: gui/app.py:743
 msgid "Check KDBX file"
 msgstr ""
 
-#: gui/app.py:753
+#: gui/app.py:757
 msgid "Replace?"
 msgstr ""
 
-#: gui/app.py:753
+#: gui/app.py:757
 #, python-brace-format
 msgid "There is {join_p_name_for_p_in_s_d} on the device.\nReplace it? (The old file is backed up first.)"
 msgstr ""
 
-#: gui/app.py:770
+#: gui/app.py:774
 #, python-brace-format
 msgid "{target_name} – eject the drive, then the device imports the database."
 msgstr ""
 
-#: gui/app.py:773
+#: gui/app.py:777
 msgid "Transferred as a compatible KDBX 4.0 copy – your file stays unchanged."
-msgstr ""
-
-#: gui/app.py:776
-msgid "Database transferred"
-msgstr ""
-
-#: gui/app.py:779 gui/app.py:748
-msgid "Database to device"
-msgstr ""
-
-#: gui/app.py:779
-msgid "Transfer failed"
 msgstr ""
 
 #: gui/app.py:78
 msgid "KDBX master password:"
 msgstr ""
 
-#: gui/app.py:780 gui/extra_tabs.py:203 gui/extra_tabs.py:198
+#: gui/app.py:780
+msgid "Database transferred"
+msgstr ""
+
+#: gui/app.py:783 gui/app.py:752
+msgid "Database to device"
+msgstr ""
+
+#: gui/app.py:783
+msgid "Transfer failed"
+msgstr ""
+
+#: gui/app.py:784 gui/extra_tabs.py:203 gui/extra_tabs.py:198
 msgid "Transferring…"
 msgstr ""
 
-#: gui/app.py:786 gui/app.py:791 gui/app.py:792
+#: gui/app.py:790 gui/app.py:795 gui/app.py:796
 msgid "New database"
 msgstr ""
 
-#: gui/app.py:786
+#: gui/app.py:790
 msgid "File name:"
 msgstr ""
 
-#: gui/app.py:791
+#: gui/app.py:795
 msgid "New master password:"
 msgstr ""
 
-#: gui/app.py:792 gui/extra_tabs.py:122
+#: gui/app.py:796 gui/extra_tabs.py:122
 msgid "Repeat:"
 msgstr ""
 
-#: gui/app.py:802
+#: gui/app.py:806
 msgid "Database created"
 msgstr ""
 
-#: gui/app.py:803
+#: gui/app.py:807
 msgid "Creating failed"
 msgstr ""
 
-#: gui/app.py:813
+#: gui/app.py:817
 msgid "Open device database…"
 msgstr ""
 
-#: gui/app.py:815
+#: gui/app.py:819
 msgid "Open KeePassXC file…"
 msgstr ""
 
-#: gui/app.py:817
+#: gui/app.py:821
 msgid "Lock"
 msgstr ""
 
-#: gui/app.py:825
+#: gui/app.py:829
 msgid "Code"
 msgstr ""
 
-#: gui/app.py:825
+#: gui/app.py:829
 msgid "Time left"
 msgstr ""
 
-#: gui/app.py:825 gui/check_tabs.py:222 gui/vault_tabs.py:208
+#: gui/app.py:829 gui/check_tabs.py:222 gui/vault_tabs.py:208
 msgid "Entry"
 msgstr ""
 
-#: gui/app.py:825 gui/app.py:1239 gui/vault_tabs.py:208
+#: gui/app.py:829 gui/app.py:1243 gui/vault_tabs.py:208
 msgid "User"
 msgstr ""
 
-#: gui/app.py:834
+#: gui/app.py:838
 #, python-brace-format
 msgid "Double-click copies the code; the clipboard is cleared after {self_clipboard_clear_s} s. It locks automatically after {self_totp_autolock_s_60} minutes."
 msgstr ""
 
-#: gui/app.py:867
+#: gui/app.py:871
 msgid "No entries with TOTP found"
 msgstr ""
 
-#: gui/app.py:895
+#: gui/app.py:899
 #, python-brace-format
 msgid "Code for {self_totp_entries_row_ti} copied"
 msgstr ""
 
-#: gui/app.py:910
+#: gui/app.py:914
 msgid "Choose your KeePassXC database. When the MiixKey is mounted they are compared and you are told if one side is newer. Nothing is transferred without confirmation."
 msgstr ""
 
-#: gui/app.py:915
+#: gui/app.py:919
 msgid "~/Documents/Passwords.kdbx"
 msgstr ""
 
-#: gui/app.py:917
+#: gui/app.py:921
 msgid "Choose…"
 msgstr ""
 
-#: gui/app.py:926
+#: gui/app.py:930
 msgid "KeePassXC → device…"
 msgstr ""
 
-#: gui/app.py:928
+#: gui/app.py:932
 msgid "Device → KeePassXC…"
 msgstr ""
 
-#: gui/app.py:930
+#: gui/app.py:934
 msgid "Merge…"
 msgstr ""
 
-#: gui/app.py:931
+#: gui/app.py:935
 msgid "Combine the changes of both sides – nothing gets lost"
 msgstr ""
 
-#: gui/app.py:933
+#: gui/app.py:937
 msgid "Open in KeePassXC"
 msgstr ""
 
-#: gui/app.py:943
+#: gui/app.py:947
 msgid "KeePassXC database"
 msgstr ""
 
-#: gui/app.py:959 gui/vault_tabs.py:180
+#: gui/app.py:963 gui/vault_tabs.py:180
 msgid "Open KeePassXC file"
-msgstr ""
-
-#: gui/app.py:968
-#, python-brace-format
-msgid "{name} is now the KeePassXC file for the sync"
-msgstr ""
-
-#: gui/app.py:971
-msgid "KeePassXC file"
 msgstr ""
 
 #: gui/app.py:972
 #, python-brace-format
+msgid "{name} is now the KeePassXC file for the sync"
+msgstr ""
+
+#: gui/app.py:975
+msgid "KeePassXC file"
+msgstr ""
+
+#: gui/app.py:976
+#, python-brace-format
 msgid "Use {new} from now on for the KeePassXC sync (instead of {old})?"
 msgstr ""
 
-#: gui/app.py:988
+#: gui/app.py:992
 msgid "Status: device drive not mounted."
 msgstr ""
 
@@ -3562,6 +3566,10 @@ msgstr ""
 #: gui/check_tabs.py:93
 #, python-brace-format
 msgid "Computer: <b>{escape_host}</b><br>The device types passwords like: <b>{escape_pw}</b> · problem characters: <code>{escape_bad_or_keine}</code><br>The device types scripts like: <b>{escape_sc}</b> · problem characters: <code>{escape_sbad_or_keine}</code><br><small>(derived from the tests – the device cannot be queried directly)</small>"
+msgstr ""
+
+#: gui/desktop.py:36
+msgid "Press Enter to close this window."
 msgstr ""
 
 #: gui/device_tabs.py:104
@@ -4413,7 +4421,7 @@ msgid "Login & screen lock"
 msgstr ""
 
 #: gui/integration_tab.py:182
-msgid "This makes the MiixKey a system-wide alternative to the password: login (SDDM), screen lock, sudo and administrator dialogs.\n\nCaution: system-wide a touch is enough (without PIN). Whoever has your MiixKey and your computer can log in. The password stays valid.\n\nIn addition the system-wide variant uses the key file in your home directory: whoever sits at your unlocked session for a moment could add their own key there. For sudo alone “2. Enable for sudo” is safer (the key file belongs to root).\n\nReally enable?"
+msgid "This makes the MiixKey a system-wide alternative to the password: login screen, screen lock, sudo and administrator dialogs.\n\nCaution: system-wide a touch is enough (without PIN). Whoever has your MiixKey and your computer can log in. The password stays valid.\n\nIn addition the system-wide variant uses the key file in your home directory: whoever sits at your unlocked session for a moment could add their own key there. For sudo alone “2. Enable for sudo” is safer (the key file belongs to root).\n\nReally enable?"
 msgstr ""
 
 #: gui/integration_tab.py:192
@@ -4517,212 +4525,212 @@ msgstr ""
 msgid "{done} of {len_required} required steps done"
 msgstr ""
 
-#: gui/setup_tab.py:87
+#: gui/setup_tab.py:89
 msgid "Start over"
 msgstr ""
 
-#: gui/setup_tab.py:87
+#: gui/setup_tab.py:89
 msgid "Remove all ticks you set yourself? (Data and settings stay unchanged.)"
 msgstr ""
 
-#: gui/ssh_tab.py:118
+#: gui/ssh_tab.py:109
 msgid "Please select a key first (or create one)."
 msgstr ""
 
-#: gui/ssh_tab.py:123
+#: gui/ssh_tab.py:114
 msgid "Create FIDO2 SSH key"
 msgstr ""
 
-#: gui/ssh_tab.py:128
+#: gui/ssh_tab.py:119
 msgid "Also require the FIDO PIN for every login"
 msgstr ""
 
-#: gui/ssh_tab.py:129
+#: gui/ssh_tab.py:120
 msgid "File:"
 msgstr ""
 
-#: gui/ssh_tab.py:130
+#: gui/ssh_tab.py:121
 msgid "Comment:"
 msgstr ""
 
-#: gui/ssh_tab.py:131
+#: gui/ssh_tab.py:122
 msgid "Identifier on the device:"
 msgstr ""
 
-#: gui/ssh_tab.py:133
-msgid "KDE will ask for the <b>FIDO PIN</b> in a moment (the PIN goes directly to OpenSSH, not to this program). Then <b>confirm</b> on the MiixKey. The key is stored on the currently selected card."
+#: gui/ssh_tab.py:124
+msgid "The system will ask for the <b>FIDO PIN</b> in a moment (the PIN goes directly to OpenSSH, not to this program). Then <b>confirm</b> on the MiixKey. The key is stored on the currently selected card."
 msgstr ""
 
-#: gui/ssh_tab.py:148
+#: gui/ssh_tab.py:139
 msgid "SSH key created"
 msgstr ""
 
-#: gui/ssh_tab.py:148
+#: gui/ssh_tab.py:139
 #, python-brace-format
 msgid "{pk_path_name} – public key copied"
 msgstr ""
 
-#: gui/ssh_tab.py:150
+#: gui/ssh_tab.py:141
 msgid "Waiting for PIN and confirmation on the MiixKey…"
 msgstr ""
 
-#: gui/ssh_tab.py:152
+#: gui/ssh_tab.py:143
 msgid "Create key"
 msgstr ""
 
-#: gui/ssh_tab.py:158
+#: gui/ssh_tab.py:149
 msgid "Public key copied"
 msgstr ""
 
-#: gui/ssh_tab.py:164
+#: gui/ssh_tab.py:155
 msgid "Install on server"
 msgstr ""
 
-#: gui/ssh_tab.py:164
+#: gui/ssh_tab.py:155
 msgid "Target (user@server):"
 msgstr ""
 
-#: gui/ssh_tab.py:169
+#: gui/ssh_tab.py:160
 msgid "Invalid target"
 msgstr ""
 
-#: gui/ssh_tab.py:172
+#: gui/ssh_tab.py:163
 #, python-brace-format
 msgid "No terminal found. Command: ssh-copy-id -i {k_path} {target}"
 msgstr ""
 
-#: gui/ssh_tab.py:175
+#: gui/ssh_tab.py:166
 msgid "Import from device"
 msgstr ""
 
-#: gui/ssh_tab.py:176
+#: gui/ssh_tab.py:167
 msgid "Fetch the SSH keys stored on the selected card into a new folder under ~/.ssh? (the FIDO PIN is asked for)"
 msgstr ""
 
-#: gui/ssh_tab.py:182
+#: gui/ssh_tab.py:173
 msgid "Imported"
 msgstr ""
 
-#: gui/ssh_tab.py:183
+#: gui/ssh_tab.py:174
 #, python-brace-format
 msgid "Saved in {files_0_parent_if_files_}:\n{names}\n\nTo use them, e.g. move to ~/.ssh/id_ed25519_sk or add them via IdentityFile."
 msgstr ""
 
-#: gui/ssh_tab.py:186
+#: gui/ssh_tab.py:177
 msgid "Waiting for PIN on the MiixKey…"
 msgstr ""
 
-#: gui/ssh_tab.py:187
+#: gui/ssh_tab.py:178
 msgid "Import"
 msgstr ""
 
-#: gui/ssh_tab.py:206
+#: gui/ssh_tab.py:197
 #, python-brace-format
 msgid "Auth key on the card: <b>{fpr}</b>"
 msgstr ""
 
-#: gui/ssh_tab.py:207
+#: gui/ssh_tab.py:198
 msgid "There is <b>no</b> OpenPGP authentication key on the selected card."
 msgstr ""
 
-#: gui/ssh_tab.py:208
+#: gui/ssh_tab.py:199
 msgid "gpg-agent SSH support: "
 msgstr ""
 
-#: gui/ssh_tab.py:208
+#: gui/ssh_tab.py:199
 msgid "✅ active"
 msgstr ""
 
-#: gui/ssh_tab.py:210
+#: gui/ssh_tab.py:201
 #, python-brace-format
 msgid "gpg-agent offers {len_keys} keys."
 msgstr ""
 
-#: gui/ssh_tab.py:227
+#: gui/ssh_tab.py:218
 msgid "gpg-agent offers no card key. Check the status; if needed first generate a key on the card and enable SSH support."
 msgstr ""
 
-#: gui/ssh_tab.py:230
+#: gui/ssh_tab.py:221
 msgid "Public key (OpenPGP) copied"
 msgstr ""
 
-#: gui/ssh_tab.py:234
+#: gui/ssh_tab.py:225
 msgid "Generate key on the card"
 msgstr ""
 
-#: gui/ssh_tab.py:235
+#: gui/ssh_tab.py:226
 msgid "A terminal with “gpg --card-edit” opens. Enter there:\n\n  admin\n  key-attr     → choose ECC / Curve 25519 (for all three keys)\n  generate     → answer the questions\n  quit\n\nYou will be asked for the OpenPGP admin PIN (factory default 12345678) and the PIN (123456). Please change the default PINs with “passwd” first. Note: “generate” overwrites existing keys on the card."
 msgstr ""
 
-#: gui/ssh_tab.py:237
+#: gui/ssh_tab.py:228
 msgid "No terminal found – please run “gpg --card-edit” yourself."
 msgstr ""
 
-#: gui/ssh_tab.py:246
+#: gui/ssh_tab.py:237
 msgid " (no change needed)"
 msgstr ""
 
-#: gui/ssh_tab.py:248
+#: gui/ssh_tab.py:239
 msgid " – please also enable SSH support in gpg-agent."
 msgstr ""
 
-#: gui/ssh_tab.py:37
+#: gui/ssh_tab.py:28
 msgid "FIDO2 key (ed25519-sk) – recommended"
 msgstr ""
 
-#: gui/ssh_tab.py:39
+#: gui/ssh_tab.py:30
 msgid "The private key stays on the selected MiixKey card. You confirm every login on the device. The key is stored on the device (“resident”), so it can be restored on a new computer with “Import from device”."
 msgstr ""
 
-#: gui/ssh_tab.py:43
+#: gui/ssh_tab.py:34
 msgid "Comment"
 msgstr ""
 
-#: gui/ssh_tab.py:50
+#: gui/ssh_tab.py:41
 msgid "Create new key…"
 msgstr ""
 
-#: gui/ssh_tab.py:52 gui/ssh_tab.py:75
+#: gui/ssh_tab.py:43 gui/ssh_tab.py:66
 msgid "Copy public key"
 msgstr ""
 
-#: gui/ssh_tab.py:54
+#: gui/ssh_tab.py:45
 msgid "Install on server…"
 msgstr ""
 
-#: gui/ssh_tab.py:56
+#: gui/ssh_tab.py:47
 msgid "Import from device…"
 msgstr ""
 
-#: gui/ssh_tab.py:65
+#: gui/ssh_tab.py:56
 msgid "OpenPGP authentication key via gpg-agent"
 msgstr ""
 
-#: gui/ssh_tab.py:71
+#: gui/ssh_tab.py:62
 msgid "Check status"
 msgstr ""
 
-#: gui/ssh_tab.py:73
+#: gui/ssh_tab.py:64
 msgid "Enable SSH support in gpg-agent"
 msgstr ""
 
-#: gui/ssh_tab.py:77
+#: gui/ssh_tab.py:68
 msgid "Generate key on card…"
 msgstr ""
 
-#: gui/ssh_tab.py:86
+#: gui/ssh_tab.py:77
 msgid "e.g. server.example.org *.company.com (empty = nowhere)"
 msgstr ""
 
-#: gui/ssh_tab.py:89
+#: gui/ssh_tab.py:80
 msgid "Apply to ~/.ssh/config"
 msgstr ""
 
-#: gui/ssh_tab.py:92
+#: gui/ssh_tab.py:83
 msgid "These servers via gpg-agent:"
 msgstr ""
 
-#: gui/ssh_tab.py:94
+#: gui/ssh_tab.py:85
 msgid "Your normal ssh-agent and your existing keys stay unchanged. SSH uses gpg-agent only for the listed servers (block at the beginning of ~/.ssh/config, a backup is made first)."
 msgstr ""
 

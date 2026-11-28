@@ -1,5 +1,5 @@
 Name:           miixkey
-Version:        0.24.2
+Version:        0.25.0
 Release:        1%{?dist}
 Summary:        Unofficial Linux companion app for the MiixPro MiixKey v2
 License:        MIT
@@ -41,12 +41,17 @@ Requires:       openssh-clients
 Requires:       pam-u2f
 Requires:       pamu2fcfg
 Requires:       polkit
-Recommends:     ksshaskpass
+# Desktop-specific helpers: only pulled in on the matching desktop (rich dependencies).
+Recommends:     (ksshaskpass if plasma-workspace)
+Recommends:     (openssh-askpass if gnome-shell)
+Recommends:     (gnome-shell-extension-appindicator if gnome-shell)
 Requires:       NetworkManager
 Requires:       systemd-udev
 Requires:       udisks2
 Requires:       dosfstools
 Requires:       hicolor-icon-theme
+# gdbus: desktop notifications when there is no tray (plain GNOME)
+Requires:       glib2
 Recommends:     keepassxc
 Recommends:     flatpak
 Recommends:     git-core
@@ -113,6 +118,14 @@ systemctl daemon-reload >/dev/null 2>&1 || :
 %{_datadir}/icons/hicolor/scalable/apps/miixkey.svg
 
 %changelog
+* Sat Nov 28 2026 miixkey-linux - 0.25.0-1
+- GNOME: ohne Systembereich öffnet sich das Fenster, Schliessen beendet die App,
+  Hinweise kommen als Desktop-Benachrichtigung
+- Terminal-Aktionen auch mit Ptyxis, GNOME Console und xdg-terminal-exec;
+  Fenster bleibt nach dem Befehl offen
+- Empfehlungen je nach Desktop (ksshaskpass / openssh-askpass, AppIndicator-Erweiterung)
+- Texte desktop-neutral (Schlüsselbund statt KDE-Wallet, Anmeldebildschirm statt SDDM)
+
 * Fri Nov 27 2026 miixkey-linux - 0.24.2-1
 - Einrichtung: Absturz beim manuellen Abhaken eines Schritts behoben
 

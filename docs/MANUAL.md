@@ -1,6 +1,6 @@
 # miixkey-linux user manual
 
-This manual covers version 0.24 of miixkey-linux, the unofficial Linux companion app for the
+This manual covers version 0.25 of miixkey-linux, the unofficial Linux companion app for the
 **MiixPro MiixKey v2**. It explains installation, the first setup, every page of the app, the
 command line and what to do when something goes wrong.
 
@@ -34,7 +34,7 @@ recovery process. Please keep these rules in mind:
 
 ### Fedora (recommended)
 
-Requirements: Fedora 44 (or newer) with KDE Plasma, `git`, `podman` and `sudo` rights.
+Requirements: Fedora 44 (or newer) with KDE Plasma or GNOME, `git`, `podman` and `sudo` rights.
 
 ```sh
 git clone https://github.com/norphois/miixkey-linux.git
@@ -53,10 +53,28 @@ cd miixkey-linux
 | `ccid-register` helper | adds the MiixKey to the CCID smart card driver (needed for OpenPGP/PIV) |
 | `pam-helper` helper | used by the app (with polkit) to set up `sudo`/login with the MiixKey |
 
+Depending on the desktop, the RPM also recommends the matching password prompt for SSH
+(`ksshaskpass` on KDE, `openssh-askpass` on GNOME) and, on GNOME, the tray extension.
+
+### GNOME
+
+GNOME shows no tray icons by default. To keep MiixKey running in the background:
+
+1. Open the **Extensions** app (log out and in once if the extension is not listed yet).
+2. Enable **AppIndicator and KStatusNotifierItem Support**.
+3. Restart MiixKey.
+
+Without the extension MiixKey works the same, with three differences: the window opens at every
+start, closing the window quits the app, and messages appear as normal desktop notifications. The
+autostart is only set up once a tray is available.
+
 To update, pull the new version and run `./install.sh` again. To uninstall run
 `./install.sh --remove`. Your settings and backups in your home folder stay untouched.
 
 ### Other distributions / development setup
+
+Other distributions are not supported, but the app may work there. You need the Python packages
+listed in `pyproject.toml` and the system tools listed in `packaging/miixkey.spec`.
 
 ```sh
 python3 -m venv --system-site-packages .venv
@@ -89,7 +107,8 @@ Everything that changes **files** on the device (database, scripts, wallpaper, f
 ![Setup checklist](screenshots/setup.png)
 
 1. Start **MiixKey** from the application menu. On first start the app adds itself to autostart
-   (tray icon only). You can turn this off under *Settings*.
+   (tray icon only; on GNOME only once the tray extension is enabled). You can turn this off under
+   *Settings*.
 2. Plug in the MiixKey and unlock it on the device.
 3. **Confirm your device.** The app shows the serial number and asks whether this is your own
    MiixKey. Compare the number with *Settings → About* on the device. Only a confirmed device ever
@@ -274,7 +293,7 @@ language, full backup reminder and **password memory**:
 |---|---|
 | never | ask for the master password every time |
 | session *(default)* | keep it in memory only; forgotten after 15 minutes without use, on lock and on exit |
-| wallet | store it in KDE Wallet / GNOME Keyring, protected by your login |
+| system keyring | store it in KDE Wallet / GNOME Keyring, protected by your login |
 
 FIDO PINs are never stored, whatever this setting says.
 
@@ -387,6 +406,8 @@ appears as ChameleonUltra `6868:8686` with a serial port.
 | Wrong characters when the device types | Run the *Keyboard test* and set the matching layout on the device. Avoid the reported characters in passwords. |
 | The clock is off by hours | Set the time zone on the device and enter the same value on *Overview*. |
 | Passkeys missing from the list | Select the right card on the device (*Smart Card → Select Card*). U2F registrations are never listed. |
+| No tray icon (GNOME) | Enable the *AppIndicator and KStatusNotifierItem Support* extension in the **Extensions** app, then restart MiixKey. |
+| A terminal action does nothing | MiixKey looks for Konsole, Ptyxis, GNOME Terminal, GNOME Console, `xdg-terminal-exec` and xterm. Install one of them. |
 | Time sync log | `journalctl -u miixkey-timesync` |
 
 Still stuck? Open an [issue](https://github.com/norphois/miixkey-linux/issues) and attach the

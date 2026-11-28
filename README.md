@@ -2,12 +2,12 @@
 
 [![Tests](https://github.com/norphois/miixkey-linux/actions/workflows/tests.yml/badge.svg)](https://github.com/norphois/miixkey-linux/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Platform: Linux](https://img.shields.io/badge/platform-Fedora%20%7C%20KDE-informational)
+![Platform: Fedora](https://img.shields.io/badge/platform-Fedora%20(KDE%20%7C%20GNOME)-informational)
 
 **Unofficial Linux companion app for the MiixPro MiixKey v2 hardware password manager.**
 
 The manufacturer ships companion apps for Windows and macOS only. miixkey-linux fills that gap:
-a Qt/KDE desktop app with a tray icon plus a `miixkey` command line tool. It manages the password
+a Qt desktop app for KDE Plasma and GNOME with a tray icon, plus a `miixkey` command line tool. It manages the password
 database on the device, keeps it in sync with KeePassXC, sets the clock, and shows passkeys and
 smart card keys. It also handles keyboard scripts, wallpapers, backups and firmware updates.
 
@@ -52,9 +52,9 @@ The interface is available in English, German, French and Italian and follows th
 
 ## Installation
 
-miixkey-linux is developed and tested on **Fedora 44 with KDE Plasma**. It is packaged as an RPM,
+miixkey-linux runs on **Fedora 44 or newer with KDE Plasma or GNOME**. It is packaged as an RPM,
 so `dnf` pulls in every dependency (PySide6, pykeepass, python-fido2, pyscard, pcsc-lite, CCID,
-OpenSC, libfido2, GnuPG, udisks2 …).
+OpenSC, libfido2, GnuPG, udisks2 …), plus the right helpers for your desktop.
 
 ```sh
 git clone https://github.com/norphois/miixkey-linux.git
@@ -69,8 +69,23 @@ The package also:
 - registers the MiixKey with the CCID smart card driver (OpenPGP/PIV), again after every driver update;
 - adds **MiixKey** to the application menu and enables the tray icon at login on first start.
 
-Other distributions are not tested. The code is plain Python 3.11+, so it should run wherever the
-dependencies are available. Pull requests are welcome.
+> [!NOTE]
+> **GNOME:** GNOME has no tray area by default. The package installs the *AppIndicator and
+> KStatusNotifierItem Support* extension; enable it once in the **Extensions** app (or log out and
+> in again) to keep MiixKey running in the background. Without it MiixKey still works, but only
+> while its window is open, and messages arrive as normal desktop notifications.
+
+### Supported systems
+
+| System | Status |
+|---|---|
+| Fedora, KDE Plasma | developed and tested with real hardware |
+| Fedora, GNOME | supported |
+| Other distributions and desktops (Debian, Ubuntu, Arch, niri, …) | not supported – may work, pull requests welcome |
+
+This is a spare-time project. There are no packages for other distributions and no promise of
+support. The code is plain Python 3.11+, so it should run wherever its dependencies are available
+(see the [development setup](docs/MANUAL.md#other-distributions--development-setup)).
 
 ## Quick start
 
@@ -106,7 +121,7 @@ around that:
 - Every database upload is checked against the firmware limits and backed up first.
 - The master password is written only to a mounted device you confirmed as yours. The firmware
   clears it after the import.
-- Master passwords are remembered only if you want (never / session / KDE Wallet).
+- Master passwords are remembered only if you want (never / session / system keyring).
 
 Found a security problem? Please read [SECURITY.md](SECURITY.md) and report it privately.
 
