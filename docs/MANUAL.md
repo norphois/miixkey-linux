@@ -273,8 +273,9 @@ creates a wallpaper with your contact details and an optional QR code.
 
   > [!NOTE]
   > Unlocking by touch only works if the MiixKey is **already plugged in and unlocked when the
-  > screen locks**. The check starts at that moment and does not notice a key plugged in later –
-  > use your password then. After a login with the MiixKey alone, KDE Wallet / GNOME Keyring stays
+  > screen locks**. The check starts at that moment and does not notice a key plugged in later.
+  > Then press **Enter once with an empty field** – a new check starts – and touch the MiixKey
+  > (or simply use your password). After a login with the MiixKey alone, KDE Wallet / GNOME Keyring stays
   > locked, because no password was entered.
 
 **Keyboard test** – The device types a test string into a field. The app compares the result and
@@ -412,7 +413,7 @@ appears as ChameleonUltra `6868:8686` with a serial port.
 | Wrong characters when the device types | Run the *Keyboard test* and set the matching layout on the device. Avoid the reported characters in passwords. |
 | The clock is off by hours | Set the time zone on the device and enter the same value on *Overview*. |
 | Passkeys missing from the list | Select the right card on the device (*Smart Card → Select Card*). U2F registrations are never listed. |
-| Unlocking by touch does not work | The MiixKey must be plugged in and unlocked (normal mode, registered card) **before** the screen locks. If it was plugged in later, unlock with your password. |
+| Unlocking by touch does not work | The MiixKey must be plugged in and unlocked (normal mode, registered card) **before** the screen locks. If it was plugged in later, press Enter once with an empty field, then touch the MiixKey – or use your password. |
 | No tray icon (GNOME) | Enable the *AppIndicator and KStatusNotifierItem Support* extension in the **Extensions** app, then restart MiixKey. |
 | A terminal action does nothing | MiixKey looks for Konsole, Ptyxis, GNOME Terminal, GNOME Console, `xdg-terminal-exec` and xterm. Install one of them. |
 | Time sync log | `journalctl -u miixkey-timesync` |

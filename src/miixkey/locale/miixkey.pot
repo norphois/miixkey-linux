@@ -4333,7 +4333,7 @@ msgid "Installing…"
 msgstr ""
 
 #: gui/integration_tab.py:102
-msgid "Login and screen lock: unlocking by touch only works if the MiixKey was already plugged in and unlocked when the screen locked – the check starts at that moment and does not notice a key plugged in later. Then use your password. After a login with the MiixKey alone, your wallet/keyring stays locked because no password was entered."
+msgid "Login and screen lock: unlocking by touch only works if the MiixKey was already plugged in and unlocked when the screen locked – the check starts at that moment and does not notice a key plugged in later. Then press Enter once with an empty field and touch the MiixKey (or use your password). After a login with the MiixKey alone, your wallet/keyring stays locked because no password was entered."
 msgstr ""
 
 #: gui/integration_tab.py:113
