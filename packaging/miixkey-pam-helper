@@ -1,0 +1,137 @@
+#!/usr/bin/python3 -I
+"""Privileged helper for pam_u2f integration (run via pkexec). Accepts only fixed commands.
+
+  status
+  enable-sudo [--pin] --mapping LINE
+                        store the calling user's pam_u2f mapping in the root-owned AUTHFILE and insert a marked
+                        'auth sufficient pam_u2f.so authfile=AUTHFILE' line at the top of /etc/pam.d/sudo
+  disable-sudo          remove that line again
+  enable-system         authselect enable-feature with-pam-u2f   (login, lock screen, sudo, polkit)
+  disable-system        authselect disable-feature with-pam-u2f
+
+The password always keeps working ('sufficient'): without the MiixKey, PAM falls through to it.
+"""
+import os
+import pwd
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+SUDO = "/etc/pam.d/sudo"
+BACKUP_DIR = "/var/lib/miixkey"          # never inside /etc/pam.d
+KEEP_BACKUPS = 5
+MARK = "# miixkey: MiixKey (FIDO2) for sudo"
+# Root-owned mapping file: a key added to ~/.config/Yubico/u2f_keys (user-writable) must not grant sudo.
+AUTHFILE = "/etc/miixkey/u2f_mappings"
+# pamu2fcfg output: user:KeyHandle,PublicKey,CoseType,Options[:…]
+CRED_RE = re.compile(r"^[A-Za-z0-9+/=_-]{16,1024},[A-Za-z0-9+/=_-]{16,1024},[A-Za-z0-9]{1,16},[+A-Za-z0-9]{0,32}$")
+
+
+def line(pin: bool) -> str:
+    opts = f"cue authfile={AUTHFILE}" + (" pinverification=1" if pin else "")
+    return f"auth       sufficient   pam_u2f.so {opts}   {MARK}\n"
+
+
+def calling_user() -> str:
+    uid = os.environ.get("PKEXEC_UID", "")
+    if not uid.isdigit():
+        raise SystemExit("PKEXEC_UID fehlt – nur über pkexec aufrufen")
+    return pwd.getpwuid(int(uid)).pw_name
+
+
+def validated_mapping(user: str, mapping: str) -> str:
+    """Only the calling user's own line, strictly in pamu2fcfg format."""
+    mapping = mapping.strip()
+    if "\n" in mapping or not mapping.startswith(user + ":"):
+        raise SystemExit("Zuordnung gehört nicht zum aufrufenden Benutzer")
+    creds = mapping[len(user) + 1:].split(":")
+    if not creds or len(creds) > 16 or not all(CRED_RE.match(c) for c in creds):
+        raise SystemExit("Zuordnung hat ein unerwartetes Format")
+    return f"{user}:" + ":".join(creds)
+
+
+def write_authfile(user: str, mapping: str) -> None:
+    os.makedirs(os.path.dirname(AUTHFILE), mode=0o755, exist_ok=True)
+    try:
+        lines = open(AUTHFILE, encoding="utf-8").read().splitlines()
+    except FileNotFoundError:
+        lines = []
+    lines = [ln for ln in lines if ln.strip() and not ln.startswith(user + ":")] + [mapping]
+    tmp = AUTHFILE + ".tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o644)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    os.chown(tmp, 0, 0)
+    os.replace(tmp, AUTHFILE)
+
+
+def sudo_state() -> str:
+    try:
+        text = open(SUDO, encoding="utf-8").read()
+    except OSError:
+        return "missing"
+    for ln in text.splitlines():
+        if MARK in ln:
+            return "pin" if "pinverification=1" in ln else "on"
+    return "off"
+
+
+def system_state() -> str:
+    r = subprocess.run(["authselect", "current", "--raw"], capture_output=True, text=True)
+    return "on" if "with-pam-u2f" in r.stdout.split() else "off"
+
+
+def write_sudo(enable: bool, pin: bool) -> None:
+    text = open(SUDO, encoding="utf-8").read()
+    kept = [ln for ln in text.splitlines(keepends=True) if MARK not in ln]
+    if enable:
+        # after the '#%PAM-1.0' header, before everything else
+        idx = 1 if kept and kept[0].startswith("#%PAM") else 0
+        kept.insert(idx, line(pin))
+    os.makedirs(BACKUP_DIR, mode=0o700, exist_ok=True)
+    shutil.copy2(SUDO, os.path.join(BACKUP_DIR, f"pam.d-sudo-{time.strftime('%Y%m%d-%H%M%S')}.bak"))
+    old = sorted(f for f in os.listdir(BACKUP_DIR) if f.startswith("pam.d-sudo-"))
+    for f in old[:-KEEP_BACKUPS]:
+        os.unlink(os.path.join(BACKUP_DIR, f))
+    tmp = SUDO + ".miixkey.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.writelines(kept)
+    st = os.stat(SUDO)
+    os.chmod(tmp, st.st_mode & 0o777)
+    os.chown(tmp, st.st_uid, st.st_gid)
+    os.replace(tmp, SUDO)
+
+
+def main(argv: list[str]) -> int:
+    if os.geteuid() != 0:
+        print("must run as root (pkexec)", file=sys.stderr)
+        return 2
+    cmd = argv[1] if len(argv) > 1 else "status"
+    if cmd == "status":
+        print(f"sudo={sudo_state()} system={system_state()}")
+        return 0
+    if cmd == "enable-sudo":
+        rest = argv[2:]
+        if "--mapping" not in rest or rest.index("--mapping") + 1 >= len(rest):
+            print("--mapping fehlt", file=sys.stderr)
+            return 2
+        user = calling_user()
+        write_authfile(user, validated_mapping(user, rest[rest.index("--mapping") + 1]))
+        write_sudo(True, "--pin" in rest)
+    elif cmd == "disable-sudo":
+        write_sudo(False, False)
+    elif cmd == "enable-system":
+        return subprocess.run(["authselect", "enable-feature", "with-pam-u2f"]).returncode
+    elif cmd == "disable-system":
+        return subprocess.run(["authselect", "disable-feature", "with-pam-u2f"]).returncode
+    else:
+        print("unknown command", file=sys.stderr)
+        return 2
+    print(f"sudo={sudo_state()} system={system_state()}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

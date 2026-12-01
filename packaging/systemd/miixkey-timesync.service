@@ -1,0 +1,16 @@
+[Unit]
+Description=MiixKey Uhrzeit setzen
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+# Finds the MiixKey NCM interface itself (it is renamed after the udev event).
+ExecStart=/usr/bin/miixkey timesync --wait 60
+DynamicUser=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+SystemCallArchitectures=native

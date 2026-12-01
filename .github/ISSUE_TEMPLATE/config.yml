@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/norphois/miixkey-linux/security/advisories/new
+    about: Please report security problems privately, not as a public issue.
+  - name: User manual
+    url: https://github.com/norphois/miixkey-linux/blob/main/docs/MANUAL.md
+    about: Installation, every page explained, troubleshooting.

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MiixKey
+GenericName=Hardware-Passwortmanager
+Comment=MiixKey v2 verwalten: Datenbank, Backups, Zeit, Firmware
+Exec=miixkey gui
+Icon=miixkey
+Terminal=false
+Categories=Utility;Security;Qt;KDE;
+Keywords=MiixKey;KeePass;KDBX;FIDO;Passkey;
+StartupWMClass=miixkey
